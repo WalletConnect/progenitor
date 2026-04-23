@@ -93,10 +93,7 @@ pub mod types {
     ///    "next_page": {
     ///      "description": "token used to fetch the next page of results (if
     /// any)",
-    ///      "type": [
-    ///        "string",
-    ///        "null"
-    ///      ]
+    ///      "type": "string"
     ///    }
     ///  }
     ///}

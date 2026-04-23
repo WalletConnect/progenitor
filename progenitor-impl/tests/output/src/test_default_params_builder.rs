@@ -57,10 +57,7 @@ pub mod types {
     ///    },
     ///    "something": {
     ///      "default": true,
-    ///      "type": [
-    ///        "boolean",
-    ///        "null"
-    ///      ]
+    ///      "type": "boolean"
     ///    },
     ///    "yes": {
     ///      "default": false,
@@ -75,8 +72,8 @@ pub mod types {
         #[serde(rename = "forty-two", default = "defaults::default_u64::<u32, 42>")]
         pub forty_two: u32,
         pub s: ::std::string::String,
-        #[serde(default = "defaults::body_with_defaults_something")]
-        pub something: ::std::option::Option<bool>,
+        #[serde(default = "defaults::default_bool::<true>")]
+        pub something: bool,
         #[serde(default)]
         pub yes: bool,
     }
@@ -93,7 +90,7 @@ pub mod types {
         pub struct BodyWithDefaults {
             forty_two: ::std::result::Result<u32, ::std::string::String>,
             s: ::std::result::Result<::std::string::String, ::std::string::String>,
-            something: ::std::result::Result<::std::option::Option<bool>, ::std::string::String>,
+            something: ::std::result::Result<bool, ::std::string::String>,
             yes: ::std::result::Result<bool, ::std::string::String>,
         }
 
@@ -102,7 +99,7 @@ pub mod types {
                 Self {
                     forty_two: Ok(super::defaults::default_u64::<u32, 42>()),
                     s: Err("no value supplied for s".to_string()),
-                    something: Ok(super::defaults::body_with_defaults_something()),
+                    something: Ok(super::defaults::default_bool::<true>()),
                     yes: Ok(Default::default()),
                 }
             }
@@ -131,7 +128,7 @@ pub mod types {
             }
             pub fn something<T>(mut self, value: T) -> Self
             where
-                T: ::std::convert::TryInto<::std::option::Option<bool>>,
+                T: ::std::convert::TryInto<bool>,
                 T::Error: ::std::fmt::Display,
             {
                 self.something = value
@@ -179,16 +176,16 @@ pub mod types {
 
     /// Generation of default values for serde.
     pub mod defaults {
+        pub(super) fn default_bool<const V: bool>() -> bool {
+            V
+        }
+
         pub(super) fn default_u64<T, const V: u64>() -> T
         where
             T: ::std::convert::TryFrom<u64>,
             <T as ::std::convert::TryFrom<u64>>::Error: ::std::fmt::Debug,
         {
             T::try_from(V).unwrap()
-        }
-
-        pub(super) fn body_with_defaults_something() -> ::std::option::Option<bool> {
-            ::std::option::Option::Some(true)
         }
     }
 }

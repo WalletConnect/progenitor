@@ -471,39 +471,6 @@ impl ClientInfo<()> for Client {
 impl ClientHooks<()> for &Client {}
 #[allow(clippy::all)]
 impl Client {
-    ///Sends a `GET` request to `/string-or-int`
-    pub async fn get_string_or_int<'a>(
-        &'a self,
-    ) -> Result<ResponseValue<types::StringOrInt>, Error<()>> {
-        let url = format!("{}/string-or-int", self.baseurl,);
-        let mut header_map = ::reqwest::header::HeaderMap::with_capacity(1usize);
-        header_map.append(
-            ::reqwest::header::HeaderName::from_static("api-version"),
-            ::reqwest::header::HeaderValue::from_static(Self::api_version()),
-        );
-        #[allow(unused_mut)]
-        let mut request = self
-            .client
-            .get(url)
-            .header(
-                ::reqwest::header::ACCEPT,
-                ::reqwest::header::HeaderValue::from_static("application/json"),
-            )
-            .headers(header_map)
-            .build()?;
-        let info = OperationInfo {
-            operation_id: "get_string_or_int",
-        };
-        self.pre(&mut request, &info).await?;
-        let result = self.exec(request, &info).await;
-        self.post(&result, &info).await?;
-        let response = result?;
-        match response.status().as_u16() {
-            200u16 => ResponseValue::from_response(response).await,
-            _ => Err(Error::UnexpectedResponse(response)),
-        }
-    }
-
     ///Sends a `GET` request to `/animal`
     pub async fn get_animal<'a>(&'a self) -> Result<ResponseValue<types::Animal>, Error<()>> {
         let url = format!("{}/animal", self.baseurl,);
@@ -524,6 +491,39 @@ impl Client {
             .build()?;
         let info = OperationInfo {
             operation_id: "get_animal",
+        };
+        self.pre(&mut request, &info).await?;
+        let result = self.exec(request, &info).await;
+        self.post(&result, &info).await?;
+        let response = result?;
+        match response.status().as_u16() {
+            200u16 => ResponseValue::from_response(response).await,
+            _ => Err(Error::UnexpectedResponse(response)),
+        }
+    }
+
+    ///Sends a `GET` request to `/freeform-map`
+    pub async fn get_freeform_map<'a>(
+        &'a self,
+    ) -> Result<ResponseValue<types::FreeformMap>, Error<()>> {
+        let url = format!("{}/freeform-map", self.baseurl,);
+        let mut header_map = ::reqwest::header::HeaderMap::with_capacity(1usize);
+        header_map.append(
+            ::reqwest::header::HeaderName::from_static("api-version"),
+            ::reqwest::header::HeaderValue::from_static(Self::api_version()),
+        );
+        #[allow(unused_mut)]
+        let mut request = self
+            .client
+            .get(url)
+            .header(
+                ::reqwest::header::ACCEPT,
+                ::reqwest::header::HeaderValue::from_static("application/json"),
+            )
+            .headers(header_map)
+            .build()?;
+        let info = OperationInfo {
+            operation_id: "get_freeform_map",
         };
         self.pre(&mut request, &info).await?;
         let result = self.exec(request, &info).await;
@@ -568,11 +568,11 @@ impl Client {
         }
     }
 
-    ///Sends a `GET` request to `/freeform-map`
-    pub async fn get_freeform_map<'a>(
+    ///Sends a `GET` request to `/string-or-int`
+    pub async fn get_string_or_int<'a>(
         &'a self,
-    ) -> Result<ResponseValue<types::FreeformMap>, Error<()>> {
-        let url = format!("{}/freeform-map", self.baseurl,);
+    ) -> Result<ResponseValue<types::StringOrInt>, Error<()>> {
+        let url = format!("{}/string-or-int", self.baseurl,);
         let mut header_map = ::reqwest::header::HeaderMap::with_capacity(1usize);
         header_map.append(
             ::reqwest::header::HeaderName::from_static("api-version"),
@@ -589,7 +589,7 @@ impl Client {
             .headers(header_map)
             .build()?;
         let info = OperationInfo {
-            operation_id: "get_freeform_map",
+            operation_id: "get_string_or_int",
         };
         self.pre(&mut request, &info).await?;
         let result = self.exec(request, &info).await;

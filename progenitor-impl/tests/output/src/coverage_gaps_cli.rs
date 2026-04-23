@@ -12,18 +12,18 @@ impl<T: CliConfig> Cli<T> {
 
     pub fn get_command(cmd: CliCommand) -> ::clap::Command {
         match cmd {
-            CliCommand::GetStringOrInt => Self::cli_get_string_or_int(),
             CliCommand::GetAnimal => Self::cli_get_animal(),
-            CliCommand::GetStringMap => Self::cli_get_string_map(),
             CliCommand::GetFreeformMap => Self::cli_get_freeform_map(),
+            CliCommand::GetStringMap => Self::cli_get_string_map(),
+            CliCommand::GetStringOrInt => Self::cli_get_string_or_int(),
         }
     }
 
-    pub fn cli_get_string_or_int() -> ::clap::Command {
+    pub fn cli_get_animal() -> ::clap::Command {
         ::clap::Command::new("")
     }
 
-    pub fn cli_get_animal() -> ::clap::Command {
+    pub fn cli_get_freeform_map() -> ::clap::Command {
         ::clap::Command::new("")
     }
 
@@ -31,7 +31,7 @@ impl<T: CliConfig> Cli<T> {
         ::clap::Command::new("")
     }
 
-    pub fn cli_get_freeform_map() -> ::clap::Command {
+    pub fn cli_get_string_or_int() -> ::clap::Command {
         ::clap::Command::new("")
     }
 
@@ -41,20 +41,16 @@ impl<T: CliConfig> Cli<T> {
         matches: &::clap::ArgMatches,
     ) -> anyhow::Result<()> {
         match cmd {
-            CliCommand::GetStringOrInt => self.execute_get_string_or_int(matches).await,
             CliCommand::GetAnimal => self.execute_get_animal(matches).await,
-            CliCommand::GetStringMap => self.execute_get_string_map(matches).await,
             CliCommand::GetFreeformMap => self.execute_get_freeform_map(matches).await,
+            CliCommand::GetStringMap => self.execute_get_string_map(matches).await,
+            CliCommand::GetStringOrInt => self.execute_get_string_or_int(matches).await,
         }
     }
 
-    pub async fn execute_get_string_or_int(
-        &self,
-        matches: &::clap::ArgMatches,
-    ) -> anyhow::Result<()> {
-        let mut request = self.client.get_string_or_int();
-        self.config
-            .execute_get_string_or_int(matches, &mut request)?;
+    pub async fn execute_get_animal(&self, matches: &::clap::ArgMatches) -> anyhow::Result<()> {
+        let mut request = self.client.get_animal();
+        self.config.execute_get_animal(matches, &mut request)?;
         let result = request.send().await;
         match result {
             Ok(r) => {
@@ -68,9 +64,13 @@ impl<T: CliConfig> Cli<T> {
         }
     }
 
-    pub async fn execute_get_animal(&self, matches: &::clap::ArgMatches) -> anyhow::Result<()> {
-        let mut request = self.client.get_animal();
-        self.config.execute_get_animal(matches, &mut request)?;
+    pub async fn execute_get_freeform_map(
+        &self,
+        matches: &::clap::ArgMatches,
+    ) -> anyhow::Result<()> {
+        let mut request = self.client.get_freeform_map();
+        self.config
+            .execute_get_freeform_map(matches, &mut request)?;
         let result = request.send().await;
         match result {
             Ok(r) => {
@@ -100,13 +100,13 @@ impl<T: CliConfig> Cli<T> {
         }
     }
 
-    pub async fn execute_get_freeform_map(
+    pub async fn execute_get_string_or_int(
         &self,
         matches: &::clap::ArgMatches,
     ) -> anyhow::Result<()> {
-        let mut request = self.client.get_freeform_map();
+        let mut request = self.client.get_string_or_int();
         self.config
-            .execute_get_freeform_map(matches, &mut request)?;
+            .execute_get_string_or_int(matches, &mut request)?;
         let result = request.send().await;
         match result {
             Ok(r) => {
@@ -141,18 +141,18 @@ pub trait CliConfig {
     fn list_end_error<T>(&self, value: &Error<T>)
     where
         T: std::clone::Clone + schemars::JsonSchema + serde::Serialize + std::fmt::Debug;
-    fn execute_get_string_or_int(
-        &self,
-        matches: &::clap::ArgMatches,
-        request: &mut builder::GetStringOrInt,
-    ) -> anyhow::Result<()> {
-        Ok(())
-    }
-
     fn execute_get_animal(
         &self,
         matches: &::clap::ArgMatches,
         request: &mut builder::GetAnimal,
+    ) -> anyhow::Result<()> {
+        Ok(())
+    }
+
+    fn execute_get_freeform_map(
+        &self,
+        matches: &::clap::ArgMatches,
+        request: &mut builder::GetFreeformMap,
     ) -> anyhow::Result<()> {
         Ok(())
     }
@@ -165,10 +165,10 @@ pub trait CliConfig {
         Ok(())
     }
 
-    fn execute_get_freeform_map(
+    fn execute_get_string_or_int(
         &self,
         matches: &::clap::ArgMatches,
-        request: &mut builder::GetFreeformMap,
+        request: &mut builder::GetStringOrInt,
     ) -> anyhow::Result<()> {
         Ok(())
     }
@@ -176,29 +176,29 @@ pub trait CliConfig {
 
 #[derive(Copy, Clone, Debug)]
 pub enum CliCommand {
-    GetStringOrInt,
     GetAnimal,
-    GetStringMap,
     GetFreeformMap,
+    GetStringMap,
+    GetStringOrInt,
 }
 
 impl CliCommand {
     pub fn iter() -> impl Iterator<Item = CliCommand> {
         vec![
-            CliCommand::GetStringOrInt,
             CliCommand::GetAnimal,
-            CliCommand::GetStringMap,
             CliCommand::GetFreeformMap,
+            CliCommand::GetStringMap,
+            CliCommand::GetStringOrInt,
         ]
         .into_iter()
     }
 
     pub fn operation_id(&self) -> &'static str {
         match self {
-            CliCommand::GetStringOrInt => "get_string_or_int",
             CliCommand::GetAnimal => "get_animal",
-            CliCommand::GetStringMap => "get_string_map",
             CliCommand::GetFreeformMap => "get_freeform_map",
+            CliCommand::GetStringMap => "get_string_map",
+            CliCommand::GetStringOrInt => "get_string_or_int",
         }
     }
 }

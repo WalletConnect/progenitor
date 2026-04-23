@@ -599,17 +599,6 @@ impl ClientInfo<()> for Client {
 
 impl ClientHooks<()> for &Client {}
 impl Client {
-    ///Sends a `GET` request to `/string-or-int`
-    ///
-    ///```ignore
-    /// let response = client.get_string_or_int()
-    ///    .send()
-    ///    .await;
-    /// ```
-    pub fn get_string_or_int(&self) -> builder::GetStringOrInt<'_> {
-        builder::GetStringOrInt::new(self)
-    }
-
     ///Sends a `GET` request to `/animal`
     ///
     ///```ignore
@@ -619,6 +608,17 @@ impl Client {
     /// ```
     pub fn get_animal(&self) -> builder::GetAnimal<'_> {
         builder::GetAnimal::new(self)
+    }
+
+    ///Sends a `GET` request to `/freeform-map`
+    ///
+    ///```ignore
+    /// let response = client.get_freeform_map()
+    ///    .send()
+    ///    .await;
+    /// ```
+    pub fn get_freeform_map(&self) -> builder::GetFreeformMap<'_> {
+        builder::GetFreeformMap::new(self)
     }
 
     ///Sends a `GET` request to `/string-map`
@@ -632,15 +632,15 @@ impl Client {
         builder::GetStringMap::new(self)
     }
 
-    ///Sends a `GET` request to `/freeform-map`
+    ///Sends a `GET` request to `/string-or-int`
     ///
     ///```ignore
-    /// let response = client.get_freeform_map()
+    /// let response = client.get_string_or_int()
     ///    .send()
     ///    .await;
     /// ```
-    pub fn get_freeform_map(&self) -> builder::GetFreeformMap<'_> {
-        builder::GetFreeformMap::new(self)
+    pub fn get_string_or_int(&self) -> builder::GetStringOrInt<'_> {
+        builder::GetStringOrInt::new(self)
     }
 }
 
@@ -653,52 +653,6 @@ pub mod builder {
         encode_path, ByteStream, ClientHooks, ClientInfo, Error, OperationInfo, RequestBuilderExt,
         ResponseValue,
     };
-    ///Builder for [`Client::get_string_or_int`]
-    ///
-    ///[`Client::get_string_or_int`]: super::Client::get_string_or_int
-    #[derive(Debug, Clone)]
-    pub struct GetStringOrInt<'a> {
-        client: &'a super::Client,
-    }
-
-    impl<'a> GetStringOrInt<'a> {
-        pub fn new(client: &'a super::Client) -> Self {
-            Self { client: client }
-        }
-
-        ///Sends a `GET` request to `/string-or-int`
-        pub async fn send(self) -> Result<ResponseValue<types::StringOrInt>, Error<()>> {
-            let Self { client } = self;
-            let url = format!("{}/string-or-int", client.baseurl,);
-            let mut header_map = ::reqwest::header::HeaderMap::with_capacity(1usize);
-            header_map.append(
-                ::reqwest::header::HeaderName::from_static("api-version"),
-                ::reqwest::header::HeaderValue::from_static(super::Client::api_version()),
-            );
-            #[allow(unused_mut)]
-            let mut request = client
-                .client
-                .get(url)
-                .header(
-                    ::reqwest::header::ACCEPT,
-                    ::reqwest::header::HeaderValue::from_static("application/json"),
-                )
-                .headers(header_map)
-                .build()?;
-            let info = OperationInfo {
-                operation_id: "get_string_or_int",
-            };
-            client.pre(&mut request, &info).await?;
-            let result = client.exec(request, &info).await;
-            client.post(&result, &info).await?;
-            let response = result?;
-            match response.status().as_u16() {
-                200u16 => ResponseValue::from_response(response).await,
-                _ => Err(Error::UnexpectedResponse(response)),
-            }
-        }
-    }
-
     ///Builder for [`Client::get_animal`]
     ///
     ///[`Client::get_animal`]: super::Client::get_animal
@@ -733,6 +687,52 @@ pub mod builder {
                 .build()?;
             let info = OperationInfo {
                 operation_id: "get_animal",
+            };
+            client.pre(&mut request, &info).await?;
+            let result = client.exec(request, &info).await;
+            client.post(&result, &info).await?;
+            let response = result?;
+            match response.status().as_u16() {
+                200u16 => ResponseValue::from_response(response).await,
+                _ => Err(Error::UnexpectedResponse(response)),
+            }
+        }
+    }
+
+    ///Builder for [`Client::get_freeform_map`]
+    ///
+    ///[`Client::get_freeform_map`]: super::Client::get_freeform_map
+    #[derive(Debug, Clone)]
+    pub struct GetFreeformMap<'a> {
+        client: &'a super::Client,
+    }
+
+    impl<'a> GetFreeformMap<'a> {
+        pub fn new(client: &'a super::Client) -> Self {
+            Self { client: client }
+        }
+
+        ///Sends a `GET` request to `/freeform-map`
+        pub async fn send(self) -> Result<ResponseValue<types::FreeformMap>, Error<()>> {
+            let Self { client } = self;
+            let url = format!("{}/freeform-map", client.baseurl,);
+            let mut header_map = ::reqwest::header::HeaderMap::with_capacity(1usize);
+            header_map.append(
+                ::reqwest::header::HeaderName::from_static("api-version"),
+                ::reqwest::header::HeaderValue::from_static(super::Client::api_version()),
+            );
+            #[allow(unused_mut)]
+            let mut request = client
+                .client
+                .get(url)
+                .header(
+                    ::reqwest::header::ACCEPT,
+                    ::reqwest::header::HeaderValue::from_static("application/json"),
+                )
+                .headers(header_map)
+                .build()?;
+            let info = OperationInfo {
+                operation_id: "get_freeform_map",
             };
             client.pre(&mut request, &info).await?;
             let result = client.exec(request, &info).await;
@@ -791,23 +791,23 @@ pub mod builder {
         }
     }
 
-    ///Builder for [`Client::get_freeform_map`]
+    ///Builder for [`Client::get_string_or_int`]
     ///
-    ///[`Client::get_freeform_map`]: super::Client::get_freeform_map
+    ///[`Client::get_string_or_int`]: super::Client::get_string_or_int
     #[derive(Debug, Clone)]
-    pub struct GetFreeformMap<'a> {
+    pub struct GetStringOrInt<'a> {
         client: &'a super::Client,
     }
 
-    impl<'a> GetFreeformMap<'a> {
+    impl<'a> GetStringOrInt<'a> {
         pub fn new(client: &'a super::Client) -> Self {
             Self { client: client }
         }
 
-        ///Sends a `GET` request to `/freeform-map`
-        pub async fn send(self) -> Result<ResponseValue<types::FreeformMap>, Error<()>> {
+        ///Sends a `GET` request to `/string-or-int`
+        pub async fn send(self) -> Result<ResponseValue<types::StringOrInt>, Error<()>> {
             let Self { client } = self;
-            let url = format!("{}/freeform-map", client.baseurl,);
+            let url = format!("{}/string-or-int", client.baseurl,);
             let mut header_map = ::reqwest::header::HeaderMap::with_capacity(1usize);
             header_map.append(
                 ::reqwest::header::HeaderName::from_static("api-version"),
@@ -824,7 +824,7 @@ pub mod builder {
                 .headers(header_map)
                 .build()?;
             let info = OperationInfo {
-                operation_id: "get_freeform_map",
+                operation_id: "get_string_or_int",
             };
             client.pre(&mut request, &info).await?;
             let result = client.exec(request, &info).await;
