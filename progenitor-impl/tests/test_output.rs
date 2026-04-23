@@ -164,6 +164,11 @@ fn test_cli_gen() {
 }
 
 #[test]
+fn test_coverage_gaps() {
+    verify_apis("coverage-gaps.json");
+}
+
+#[test]
 fn test_nexus_with_different_timeout() {
     const OPENAPI_FILE: &'static str = "nexus.json";
 

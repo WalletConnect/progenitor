@@ -94,6 +94,32 @@ async fn freeform_response(_rqctx: RequestContext<()>) -> Result<Response<Body>,
     unreachable!();
 }
 
+/// Verify that the generated output for `sample_openapi/coverage-gaps.json`
+/// actually compiles. The goldens written by `test_output::test_coverage_gaps`
+/// cover schema features that are thinly tested elsewhere (anyOf,
+/// oneOf+discriminator, additionalProperties typed and free-form); this test
+/// is a safety net so regressions surface as compile errors rather than silent
+/// golden drift.
+#[test]
+fn test_coverage_gaps_compiles() {
+    #[allow(dead_code, unused_imports)]
+    mod gen_positional {
+        include!("output/src/coverage_gaps_positional.rs");
+    }
+    #[allow(dead_code, unused_imports)]
+    mod gen_builder {
+        include!("output/src/coverage_gaps_builder.rs");
+    }
+
+    // Reference a few generated types by their variant/tuple constructors to
+    // prove they carry the expected shape, regardless of From impl differences
+    // between positional and builder generation.
+    let _ = gen_positional::types::StringOrInt::String("hello".into());
+    let _ = gen_builder::types::StringOrInt::String("hello".into());
+    let _ = gen_positional::types::FreeformMap(Default::default());
+    let _ = gen_builder::types::StringMap(Default::default());
+}
+
 /// Test freeform responses.
 #[test]
 fn test_freeform_response() {
