@@ -9,10 +9,10 @@ use progenitor_impl::{
     GenerationSettings, Generator, InterfaceStyle, TagStyle, TypeImpl, TypePatch, space_out_items,
 };
 
-use openapiv3::OpenAPI;
+use oas3::Spec;
 use proc_macro2::TokenStream;
 
-fn load_api<P>(p: P) -> OpenAPI
+fn load_api<P>(p: P) -> Spec
 where
     P: AsRef<Path> + std::clone::Clone + std::fmt::Debug,
 {
@@ -26,7 +26,7 @@ where
     }
 }
 
-fn generate_formatted(generator: &mut Generator, spec: &OpenAPI) -> String {
+fn generate_formatted(generator: &mut Generator, spec: &Spec) -> String {
     let content = generator.generate_tokens(&spec).unwrap();
     reformat_code(content)
 }
