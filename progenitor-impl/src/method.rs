@@ -385,13 +385,26 @@ impl Generator {
                             Case::Pascal,
                         );
 
-                        let typ = self.type_space.add_type_with_name(&schema, Some(name))?;
+                        let type_id = self.type_space.add_type_with_name(&schema, Some(name))?;
+
+                        let ty = self.type_space.get_type(&type_id).unwrap();
+
+                        // If the type is itself optional, then we'll treat it
+                        // as optional (irrespective of the `required` field on
+                        // the parameter) and use the "inner" type.
+                        let details = ty.details();
+                        let (type_id, required) =
+                            if let typify::TypeDetails::Option(inner_type_id) = details {
+                                (inner_type_id, false)
+                            } else {
+                                (type_id, required)
+                            };
 
                         Ok(OperationParameter {
                             name: sanitize(&parameter.name, Case::Snake),
                             api_name: parameter.name.clone(),
                             description: parameter.description.clone(),
-                            typ: OperationParameterType::Type(typ),
+                            typ: OperationParameterType::Type(type_id),
                             kind: OperationParameterKind::Header(required),
                         })
                     }
