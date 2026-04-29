@@ -1,5 +1,5 @@
 {
-  "openapi": "3.0.3",
+  "openapi": "3.1.0",
   "info": {
     "title": "Buildomat",
     "version": "1.0"
@@ -895,10 +895,16 @@
           "things": {
             "type": "array",
             "items": {
-              "nullable": true,
-              "allOf": [
+              "anyOf": [
                 {
-                  "$ref": "#/components/schemas/Task"
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/Task"
+                    }
+                  ]
+                },
+                {
+                  "type": "null"
                 }
               ]
             }
@@ -906,14 +912,20 @@
           "stranger-things": {
             "type": "array",
             "items": {
-              "nullable": true,
-              "allOf": [
+              "anyOf": [
                 {
-                  "$ref": "#/components/schemas/Task"
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/Task"
+                    }
+                  ],
+                  "oneOf": [
+                    {}
+                  ]
+                },
+                {
+                  "type": "null"
                 }
-              ],
-              "oneOf": [
-                {}
               ]
             }
           }

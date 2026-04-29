@@ -171,10 +171,7 @@ pub mod types {
     ///    "stranger-things": {
     ///      "type": "array",
     ///      "items": {
-    ///        "oneOf": [
-    ///          {
-    ///            "type": "null"
-    ///          },
+    ///        "anyOf": [
     ///          {
     ///            "allOf": [
     ///              {
@@ -184,6 +181,9 @@ pub mod types {
     ///            "oneOf": [
     ///              {}
     ///            ]
+    ///          },
+    ///          {
+    ///            "type": "null"
     ///          }
     ///        ]
     ///      }
@@ -191,16 +191,16 @@ pub mod types {
     ///    "things": {
     ///      "type": "array",
     ///      "items": {
-    ///        "oneOf": [
-    ///          {
-    ///            "type": "null"
-    ///          },
+    ///        "anyOf": [
     ///          {
     ///            "allOf": [
     ///              {
     ///                "$ref": "#/components/schemas/Task"
     ///              }
     ///            ]
+    ///          },
+    ///          {
+    ///            "type": "null"
     ///          }
     ///        ]
     ///      }
@@ -2430,6 +2430,18 @@ impl Client {
         builder::ControlResume::new(self)
     }
 
+    ///Sends a `GET` request to `/v1/header-arg`
+    ///
+    ///```ignore
+    /// let response = client.header_arg()
+    ///    .accept_language(accept_language)
+    ///    .send()
+    ///    .await;
+    /// ```
+    pub fn header_arg(&self) -> builder::HeaderArg<'_> {
+        builder::HeaderArg::new(self)
+    }
+
     ///Sends a `GET` request to `/v1/task/{Task}`
     ///
     ///```ignore
@@ -2501,6 +2513,18 @@ impl Client {
     /// ```
     pub fn task_output_download(&self) -> builder::TaskOutputDownload<'_> {
         builder::TaskOutputDownload::new(self)
+    }
+
+    ///Sends a `GET` request to `/v1/things`
+    ///
+    ///```ignore
+    /// let response = client.get_thing_or_things()
+    ///    .id(id)
+    ///    .send()
+    ///    .await;
+    /// ```
+    pub fn get_thing_or_things(&self) -> builder::GetThingOrThings<'_> {
+        builder::GetThingOrThings::new(self)
     }
 
     ///Sends a `POST` request to `/v1/users`
@@ -2634,30 +2658,6 @@ impl Client {
     pub fn workers_recycle(&self) -> builder::WorkersRecycle<'_> {
         builder::WorkersRecycle::new(self)
     }
-
-    ///Sends a `GET` request to `/v1/things`
-    ///
-    ///```ignore
-    /// let response = client.get_thing_or_things()
-    ///    .id(id)
-    ///    .send()
-    ///    .await;
-    /// ```
-    pub fn get_thing_or_things(&self) -> builder::GetThingOrThings<'_> {
-        builder::GetThingOrThings::new(self)
-    }
-
-    ///Sends a `GET` request to `/v1/header-arg`
-    ///
-    ///```ignore
-    /// let response = client.header_arg()
-    ///    .accept_language(accept_language)
-    ///    .send()
-    ///    .await;
-    /// ```
-    pub fn header_arg(&self) -> builder::HeaderArg<'_> {
-        builder::HeaderArg::new(self)
-    }
 }
 
 /// Types for composing operation parameters.
@@ -2749,6 +2749,65 @@ pub mod builder {
             match response.status().as_u16() {
                 200u16 => Ok(ResponseValue::empty(response)),
                 _ => Err(Error::UnexpectedResponse(response)),
+            }
+        }
+    }
+
+    ///Builder for [`Client::header_arg`]
+    ///
+    ///[`Client::header_arg`]: super::Client::header_arg
+    #[derive(Debug, Clone)]
+    pub struct HeaderArg<'a> {
+        client: &'a super::Client,
+        accept_language: Result<Option<types::HeaderArgAcceptLanguage>, String>,
+    }
+
+    impl<'a> HeaderArg<'a> {
+        pub fn new(client: &'a super::Client) -> Self {
+            Self {
+                client: client,
+                accept_language: Ok(None),
+            }
+        }
+
+        pub fn accept_language<V>(mut self, value: V) -> Self
+        where
+            V: std::convert::TryInto<types::HeaderArgAcceptLanguage>,
+        {
+            self.accept_language = value.try_into().map(Some).map_err(|_| {
+                "conversion to `HeaderArgAcceptLanguage` for accept_language failed".to_string()
+            });
+            self
+        }
+
+        ///Sends a `GET` request to `/v1/header-arg`
+        pub async fn send(self) -> Result<ResponseValue<()>, Error<()>> {
+            let Self {
+                client,
+                accept_language,
+            } = self;
+            let accept_language = accept_language.map_err(Error::InvalidRequest)?;
+            let url = format!("{}/v1/header-arg", client.baseurl,);
+            let mut header_map = ::reqwest::header::HeaderMap::with_capacity(2usize);
+            header_map.append(
+                ::reqwest::header::HeaderName::from_static("api-version"),
+                ::reqwest::header::HeaderValue::from_static(super::Client::api_version()),
+            );
+            if let Some(value) = accept_language {
+                header_map.append("accept-language", value.to_string().try_into()?);
+            }
+            #[allow(unused_mut)]
+            let mut request = client.client.get(url).headers(header_map).build()?;
+            let info = OperationInfo {
+                operation_id: "header_arg",
+            };
+            client.pre(&mut request, &info).await?;
+            let result = client.exec(request, &info).await;
+            client.post(&result, &info).await?;
+            let response = result?;
+            match response.status().as_u16() {
+                200..=299 => Ok(ResponseValue::empty(response)),
+                _ => Err(Error::ErrorResponse(ResponseValue::empty(response))),
             }
         }
     }
@@ -3161,6 +3220,69 @@ pub mod builder {
             let response = result?;
             match response.status().as_u16() {
                 200..=299 => Ok(ResponseValue::stream(response)),
+                _ => Err(Error::UnexpectedResponse(response)),
+            }
+        }
+    }
+
+    ///Builder for [`Client::get_thing_or_things`]
+    ///
+    ///[`Client::get_thing_or_things`]: super::Client::get_thing_or_things
+    #[derive(Debug, Clone)]
+    pub struct GetThingOrThings<'a> {
+        client: &'a super::Client,
+        id: Result<Option<types::GetThingOrThingsId>, String>,
+    }
+
+    impl<'a> GetThingOrThings<'a> {
+        pub fn new(client: &'a super::Client) -> Self {
+            Self {
+                client: client,
+                id: Ok(None),
+            }
+        }
+
+        pub fn id<V>(mut self, value: V) -> Self
+        where
+            V: std::convert::TryInto<types::GetThingOrThingsId>,
+        {
+            self.id = value
+                .try_into()
+                .map(Some)
+                .map_err(|_| "conversion to `GetThingOrThingsId` for id failed".to_string());
+            self
+        }
+
+        ///Sends a `GET` request to `/v1/things`
+        pub async fn send(self) -> Result<ResponseValue<::std::string::String>, Error<()>> {
+            let Self { client, id } = self;
+            let id = id.map_err(Error::InvalidRequest)?;
+            let url = format!("{}/v1/things", client.baseurl,);
+            let mut header_map = ::reqwest::header::HeaderMap::with_capacity(1usize);
+            header_map.append(
+                ::reqwest::header::HeaderName::from_static("api-version"),
+                ::reqwest::header::HeaderValue::from_static(super::Client::api_version()),
+            );
+            #[allow(unused_mut)]
+            let mut request = client
+                .client
+                .get(url)
+                .header(
+                    ::reqwest::header::ACCEPT,
+                    ::reqwest::header::HeaderValue::from_static("application/json"),
+                )
+                .query(&progenitor_client::QueryParam::new("id", &id))
+                .headers(header_map)
+                .build()?;
+            let info = OperationInfo {
+                operation_id: "get_thing_or_things",
+            };
+            client.pre(&mut request, &info).await?;
+            let result = client.exec(request, &info).await;
+            client.post(&result, &info).await?;
+            let response = result?;
+            match response.status().as_u16() {
+                200u16 => ResponseValue::from_response(response).await,
                 _ => Err(Error::UnexpectedResponse(response)),
             }
         }
@@ -3897,128 +4019,6 @@ pub mod builder {
             match response.status().as_u16() {
                 200u16 => Ok(ResponseValue::empty(response)),
                 _ => Err(Error::UnexpectedResponse(response)),
-            }
-        }
-    }
-
-    ///Builder for [`Client::get_thing_or_things`]
-    ///
-    ///[`Client::get_thing_or_things`]: super::Client::get_thing_or_things
-    #[derive(Debug, Clone)]
-    pub struct GetThingOrThings<'a> {
-        client: &'a super::Client,
-        id: Result<Option<types::GetThingOrThingsId>, String>,
-    }
-
-    impl<'a> GetThingOrThings<'a> {
-        pub fn new(client: &'a super::Client) -> Self {
-            Self {
-                client: client,
-                id: Ok(None),
-            }
-        }
-
-        pub fn id<V>(mut self, value: V) -> Self
-        where
-            V: std::convert::TryInto<types::GetThingOrThingsId>,
-        {
-            self.id = value
-                .try_into()
-                .map(Some)
-                .map_err(|_| "conversion to `GetThingOrThingsId` for id failed".to_string());
-            self
-        }
-
-        ///Sends a `GET` request to `/v1/things`
-        pub async fn send(self) -> Result<ResponseValue<::std::string::String>, Error<()>> {
-            let Self { client, id } = self;
-            let id = id.map_err(Error::InvalidRequest)?;
-            let url = format!("{}/v1/things", client.baseurl,);
-            let mut header_map = ::reqwest::header::HeaderMap::with_capacity(1usize);
-            header_map.append(
-                ::reqwest::header::HeaderName::from_static("api-version"),
-                ::reqwest::header::HeaderValue::from_static(super::Client::api_version()),
-            );
-            #[allow(unused_mut)]
-            let mut request = client
-                .client
-                .get(url)
-                .header(
-                    ::reqwest::header::ACCEPT,
-                    ::reqwest::header::HeaderValue::from_static("application/json"),
-                )
-                .query(&progenitor_client::QueryParam::new("id", &id))
-                .headers(header_map)
-                .build()?;
-            let info = OperationInfo {
-                operation_id: "get_thing_or_things",
-            };
-            client.pre(&mut request, &info).await?;
-            let result = client.exec(request, &info).await;
-            client.post(&result, &info).await?;
-            let response = result?;
-            match response.status().as_u16() {
-                200u16 => ResponseValue::from_response(response).await,
-                _ => Err(Error::UnexpectedResponse(response)),
-            }
-        }
-    }
-
-    ///Builder for [`Client::header_arg`]
-    ///
-    ///[`Client::header_arg`]: super::Client::header_arg
-    #[derive(Debug, Clone)]
-    pub struct HeaderArg<'a> {
-        client: &'a super::Client,
-        accept_language: Result<Option<types::HeaderArgAcceptLanguage>, String>,
-    }
-
-    impl<'a> HeaderArg<'a> {
-        pub fn new(client: &'a super::Client) -> Self {
-            Self {
-                client: client,
-                accept_language: Ok(None),
-            }
-        }
-
-        pub fn accept_language<V>(mut self, value: V) -> Self
-        where
-            V: std::convert::TryInto<types::HeaderArgAcceptLanguage>,
-        {
-            self.accept_language = value.try_into().map(Some).map_err(|_| {
-                "conversion to `HeaderArgAcceptLanguage` for accept_language failed".to_string()
-            });
-            self
-        }
-
-        ///Sends a `GET` request to `/v1/header-arg`
-        pub async fn send(self) -> Result<ResponseValue<()>, Error<()>> {
-            let Self {
-                client,
-                accept_language,
-            } = self;
-            let accept_language = accept_language.map_err(Error::InvalidRequest)?;
-            let url = format!("{}/v1/header-arg", client.baseurl,);
-            let mut header_map = ::reqwest::header::HeaderMap::with_capacity(2usize);
-            header_map.append(
-                ::reqwest::header::HeaderName::from_static("api-version"),
-                ::reqwest::header::HeaderValue::from_static(super::Client::api_version()),
-            );
-            if let Some(value) = accept_language {
-                header_map.append("accept-language", value.to_string().try_into()?);
-            }
-            #[allow(unused_mut)]
-            let mut request = client.client.get(url).headers(header_map).build()?;
-            let info = OperationInfo {
-                operation_id: "header_arg",
-            };
-            client.pre(&mut request, &info).await?;
-            let result = client.exec(request, &info).await;
-            client.post(&result, &info).await?;
-            let response = result?;
-            match response.status().as_u16() {
-                200..=299 => Ok(ResponseValue::empty(response)),
-                _ => Err(Error::ErrorResponse(ResponseValue::empty(response))),
             }
         }
     }

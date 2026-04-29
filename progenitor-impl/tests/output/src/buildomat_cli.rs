@@ -14,12 +14,14 @@ impl<T: CliConfig> Cli<T> {
         match cmd {
             CliCommand::ControlHold => Self::cli_control_hold(),
             CliCommand::ControlResume => Self::cli_control_resume(),
+            CliCommand::HeaderArg => Self::cli_header_arg(),
             CliCommand::TaskGet => Self::cli_task_get(),
             CliCommand::TasksGet => Self::cli_tasks_get(),
             CliCommand::TaskSubmit => Self::cli_task_submit(),
             CliCommand::TaskEventsGet => Self::cli_task_events_get(),
             CliCommand::TaskOutputsGet => Self::cli_task_outputs_get(),
             CliCommand::TaskOutputDownload => Self::cli_task_output_download(),
+            CliCommand::GetThingOrThings => Self::cli_get_thing_or_things(),
             CliCommand::UserCreate => Self::cli_user_create(),
             CliCommand::Whoami => Self::cli_whoami(),
             CliCommand::WhoamiPutName => Self::cli_whoami_put_name(),
@@ -31,8 +33,6 @@ impl<T: CliConfig> Cli<T> {
             CliCommand::WorkerTaskAddOutput => Self::cli_worker_task_add_output(),
             CliCommand::WorkersList => Self::cli_workers_list(),
             CliCommand::WorkersRecycle => Self::cli_workers_recycle(),
-            CliCommand::GetThingOrThings => Self::cli_get_thing_or_things(),
-            CliCommand::HeaderArg => Self::cli_header_arg(),
         }
     }
 
@@ -42,6 +42,21 @@ impl<T: CliConfig> Cli<T> {
 
     pub fn cli_control_resume() -> ::clap::Command {
         ::clap::Command::new("")
+    }
+
+    pub fn cli_header_arg() -> ::clap::Command {
+        ::clap::Command::new("").arg(
+            ::clap::Arg::new("accept-language")
+                .long("accept-language")
+                .value_parser(::clap::builder::TypedValueParser::map(
+                    ::clap::builder::PossibleValuesParser::new([
+                        types::HeaderArgAcceptLanguage::De.to_string(),
+                        types::HeaderArgAcceptLanguage::En.to_string(),
+                    ]),
+                    |s| types::HeaderArgAcceptLanguage::try_from(s).unwrap(),
+                ))
+                .required(false),
+        )
     }
 
     pub fn cli_task_get() -> ::clap::Command {
@@ -132,6 +147,15 @@ impl<T: CliConfig> Cli<T> {
                     .value_parser(::clap::value_parser!(::std::string::String))
                     .required(true),
             )
+    }
+
+    pub fn cli_get_thing_or_things() -> ::clap::Command {
+        ::clap::Command::new("").arg(
+            ::clap::Arg::new("id")
+                .long("id")
+                .value_parser(::clap::value_parser!(types::GetThingOrThingsId))
+                .required(false),
+        )
     }
 
     pub fn cli_user_create() -> ::clap::Command {
@@ -327,30 +351,6 @@ impl<T: CliConfig> Cli<T> {
         ::clap::Command::new("")
     }
 
-    pub fn cli_get_thing_or_things() -> ::clap::Command {
-        ::clap::Command::new("").arg(
-            ::clap::Arg::new("id")
-                .long("id")
-                .value_parser(::clap::value_parser!(types::GetThingOrThingsId))
-                .required(false),
-        )
-    }
-
-    pub fn cli_header_arg() -> ::clap::Command {
-        ::clap::Command::new("").arg(
-            ::clap::Arg::new("accept-language")
-                .long("accept-language")
-                .value_parser(::clap::builder::TypedValueParser::map(
-                    ::clap::builder::PossibleValuesParser::new([
-                        types::HeaderArgAcceptLanguage::De.to_string(),
-                        types::HeaderArgAcceptLanguage::En.to_string(),
-                    ]),
-                    |s| types::HeaderArgAcceptLanguage::try_from(s).unwrap(),
-                ))
-                .required(false),
-        )
-    }
-
     pub async fn execute(
         &self,
         cmd: CliCommand,
@@ -359,12 +359,14 @@ impl<T: CliConfig> Cli<T> {
         match cmd {
             CliCommand::ControlHold => self.execute_control_hold(matches).await,
             CliCommand::ControlResume => self.execute_control_resume(matches).await,
+            CliCommand::HeaderArg => self.execute_header_arg(matches).await,
             CliCommand::TaskGet => self.execute_task_get(matches).await,
             CliCommand::TasksGet => self.execute_tasks_get(matches).await,
             CliCommand::TaskSubmit => self.execute_task_submit(matches).await,
             CliCommand::TaskEventsGet => self.execute_task_events_get(matches).await,
             CliCommand::TaskOutputsGet => self.execute_task_outputs_get(matches).await,
             CliCommand::TaskOutputDownload => self.execute_task_output_download(matches).await,
+            CliCommand::GetThingOrThings => self.execute_get_thing_or_things(matches).await,
             CliCommand::UserCreate => self.execute_user_create(matches).await,
             CliCommand::Whoami => self.execute_whoami(matches).await,
             CliCommand::WhoamiPutName => self.execute_whoami_put_name(matches).await,
@@ -378,8 +380,6 @@ impl<T: CliConfig> Cli<T> {
             CliCommand::WorkerTaskAddOutput => self.execute_worker_task_add_output(matches).await,
             CliCommand::WorkersList => self.execute_workers_list(matches).await,
             CliCommand::WorkersRecycle => self.execute_workers_recycle(matches).await,
-            CliCommand::GetThingOrThings => self.execute_get_thing_or_things(matches).await,
-            CliCommand::HeaderArg => self.execute_header_arg(matches).await,
         }
     }
 
@@ -402,6 +402,26 @@ impl<T: CliConfig> Cli<T> {
     pub async fn execute_control_resume(&self, matches: &::clap::ArgMatches) -> anyhow::Result<()> {
         let mut request = self.client.control_resume();
         self.config.execute_control_resume(matches, &mut request)?;
+        let result = request.send().await;
+        match result {
+            Ok(r) => {
+                self.config.success_no_item(&r);
+                Ok(())
+            }
+            Err(r) => {
+                self.config.error(&r);
+                Err(anyhow::Error::new(r))
+            }
+        }
+    }
+
+    pub async fn execute_header_arg(&self, matches: &::clap::ArgMatches) -> anyhow::Result<()> {
+        let mut request = self.client.header_arg();
+        if let Some(value) = matches.get_one::<types::HeaderArgAcceptLanguage>("accept-language") {
+            request = request.accept_language(value.clone());
+        }
+
+        self.config.execute_header_arg(matches, &mut request)?;
         let result = request.send().await;
         match result {
             Ok(r) => {
@@ -557,6 +577,30 @@ impl<T: CliConfig> Cli<T> {
         match result {
             Ok(r) => {
                 todo!()
+            }
+            Err(r) => {
+                self.config.error(&r);
+                Err(anyhow::Error::new(r))
+            }
+        }
+    }
+
+    pub async fn execute_get_thing_or_things(
+        &self,
+        matches: &::clap::ArgMatches,
+    ) -> anyhow::Result<()> {
+        let mut request = self.client.get_thing_or_things();
+        if let Some(value) = matches.get_one::<types::GetThingOrThingsId>("id") {
+            request = request.id(value.clone());
+        }
+
+        self.config
+            .execute_get_thing_or_things(matches, &mut request)?;
+        let result = request.send().await;
+        match result {
+            Ok(r) => {
+                self.config.success_item(&r);
+                Ok(())
             }
             Err(r) => {
                 self.config.error(&r);
@@ -858,50 +902,6 @@ impl<T: CliConfig> Cli<T> {
             }
         }
     }
-
-    pub async fn execute_get_thing_or_things(
-        &self,
-        matches: &::clap::ArgMatches,
-    ) -> anyhow::Result<()> {
-        let mut request = self.client.get_thing_or_things();
-        if let Some(value) = matches.get_one::<types::GetThingOrThingsId>("id") {
-            request = request.id(value.clone());
-        }
-
-        self.config
-            .execute_get_thing_or_things(matches, &mut request)?;
-        let result = request.send().await;
-        match result {
-            Ok(r) => {
-                self.config.success_item(&r);
-                Ok(())
-            }
-            Err(r) => {
-                self.config.error(&r);
-                Err(anyhow::Error::new(r))
-            }
-        }
-    }
-
-    pub async fn execute_header_arg(&self, matches: &::clap::ArgMatches) -> anyhow::Result<()> {
-        let mut request = self.client.header_arg();
-        if let Some(value) = matches.get_one::<types::HeaderArgAcceptLanguage>("accept-language") {
-            request = request.accept_language(value.clone());
-        }
-
-        self.config.execute_header_arg(matches, &mut request)?;
-        let result = request.send().await;
-        match result {
-            Ok(r) => {
-                self.config.success_no_item(&r);
-                Ok(())
-            }
-            Err(r) => {
-                self.config.error(&r);
-                Err(anyhow::Error::new(r))
-            }
-        }
-    }
 }
 
 pub trait CliConfig {
@@ -936,6 +936,14 @@ pub trait CliConfig {
         &self,
         matches: &::clap::ArgMatches,
         request: &mut builder::ControlResume,
+    ) -> anyhow::Result<()> {
+        Ok(())
+    }
+
+    fn execute_header_arg(
+        &self,
+        matches: &::clap::ArgMatches,
+        request: &mut builder::HeaderArg,
     ) -> anyhow::Result<()> {
         Ok(())
     }
@@ -984,6 +992,14 @@ pub trait CliConfig {
         &self,
         matches: &::clap::ArgMatches,
         request: &mut builder::TaskOutputDownload,
+    ) -> anyhow::Result<()> {
+        Ok(())
+    }
+
+    fn execute_get_thing_or_things(
+        &self,
+        matches: &::clap::ArgMatches,
+        request: &mut builder::GetThingOrThings,
     ) -> anyhow::Result<()> {
         Ok(())
     }
@@ -1075,34 +1091,20 @@ pub trait CliConfig {
     ) -> anyhow::Result<()> {
         Ok(())
     }
-
-    fn execute_get_thing_or_things(
-        &self,
-        matches: &::clap::ArgMatches,
-        request: &mut builder::GetThingOrThings,
-    ) -> anyhow::Result<()> {
-        Ok(())
-    }
-
-    fn execute_header_arg(
-        &self,
-        matches: &::clap::ArgMatches,
-        request: &mut builder::HeaderArg,
-    ) -> anyhow::Result<()> {
-        Ok(())
-    }
 }
 
 #[derive(Copy, Clone, Debug)]
 pub enum CliCommand {
     ControlHold,
     ControlResume,
+    HeaderArg,
     TaskGet,
     TasksGet,
     TaskSubmit,
     TaskEventsGet,
     TaskOutputsGet,
     TaskOutputDownload,
+    GetThingOrThings,
     UserCreate,
     Whoami,
     WhoamiPutName,
@@ -1114,8 +1116,6 @@ pub enum CliCommand {
     WorkerTaskAddOutput,
     WorkersList,
     WorkersRecycle,
-    GetThingOrThings,
-    HeaderArg,
 }
 
 impl CliCommand {
@@ -1123,12 +1123,14 @@ impl CliCommand {
         vec![
             CliCommand::ControlHold,
             CliCommand::ControlResume,
+            CliCommand::HeaderArg,
             CliCommand::TaskGet,
             CliCommand::TasksGet,
             CliCommand::TaskSubmit,
             CliCommand::TaskEventsGet,
             CliCommand::TaskOutputsGet,
             CliCommand::TaskOutputDownload,
+            CliCommand::GetThingOrThings,
             CliCommand::UserCreate,
             CliCommand::Whoami,
             CliCommand::WhoamiPutName,
@@ -1140,8 +1142,6 @@ impl CliCommand {
             CliCommand::WorkerTaskAddOutput,
             CliCommand::WorkersList,
             CliCommand::WorkersRecycle,
-            CliCommand::GetThingOrThings,
-            CliCommand::HeaderArg,
         ]
         .into_iter()
     }
@@ -1150,12 +1150,14 @@ impl CliCommand {
         match self {
             CliCommand::ControlHold => "control_hold",
             CliCommand::ControlResume => "control_resume",
+            CliCommand::HeaderArg => "header_arg",
             CliCommand::TaskGet => "task_get",
             CliCommand::TasksGet => "tasks_get",
             CliCommand::TaskSubmit => "task_submit",
             CliCommand::TaskEventsGet => "task_events_get",
             CliCommand::TaskOutputsGet => "task_outputs_get",
             CliCommand::TaskOutputDownload => "task_output_download",
+            CliCommand::GetThingOrThings => "get_thing_or_things",
             CliCommand::UserCreate => "user_create",
             CliCommand::Whoami => "whoami",
             CliCommand::WhoamiPutName => "whoami_put_name",
@@ -1167,8 +1169,6 @@ impl CliCommand {
             CliCommand::WorkerTaskAddOutput => "worker_task_add_output",
             CliCommand::WorkersList => "workers_list",
             CliCommand::WorkersRecycle => "workers_recycle",
-            CliCommand::GetThingOrThings => "get_thing_or_things",
-            CliCommand::HeaderArg => "header_arg",
         }
     }
 }

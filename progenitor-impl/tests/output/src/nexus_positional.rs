@@ -2074,16 +2074,16 @@ pub mod types {
     ///      ],
     ///      "properties": {
     ///        "pool_name": {
-    ///          "oneOf": [
-    ///            {
-    ///              "type": "null"
-    ///            },
+    ///          "anyOf": [
     ///            {
     ///              "allOf": [
     ///                {
     ///                  "$ref": "#/components/schemas/Name"
     ///                }
     ///              ]
+    ///            },
+    ///            {
+    ///              "type": "null"
     ///            }
     ///          ]
     ///        },
@@ -2559,17 +2559,17 @@ pub mod types {
     ///      "type": "string"
     ///    },
     ///    "digest": {
-    ///      "description": "Hash of the image contents, if applicable",
-    ///      "oneOf": [
+    ///      "anyOf": [
     ///        {
-    ///          "type": "null"
-    ///        },
-    ///        {
+    ///          "description": "Hash of the image contents, if applicable",
     ///          "allOf": [
     ///            {
     ///              "$ref": "#/components/schemas/Digest"
     ///            }
     ///          ]
+    ///        },
+    ///        {
+    ///          "type": "null"
     ///        }
     ///      ]
     ///    },
@@ -2631,7 +2631,6 @@ pub mod types {
         pub block_size: ByteCount,
         ///human-readable free-form text about a resource
         pub description: ::std::string::String,
-        ///Hash of the image contents, if applicable
         #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
         pub digest: ::std::option::Option<Digest>,
         ///Image distribution
@@ -3504,17 +3503,17 @@ pub mod types {
     ///      "type": "string"
     ///    },
     ///    "digest": {
-    ///      "description": "Hash of the image contents, if applicable",
-    ///      "oneOf": [
+    ///      "anyOf": [
     ///        {
-    ///          "type": "null"
-    ///        },
-    ///        {
+    ///          "description": "Hash of the image contents, if applicable",
     ///          "allOf": [
     ///            {
     ///              "$ref": "#/components/schemas/Digest"
     ///            }
     ///          ]
+    ///        },
+    ///        {
+    ///          "type": "null"
     ///        }
     ///      ]
     ///    },
@@ -3580,7 +3579,6 @@ pub mod types {
         pub block_size: ByteCount,
         ///human-readable free-form text about a resource
         pub description: ::std::string::String,
-        ///Hash of the image contents, if applicable
         #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
         pub digest: ::std::option::Option<Digest>,
         ///unique, immutable, system-controlled identifier for each resource
@@ -4971,16 +4969,16 @@ pub mod types {
     ///      ]
     ///    },
     ///    "name": {
-    ///      "oneOf": [
-    ///        {
-    ///          "type": "null"
-    ///        },
+    ///      "anyOf": [
     ///        {
     ///          "allOf": [
     ///            {
     ///              "$ref": "#/components/schemas/Name"
     ///            }
     ///          ]
+    ///        },
+    ///        {
+    ///          "type": "null"
     ///        }
     ///      ]
     ///    }
@@ -6189,16 +6187,16 @@ pub mod types {
     ///      ]
     ///    },
     ///    "name": {
-    ///      "oneOf": [
-    ///        {
-    ///          "type": "null"
-    ///        },
+    ///      "anyOf": [
     ///        {
     ///          "allOf": [
     ///            {
     ///              "$ref": "#/components/schemas/Name"
     ///            }
     ///          ]
+    ///        },
+    ///        {
+    ///          "type": "null"
     ///        }
     ///      ]
     ///    },
@@ -6629,16 +6627,16 @@ pub mod types {
     ///      ]
     ///    },
     ///    "name": {
-    ///      "oneOf": [
-    ///        {
-    ///          "type": "null"
-    ///        },
+    ///      "anyOf": [
     ///        {
     ///          "allOf": [
     ///            {
     ///              "$ref": "#/components/schemas/Name"
     ///            }
     ///          ]
+    ///        },
+    ///        {
+    ///          "type": "null"
     ///        }
     ///      ]
     ///    }
@@ -7255,16 +7253,16 @@ pub mod types {
     ///      ]
     ///    },
     ///    "name": {
-    ///      "oneOf": [
-    ///        {
-    ///          "type": "null"
-    ///        },
+    ///      "anyOf": [
     ///        {
     ///          "allOf": [
     ///            {
     ///              "$ref": "#/components/schemas/Name"
     ///            }
     ///          ]
+    ///        },
+    ///        {
+    ///          "type": "null"
     ///        }
     ///      ]
     ///    }
@@ -8123,16 +8121,16 @@ pub mod types {
     ///      "$ref": "#/components/schemas/RouteDestination"
     ///    },
     ///    "name": {
-    ///      "oneOf": [
-    ///        {
-    ///          "type": "null"
-    ///        },
+    ///      "anyOf": [
     ///        {
     ///          "allOf": [
     ///            {
     ///              "$ref": "#/components/schemas/Name"
     ///            }
     ///          ]
+    ///        },
+    ///        {
+    ///          "type": "null"
     ///        }
     ///      ]
     ///    },
@@ -8575,17 +8573,17 @@ pub mod types {
     ///      "$ref": "#/components/schemas/Name"
     ///    },
     ///    "signing_keypair": {
-    ///      "description": "optional request signing key pair",
-    ///      "oneOf": [
+    ///      "anyOf": [
     ///        {
-    ///          "type": "null"
-    ///        },
-    ///        {
+    ///          "description": "optional request signing key pair",
     ///          "allOf": [
     ///            {
     ///              "$ref": "#/components/schemas/DerEncodedKeyPair"
     ///            }
     ///          ]
+    ///        },
+    ///        {
+    ///          "type": "null"
     ///        }
     ///      ]
     ///    },
@@ -8622,7 +8620,6 @@ pub mod types {
         ///the source of an identity provider metadata descriptor
         pub idp_metadata_source: IdpMetadataSource,
         pub name: Name,
-        ///optional request signing key pair
         #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
         pub signing_keypair: ::std::option::Option<DerEncodedKeyPair>,
         ///service provider endpoint where the idp should send log out requests
@@ -11182,20 +11179,20 @@ pub mod types {
     ///      "$ref": "#/components/schemas/Name"
     ///    },
     ///    "ipv6_prefix": {
-    ///      "description": "The IPv6 prefix for this VPC.\n\nAll IPv6 subnets
-    /// created from this VPC must be taken from this range, which sould be a
-    /// Unique Local Address in the range `fd00::/48`. The default VPC Subnet
-    /// will have the first `/64` range from this prefix.",
-    ///      "oneOf": [
+    ///      "anyOf": [
     ///        {
-    ///          "type": "null"
-    ///        },
-    ///        {
+    ///          "description": "The IPv6 prefix for this VPC.\n\nAll IPv6
+    /// subnets created from this VPC must be taken from this range, which sould
+    /// be a Unique Local Address in the range `fd00::/48`. The default VPC
+    /// Subnet will have the first `/64` range from this prefix.",
     ///          "allOf": [
     ///            {
     ///              "$ref": "#/components/schemas/Ipv6Net"
     ///            }
     ///          ]
+    ///        },
+    ///        {
+    ///          "type": "null"
     ///        }
     ///      ]
     ///    },
@@ -11210,12 +11207,6 @@ pub mod types {
     pub struct VpcCreate {
         pub description: ::std::string::String,
         pub dns_name: Name,
-        ///The IPv6 prefix for this VPC.
-        ///
-        ///All IPv6 subnets created from this VPC must be taken from this
-        /// range, which sould be a Unique Local Address in the range
-        /// `fd00::/48`. The default VPC Subnet will have the first `/64` range
-        /// from this prefix.
         #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
         pub ipv6_prefix: ::std::option::Option<Ipv6Net>,
         pub name: Name,
@@ -12487,16 +12478,16 @@ pub mod types {
     ///      ]
     ///    },
     ///    "name": {
-    ///      "oneOf": [
-    ///        {
-    ///          "type": "null"
-    ///        },
+    ///      "anyOf": [
     ///        {
     ///          "allOf": [
     ///            {
     ///              "$ref": "#/components/schemas/Name"
     ///            }
     ///          ]
+    ///        },
+    ///        {
+    ///          "type": "null"
     ///        }
     ///      ]
     ///    }
@@ -12648,21 +12639,21 @@ pub mod types {
     ///      ]
     ///    },
     ///    "ipv6_block": {
-    ///      "description": "The IPv6 address range for this subnet.\n\nIt must
-    /// be allocated from the RFC 4193 Unique Local Address range, with the
+    ///      "anyOf": [
+    ///        {
+    ///          "description": "The IPv6 address range for this subnet.\n\nIt
+    /// must be allocated from the RFC 4193 Unique Local Address range, with the
     /// prefix equal to the parent VPC's prefix. A random `/64` block will be
     /// assigned if one is not provided. It must not overlap with any existing
     /// subnet in the VPC.",
-    ///      "oneOf": [
-    ///        {
-    ///          "type": "null"
-    ///        },
-    ///        {
     ///          "allOf": [
     ///            {
     ///              "$ref": "#/components/schemas/Ipv6Net"
     ///            }
     ///          ]
+    ///        },
+    ///        {
+    ///          "type": "null"
     ///        }
     ///      ]
     ///    },
@@ -12681,12 +12672,6 @@ pub mod types {
         ///It must be allocated from an RFC 1918 private address range, and
         /// must not overlap with any other existing subnet in the VPC.
         pub ipv4_block: Ipv4Net,
-        ///The IPv6 address range for this subnet.
-        ///
-        ///It must be allocated from the RFC 4193 Unique Local Address range,
-        /// with the prefix equal to the parent VPC's prefix. A random `/64`
-        /// block will be assigned if one is not provided. It must not overlap
-        /// with any existing subnet in the VPC.
         #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
         pub ipv6_block: ::std::option::Option<Ipv6Net>,
         pub name: Name,
@@ -12750,16 +12735,16 @@ pub mod types {
     ///      ]
     ///    },
     ///    "name": {
-    ///      "oneOf": [
-    ///        {
-    ///          "type": "null"
-    ///        },
+    ///      "anyOf": [
     ///        {
     ///          "allOf": [
     ///            {
     ///              "$ref": "#/components/schemas/Name"
     ///            }
     ///          ]
+    ///        },
+    ///        {
+    ///          "type": "null"
     ///        }
     ///      ]
     ///    }
@@ -12801,30 +12786,30 @@ pub mod types {
     ///      ]
     ///    },
     ///    "dns_name": {
-    ///      "oneOf": [
-    ///        {
-    ///          "type": "null"
-    ///        },
+    ///      "anyOf": [
     ///        {
     ///          "allOf": [
     ///            {
     ///              "$ref": "#/components/schemas/Name"
     ///            }
     ///          ]
+    ///        },
+    ///        {
+    ///          "type": "null"
     ///        }
     ///      ]
     ///    },
     ///    "name": {
-    ///      "oneOf": [
-    ///        {
-    ///          "type": "null"
-    ///        },
+    ///      "anyOf": [
     ///        {
     ///          "allOf": [
     ///            {
     ///              "$ref": "#/components/schemas/Name"
     ///            }
     ///          ]
+    ///        },
+    ///        {
+    ///          "type": "null"
     ///        }
     ///      ]
     ///    }
@@ -20568,6 +20553,228 @@ impl Client {
         }
     }
 
+    ///Fetch the IP pool used for Oxide services
+    ///
+    ///Sends a `GET` request to `/system/ip-pools-service`
+    pub async fn ip_pool_service_view<'a>(
+        &'a self,
+    ) -> Result<ResponseValue<types::IpPool>, Error<types::Error>> {
+        let url = format!("{}/system/ip-pools-service", self.baseurl,);
+        let mut header_map = ::reqwest::header::HeaderMap::with_capacity(1usize);
+        header_map.append(
+            ::reqwest::header::HeaderName::from_static("api-version"),
+            ::reqwest::header::HeaderValue::from_static(Self::api_version()),
+        );
+        #[allow(unused_mut)]
+        let mut request = self
+            .client
+            .get(url)
+            .header(
+                ::reqwest::header::ACCEPT,
+                ::reqwest::header::HeaderValue::from_static("application/json"),
+            )
+            .headers(header_map)
+            .build()?;
+        let info = OperationInfo {
+            operation_id: "ip_pool_service_view",
+        };
+        self.pre(&mut request, &info).await?;
+        let result = self.exec(request, &info).await;
+        self.post(&result, &info).await?;
+        let response = result?;
+        match response.status().as_u16() {
+            200u16 => ResponseValue::from_response(response).await,
+            400u16..=499u16 => Err(Error::ErrorResponse(
+                ResponseValue::from_response(response).await?,
+            )),
+            500u16..=599u16 => Err(Error::ErrorResponse(
+                ResponseValue::from_response(response).await?,
+            )),
+            _ => Err(Error::UnexpectedResponse(response)),
+        }
+    }
+
+    ///List ranges for the IP pool used for Oxide services
+    ///
+    ///Ranges are ordered by their first address.
+    ///
+    ///Sends a `GET` request to `/system/ip-pools-service/ranges`
+    ///
+    ///Arguments:
+    /// - `limit`: Maximum number of items returned by a single call
+    /// - `page_token`: Token returned by previous call to retrieve the
+    ///   subsequent page
+    pub async fn ip_pool_service_range_list<'a>(
+        &'a self,
+        limit: Option<::std::num::NonZeroU32>,
+        page_token: Option<&'a str>,
+    ) -> Result<ResponseValue<types::IpPoolRangeResultsPage>, Error<types::Error>> {
+        let url = format!("{}/system/ip-pools-service/ranges", self.baseurl,);
+        let mut header_map = ::reqwest::header::HeaderMap::with_capacity(1usize);
+        header_map.append(
+            ::reqwest::header::HeaderName::from_static("api-version"),
+            ::reqwest::header::HeaderValue::from_static(Self::api_version()),
+        );
+        #[allow(unused_mut)]
+        let mut request = self
+            .client
+            .get(url)
+            .header(
+                ::reqwest::header::ACCEPT,
+                ::reqwest::header::HeaderValue::from_static("application/json"),
+            )
+            .query(&progenitor_client::QueryParam::new("limit", &limit))
+            .query(&progenitor_client::QueryParam::new(
+                "page_token",
+                &page_token,
+            ))
+            .headers(header_map)
+            .build()?;
+        let info = OperationInfo {
+            operation_id: "ip_pool_service_range_list",
+        };
+        self.pre(&mut request, &info).await?;
+        let result = self.exec(request, &info).await;
+        self.post(&result, &info).await?;
+        let response = result?;
+        match response.status().as_u16() {
+            200u16 => ResponseValue::from_response(response).await,
+            400u16..=499u16 => Err(Error::ErrorResponse(
+                ResponseValue::from_response(response).await?,
+            )),
+            500u16..=599u16 => Err(Error::ErrorResponse(
+                ResponseValue::from_response(response).await?,
+            )),
+            _ => Err(Error::UnexpectedResponse(response)),
+        }
+    }
+
+    ///List ranges for the IP pool used for Oxide services as a Stream
+    ///
+    ///Ranges are ordered by their first address.
+    ///
+    ///Sends repeated `GET` requests to `/system/ip-pools-service/ranges` until
+    /// there are no more results.
+    ///
+    ///Arguments:
+    /// - `limit`: Maximum number of items returned by a single call
+    pub fn ip_pool_service_range_list_stream<'a>(
+        &'a self,
+        limit: Option<::std::num::NonZeroU32>,
+    ) -> impl futures::Stream<Item = Result<types::IpPoolRange, Error<types::Error>>> + Unpin + 'a
+    {
+        use futures::StreamExt;
+        use futures::TryFutureExt;
+        use futures::TryStreamExt;
+        self.ip_pool_service_range_list(limit, None)
+            .map_ok(move |page| {
+                let page = page.into_inner();
+                let first = futures::stream::iter(page.items).map(Ok);
+                let rest = futures::stream::try_unfold(page.next_page, move |state| async move {
+                    if state.is_none() {
+                        Ok(None)
+                    } else {
+                        self.ip_pool_service_range_list(limit, state.as_deref())
+                            .map_ok(|page| {
+                                let page = page.into_inner();
+                                Some((futures::stream::iter(page.items).map(Ok), page.next_page))
+                            })
+                            .await
+                    }
+                })
+                .try_flatten();
+                first.chain(rest)
+            })
+            .try_flatten_stream()
+            .boxed()
+    }
+
+    ///Add a range to an IP pool used for Oxide services
+    ///
+    ///Sends a `POST` request to `/system/ip-pools-service/ranges/add`
+    pub async fn ip_pool_service_range_add<'a>(
+        &'a self,
+        body: &'a types::IpRange,
+    ) -> Result<ResponseValue<types::IpPoolRange>, Error<types::Error>> {
+        let url = format!("{}/system/ip-pools-service/ranges/add", self.baseurl,);
+        let mut header_map = ::reqwest::header::HeaderMap::with_capacity(1usize);
+        header_map.append(
+            ::reqwest::header::HeaderName::from_static("api-version"),
+            ::reqwest::header::HeaderValue::from_static(Self::api_version()),
+        );
+        #[allow(unused_mut)]
+        let mut request = self
+            .client
+            .post(url)
+            .header(
+                ::reqwest::header::ACCEPT,
+                ::reqwest::header::HeaderValue::from_static("application/json"),
+            )
+            .json(&body)
+            .headers(header_map)
+            .build()?;
+        let info = OperationInfo {
+            operation_id: "ip_pool_service_range_add",
+        };
+        self.pre(&mut request, &info).await?;
+        let result = self.exec(request, &info).await;
+        self.post(&result, &info).await?;
+        let response = result?;
+        match response.status().as_u16() {
+            201u16 => ResponseValue::from_response(response).await,
+            400u16..=499u16 => Err(Error::ErrorResponse(
+                ResponseValue::from_response(response).await?,
+            )),
+            500u16..=599u16 => Err(Error::ErrorResponse(
+                ResponseValue::from_response(response).await?,
+            )),
+            _ => Err(Error::UnexpectedResponse(response)),
+        }
+    }
+
+    ///Remove a range from an IP pool used for Oxide services
+    ///
+    ///Sends a `POST` request to `/system/ip-pools-service/ranges/remove`
+    pub async fn ip_pool_service_range_remove<'a>(
+        &'a self,
+        body: &'a types::IpRange,
+    ) -> Result<ResponseValue<()>, Error<types::Error>> {
+        let url = format!("{}/system/ip-pools-service/ranges/remove", self.baseurl,);
+        let mut header_map = ::reqwest::header::HeaderMap::with_capacity(1usize);
+        header_map.append(
+            ::reqwest::header::HeaderName::from_static("api-version"),
+            ::reqwest::header::HeaderValue::from_static(Self::api_version()),
+        );
+        #[allow(unused_mut)]
+        let mut request = self
+            .client
+            .post(url)
+            .header(
+                ::reqwest::header::ACCEPT,
+                ::reqwest::header::HeaderValue::from_static("application/json"),
+            )
+            .json(&body)
+            .headers(header_map)
+            .build()?;
+        let info = OperationInfo {
+            operation_id: "ip_pool_service_range_remove",
+        };
+        self.pre(&mut request, &info).await?;
+        let result = self.exec(request, &info).await;
+        self.post(&result, &info).await?;
+        let response = result?;
+        match response.status().as_u16() {
+            204u16 => Ok(ResponseValue::empty(response)),
+            400u16..=499u16 => Err(Error::ErrorResponse(
+                ResponseValue::from_response(response).await?,
+            )),
+            500u16..=599u16 => Err(Error::ErrorResponse(
+                ResponseValue::from_response(response).await?,
+            )),
+            _ => Err(Error::UnexpectedResponse(response)),
+        }
+    }
+
     ///Fetch an IP pool
     ///
     ///Sends a `GET` request to `/system/ip-pools/{pool_name}`
@@ -20890,228 +21097,6 @@ impl Client {
             .build()?;
         let info = OperationInfo {
             operation_id: "ip_pool_range_remove",
-        };
-        self.pre(&mut request, &info).await?;
-        let result = self.exec(request, &info).await;
-        self.post(&result, &info).await?;
-        let response = result?;
-        match response.status().as_u16() {
-            204u16 => Ok(ResponseValue::empty(response)),
-            400u16..=499u16 => Err(Error::ErrorResponse(
-                ResponseValue::from_response(response).await?,
-            )),
-            500u16..=599u16 => Err(Error::ErrorResponse(
-                ResponseValue::from_response(response).await?,
-            )),
-            _ => Err(Error::UnexpectedResponse(response)),
-        }
-    }
-
-    ///Fetch the IP pool used for Oxide services
-    ///
-    ///Sends a `GET` request to `/system/ip-pools-service`
-    pub async fn ip_pool_service_view<'a>(
-        &'a self,
-    ) -> Result<ResponseValue<types::IpPool>, Error<types::Error>> {
-        let url = format!("{}/system/ip-pools-service", self.baseurl,);
-        let mut header_map = ::reqwest::header::HeaderMap::with_capacity(1usize);
-        header_map.append(
-            ::reqwest::header::HeaderName::from_static("api-version"),
-            ::reqwest::header::HeaderValue::from_static(Self::api_version()),
-        );
-        #[allow(unused_mut)]
-        let mut request = self
-            .client
-            .get(url)
-            .header(
-                ::reqwest::header::ACCEPT,
-                ::reqwest::header::HeaderValue::from_static("application/json"),
-            )
-            .headers(header_map)
-            .build()?;
-        let info = OperationInfo {
-            operation_id: "ip_pool_service_view",
-        };
-        self.pre(&mut request, &info).await?;
-        let result = self.exec(request, &info).await;
-        self.post(&result, &info).await?;
-        let response = result?;
-        match response.status().as_u16() {
-            200u16 => ResponseValue::from_response(response).await,
-            400u16..=499u16 => Err(Error::ErrorResponse(
-                ResponseValue::from_response(response).await?,
-            )),
-            500u16..=599u16 => Err(Error::ErrorResponse(
-                ResponseValue::from_response(response).await?,
-            )),
-            _ => Err(Error::UnexpectedResponse(response)),
-        }
-    }
-
-    ///List ranges for the IP pool used for Oxide services
-    ///
-    ///Ranges are ordered by their first address.
-    ///
-    ///Sends a `GET` request to `/system/ip-pools-service/ranges`
-    ///
-    ///Arguments:
-    /// - `limit`: Maximum number of items returned by a single call
-    /// - `page_token`: Token returned by previous call to retrieve the
-    ///   subsequent page
-    pub async fn ip_pool_service_range_list<'a>(
-        &'a self,
-        limit: Option<::std::num::NonZeroU32>,
-        page_token: Option<&'a str>,
-    ) -> Result<ResponseValue<types::IpPoolRangeResultsPage>, Error<types::Error>> {
-        let url = format!("{}/system/ip-pools-service/ranges", self.baseurl,);
-        let mut header_map = ::reqwest::header::HeaderMap::with_capacity(1usize);
-        header_map.append(
-            ::reqwest::header::HeaderName::from_static("api-version"),
-            ::reqwest::header::HeaderValue::from_static(Self::api_version()),
-        );
-        #[allow(unused_mut)]
-        let mut request = self
-            .client
-            .get(url)
-            .header(
-                ::reqwest::header::ACCEPT,
-                ::reqwest::header::HeaderValue::from_static("application/json"),
-            )
-            .query(&progenitor_client::QueryParam::new("limit", &limit))
-            .query(&progenitor_client::QueryParam::new(
-                "page_token",
-                &page_token,
-            ))
-            .headers(header_map)
-            .build()?;
-        let info = OperationInfo {
-            operation_id: "ip_pool_service_range_list",
-        };
-        self.pre(&mut request, &info).await?;
-        let result = self.exec(request, &info).await;
-        self.post(&result, &info).await?;
-        let response = result?;
-        match response.status().as_u16() {
-            200u16 => ResponseValue::from_response(response).await,
-            400u16..=499u16 => Err(Error::ErrorResponse(
-                ResponseValue::from_response(response).await?,
-            )),
-            500u16..=599u16 => Err(Error::ErrorResponse(
-                ResponseValue::from_response(response).await?,
-            )),
-            _ => Err(Error::UnexpectedResponse(response)),
-        }
-    }
-
-    ///List ranges for the IP pool used for Oxide services as a Stream
-    ///
-    ///Ranges are ordered by their first address.
-    ///
-    ///Sends repeated `GET` requests to `/system/ip-pools-service/ranges` until
-    /// there are no more results.
-    ///
-    ///Arguments:
-    /// - `limit`: Maximum number of items returned by a single call
-    pub fn ip_pool_service_range_list_stream<'a>(
-        &'a self,
-        limit: Option<::std::num::NonZeroU32>,
-    ) -> impl futures::Stream<Item = Result<types::IpPoolRange, Error<types::Error>>> + Unpin + 'a
-    {
-        use futures::StreamExt;
-        use futures::TryFutureExt;
-        use futures::TryStreamExt;
-        self.ip_pool_service_range_list(limit, None)
-            .map_ok(move |page| {
-                let page = page.into_inner();
-                let first = futures::stream::iter(page.items).map(Ok);
-                let rest = futures::stream::try_unfold(page.next_page, move |state| async move {
-                    if state.is_none() {
-                        Ok(None)
-                    } else {
-                        self.ip_pool_service_range_list(limit, state.as_deref())
-                            .map_ok(|page| {
-                                let page = page.into_inner();
-                                Some((futures::stream::iter(page.items).map(Ok), page.next_page))
-                            })
-                            .await
-                    }
-                })
-                .try_flatten();
-                first.chain(rest)
-            })
-            .try_flatten_stream()
-            .boxed()
-    }
-
-    ///Add a range to an IP pool used for Oxide services
-    ///
-    ///Sends a `POST` request to `/system/ip-pools-service/ranges/add`
-    pub async fn ip_pool_service_range_add<'a>(
-        &'a self,
-        body: &'a types::IpRange,
-    ) -> Result<ResponseValue<types::IpPoolRange>, Error<types::Error>> {
-        let url = format!("{}/system/ip-pools-service/ranges/add", self.baseurl,);
-        let mut header_map = ::reqwest::header::HeaderMap::with_capacity(1usize);
-        header_map.append(
-            ::reqwest::header::HeaderName::from_static("api-version"),
-            ::reqwest::header::HeaderValue::from_static(Self::api_version()),
-        );
-        #[allow(unused_mut)]
-        let mut request = self
-            .client
-            .post(url)
-            .header(
-                ::reqwest::header::ACCEPT,
-                ::reqwest::header::HeaderValue::from_static("application/json"),
-            )
-            .json(&body)
-            .headers(header_map)
-            .build()?;
-        let info = OperationInfo {
-            operation_id: "ip_pool_service_range_add",
-        };
-        self.pre(&mut request, &info).await?;
-        let result = self.exec(request, &info).await;
-        self.post(&result, &info).await?;
-        let response = result?;
-        match response.status().as_u16() {
-            201u16 => ResponseValue::from_response(response).await,
-            400u16..=499u16 => Err(Error::ErrorResponse(
-                ResponseValue::from_response(response).await?,
-            )),
-            500u16..=599u16 => Err(Error::ErrorResponse(
-                ResponseValue::from_response(response).await?,
-            )),
-            _ => Err(Error::UnexpectedResponse(response)),
-        }
-    }
-
-    ///Remove a range from an IP pool used for Oxide services
-    ///
-    ///Sends a `POST` request to `/system/ip-pools-service/ranges/remove`
-    pub async fn ip_pool_service_range_remove<'a>(
-        &'a self,
-        body: &'a types::IpRange,
-    ) -> Result<ResponseValue<()>, Error<types::Error>> {
-        let url = format!("{}/system/ip-pools-service/ranges/remove", self.baseurl,);
-        let mut header_map = ::reqwest::header::HeaderMap::with_capacity(1usize);
-        header_map.append(
-            ::reqwest::header::HeaderName::from_static("api-version"),
-            ::reqwest::header::HeaderValue::from_static(Self::api_version()),
-        );
-        #[allow(unused_mut)]
-        let mut request = self
-            .client
-            .post(url)
-            .header(
-                ::reqwest::header::ACCEPT,
-                ::reqwest::header::HeaderValue::from_static("application/json"),
-            )
-            .json(&body)
-            .headers(header_map)
-            .build()?;
-        let info = OperationInfo {
-            operation_id: "ip_pool_service_range_remove",
         };
         self.pre(&mut request, &info).await?;
         let result = self.exec(request, &info).await;

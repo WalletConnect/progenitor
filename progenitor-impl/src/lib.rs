@@ -6,7 +6,7 @@
 
 use std::collections::{BTreeMap, HashMap, HashSet};
 
-use openapiv3::OpenAPI;
+use oas3::Spec;
 use proc_macro2::TokenStream;
 use quote::quote;
 use serde::Deserialize;
@@ -319,7 +319,7 @@ impl Generator {
     }
 
     /// Emit a [TokenStream] containing the generated client code.
-    pub fn generate_tokens(&mut self, spec: &OpenAPI) -> Result<TokenStream> {
+    pub fn generate_tokens(&mut self, spec: &Spec) -> Result<TokenStream> {
         validate_openapi(spec)?;
 
         // Convert our components dictionary to schemars
@@ -335,15 +335,15 @@ impl Generator {
         let raw_methods = spec
             .paths
             .iter()
-            .flat_map(|(path, ref_or_item)| {
-                // Exclude externally defined path items.
-                let item = ref_or_item.as_item().unwrap();
-                item.iter().map(move |(method, operation)| {
-                    (path.as_str(), method, operation, &item.parameters)
-                })
+            .flat_map(|paths| paths.iter())
+            .flat_map(|(path, item)| {
+                item.methods()
+                    .into_iter()
+                    .map(move |(method, operation)| (path.as_str(), method, operation, item))
             })
-            .map(|(path, method, operation, path_parameters)| {
-                self.process_operation(operation, &spec.components, path, method, path_parameters)
+            .map(|(path, method, operation, item)| {
+                let method_str = method.as_str().to_ascii_lowercase();
+                self.process_operation(operation, spec, path, &method_str, &item.parameters)
             })
             .collect::<Result<Vec<_>>>()?;
 
@@ -405,7 +405,7 @@ impl Generator {
             }
             if let Some(ss) = &spec.info.terms_of_service {
                 s.push_str("\n\n");
-                s.push_str(ss);
+                s.push_str(ss.as_str());
             }
 
             s.push_str(&format!("\n\nVersion: {}", &spec.info.version));
@@ -600,7 +600,7 @@ impl Generator {
     fn generate_tokens_builder_separate(
         &mut self,
         input_methods: &[method::OperationMethod],
-        tag_info: BTreeMap<&String, &openapiv3::Tag>,
+        tag_info: BTreeMap<&String, &oas3::spec::Tag>,
         has_inner: bool,
     ) -> Result<TokenStream> {
         let builder_struct = input_methods
@@ -678,8 +678,12 @@ pub fn space_out_items(content: String) -> Result<String> {
 }
 
 fn validate_openapi_spec_version(spec_version: &str) -> Result<()> {
-    // progenitor currenlty only support OAS 3.0.x
-    if spec_version.trim().starts_with("3.0.") {
+    // Progenitor targets OpenAPI 3.1, but we also accept 3.0 documents so
+    // that callers emitting 3.0 (notably Dropshot in our test suite) keep
+    // working. 3.0 `nullable: true` is silently ignored by oas3, so callers
+    // relying on nullability should convert to 3.1 (`type: [..., "null"]`).
+    let s = spec_version.trim();
+    if s.starts_with("3.0.") || s.starts_with("3.1.") {
         Ok(())
     } else {
         Err(Error::UnexpectedFormat(format!(
@@ -690,37 +694,33 @@ fn validate_openapi_spec_version(spec_version: &str) -> Result<()> {
 }
 
 /// Do some very basic checks of the OpenAPI documents.
-pub fn validate_openapi(spec: &OpenAPI) -> Result<()> {
+pub fn validate_openapi(spec: &Spec) -> Result<()> {
     validate_openapi_spec_version(spec.openapi.as_str())?;
 
     let mut opids = HashSet::new();
-    spec.paths.paths.iter().try_for_each(|p| {
-        match p.1 {
-            openapiv3::ReferenceOr::Reference { reference: _ } => Err(Error::UnexpectedFormat(
-                format!("path {} uses reference, unsupported", p.0,),
-            )),
-            openapiv3::ReferenceOr::Item(item) => {
-                // Make sure every operation has an operation ID, and that each
-                // operation ID is only used once in the document.
-                item.iter().try_for_each(|(_, o)| {
-                    if let Some(oid) = o.operation_id.as_ref() {
-                        if !opids.insert(oid.to_string()) {
-                            return Err(Error::UnexpectedFormat(format!(
-                                "duplicate operation ID: {}",
-                                oid,
-                            )));
-                        }
-                    } else {
-                        return Err(Error::UnexpectedFormat(format!(
-                            "path {} is missing operation ID",
-                            p.0,
-                        )));
-                    }
-                    Ok(())
-                })
+    for (path, item) in spec.paths.iter().flat_map(|p| p.iter()) {
+        if item.reference.is_some() {
+            return Err(Error::UnexpectedFormat(format!(
+                "path {} uses reference, unsupported",
+                path,
+            )));
+        }
+        for (_, op) in item.methods() {
+            if let Some(oid) = op.operation_id.as_ref() {
+                if !opids.insert(oid.to_string()) {
+                    return Err(Error::UnexpectedFormat(format!(
+                        "duplicate operation ID: {}",
+                        oid,
+                    )));
+                }
+            } else {
+                return Err(Error::UnexpectedFormat(format!(
+                    "path {} is missing operation ID",
+                    path,
+                )));
             }
         }
-    })?;
+    }
 
     Ok(())
 }
@@ -766,14 +766,14 @@ mod tests {
     #[test]
     fn test_validate_openapi_spec_version() {
         assert!(validate_openapi_spec_version("3.0.0").is_ok());
-        assert!(validate_openapi_spec_version("3.0.1").is_ok());
-        assert!(validate_openapi_spec_version("3.0.4").is_ok());
-        assert!(validate_openapi_spec_version("3.0.5-draft").is_ok());
+        assert!(validate_openapi_spec_version("3.0.3").is_ok());
+        assert!(validate_openapi_spec_version("3.1.0").is_ok());
+        assert!(validate_openapi_spec_version("3.1.1").is_ok());
         assert_eq!(
-            validate_openapi_spec_version("3.1.0")
+            validate_openapi_spec_version("2.0")
                 .unwrap_err()
                 .to_string(),
-            "unexpected or unhandled format in the OpenAPI document invalid version: 3.1.0"
+            "unexpected or unhandled format in the OpenAPI document invalid version: 2.0"
         );
     }
 }

@@ -1,5 +1,5 @@
 {
-  "openapi": "3.0.3",
+  "openapi": "3.1.0",
   "info": {
     "title": "Oxide Region API",
     "description": "API for interacting with the Oxide control plane",
@@ -538,8 +538,10 @@
             "name": "limit",
             "description": "Maximum number of items returned by a single call",
             "schema": {
-              "nullable": true,
-              "type": "integer",
+              "type": [
+                "integer",
+                "null"
+              ],
               "format": "uint32",
               "minimum": 1
             }
@@ -549,8 +551,10 @@
             "name": "page_token",
             "description": "Token returned by previous call to retrieve the subsequent page",
             "schema": {
-              "nullable": true,
-              "type": "string"
+              "type": [
+                "string",
+                "null"
+              ]
             }
           },
           {
@@ -802,8 +806,10 @@
             "name": "limit",
             "description": "Maximum number of items returned by a single call",
             "schema": {
-              "nullable": true,
-              "type": "integer",
+              "type": [
+                "integer",
+                "null"
+              ],
               "format": "uint32",
               "minimum": 1
             }
@@ -813,8 +819,10 @@
             "name": "page_token",
             "description": "Token returned by previous call to retrieve the subsequent page",
             "schema": {
-              "nullable": true,
-              "type": "string"
+              "type": [
+                "string",
+                "null"
+              ]
             }
           },
           {
@@ -1105,8 +1113,10 @@
             "name": "limit",
             "description": "Maximum number of items returned by a single call",
             "schema": {
-              "nullable": true,
-              "type": "integer",
+              "type": [
+                "integer",
+                "null"
+              ],
               "format": "uint32",
               "minimum": 1
             }
@@ -1116,8 +1126,10 @@
             "name": "page_token",
             "description": "Token returned by previous call to retrieve the subsequent page",
             "schema": {
-              "nullable": true,
-              "type": "string"
+              "type": [
+                "string",
+                "null"
+              ]
             }
           },
           {
@@ -1367,8 +1379,10 @@
             "name": "limit",
             "description": "Maximum number of items returned by a single call",
             "schema": {
-              "nullable": true,
-              "type": "integer",
+              "type": [
+                "integer",
+                "null"
+              ],
               "format": "uint32",
               "minimum": 1
             }
@@ -1378,8 +1392,10 @@
             "name": "page_token",
             "description": "Token returned by previous call to retrieve the subsequent page",
             "schema": {
-              "nullable": true,
-              "type": "string"
+              "type": [
+                "string",
+                "null"
+              ]
             }
           },
           {
@@ -1640,8 +1656,10 @@
             "name": "limit",
             "description": "Maximum number of items returned by a single call",
             "schema": {
-              "nullable": true,
-              "type": "integer",
+              "type": [
+                "integer",
+                "null"
+              ],
               "format": "uint32",
               "minimum": 1
             }
@@ -1651,8 +1669,10 @@
             "name": "page_token",
             "description": "Token returned by previous call to retrieve the subsequent page",
             "schema": {
-              "nullable": true,
-              "type": "string"
+              "type": [
+                "string",
+                "null"
+              ]
             }
           },
           {
@@ -1705,8 +1725,10 @@
             "name": "limit",
             "description": "Maximum number of items returned by a single call",
             "schema": {
-              "nullable": true,
-              "type": "integer",
+              "type": [
+                "integer",
+                "null"
+              ],
               "format": "uint32",
               "minimum": 1
             }
@@ -1716,8 +1738,10 @@
             "name": "page_token",
             "description": "Token returned by previous call to retrieve the subsequent page",
             "schema": {
-              "nullable": true,
-              "type": "string"
+              "type": [
+                "string",
+                "null"
+              ]
             }
           },
           {
@@ -1935,8 +1959,10 @@
             "name": "limit",
             "description": "Maximum number of items returned by a single call",
             "schema": {
-              "nullable": true,
-              "type": "integer",
+              "type": [
+                "integer",
+                "null"
+              ],
               "format": "uint32",
               "minimum": 1
             }
@@ -1946,8 +1972,10 @@
             "name": "page_token",
             "description": "Token returned by previous call to retrieve the subsequent page",
             "schema": {
-              "nullable": true,
-              "type": "string"
+              "type": [
+                "string",
+                "null"
+              ]
             }
           },
           {
@@ -2168,8 +2196,10 @@
             "name": "limit",
             "description": "Maximum number of items returned by a single call",
             "schema": {
-              "nullable": true,
-              "type": "integer",
+              "type": [
+                "integer",
+                "null"
+              ],
               "format": "uint32",
               "minimum": 1
             }
@@ -2179,8 +2209,10 @@
             "name": "page_token",
             "description": "Token returned by previous call to retrieve the subsequent page",
             "schema": {
-              "nullable": true,
-              "type": "string"
+              "type": [
+                "string",
+                "null"
+              ]
             }
           },
           {
@@ -2498,8 +2530,10 @@
             "name": "limit",
             "description": "Maximum number of items returned by a single call",
             "schema": {
-              "nullable": true,
-              "type": "integer",
+              "type": [
+                "integer",
+                "null"
+              ],
               "format": "uint32",
               "minimum": 1
             }
@@ -2509,8 +2543,10 @@
             "name": "page_token",
             "description": "Token returned by previous call to retrieve the subsequent page",
             "schema": {
-              "nullable": true,
-              "type": "string"
+              "type": [
+                "string",
+                "null"
+              ]
             }
           },
           {
@@ -2903,8 +2939,10 @@
             "name": "from_start",
             "description": "Character index in the serial buffer from which to read, counting the bytes output since instance start. If this is not provided, `most_recent` must be provided, and if this *is* provided, `most_recent` must *not* be provided.",
             "schema": {
-              "nullable": true,
-              "type": "integer",
+              "type": [
+                "integer",
+                "null"
+              ],
               "format": "uint64",
               "minimum": 0
             }
@@ -2914,8 +2952,10 @@
             "name": "max_bytes",
             "description": "Maximum number of bytes of buffered serial console contents to return. If the requested range runs to the end of the available buffer, the data returned will be shorter than `max_bytes`.",
             "schema": {
-              "nullable": true,
-              "type": "integer",
+              "type": [
+                "integer",
+                "null"
+              ],
               "format": "uint64",
               "minimum": 0
             }
@@ -2925,8 +2965,10 @@
             "name": "most_recent",
             "description": "Character index in the serial buffer from which to read, counting *backward* from the most recently buffered data retrieved from the instance. (See note on `from_start` about mutual exclusivity)",
             "schema": {
-              "nullable": true,
-              "type": "integer",
+              "type": [
+                "integer",
+                "null"
+              ],
               "format": "uint64",
               "minimum": 0
             }
@@ -3282,8 +3324,10 @@
             "name": "limit",
             "description": "Maximum number of items returned by a single call",
             "schema": {
-              "nullable": true,
-              "type": "integer",
+              "type": [
+                "integer",
+                "null"
+              ],
               "format": "uint32",
               "minimum": 1
             }
@@ -3293,8 +3337,10 @@
             "name": "page_token",
             "description": "Token returned by previous call to retrieve the subsequent page",
             "schema": {
-              "nullable": true,
-              "type": "string"
+              "type": [
+                "string",
+                "null"
+              ]
             }
           },
           {
@@ -3510,8 +3556,10 @@
             "name": "limit",
             "description": "Maximum number of items returned by a single call",
             "schema": {
-              "nullable": true,
-              "type": "integer",
+              "type": [
+                "integer",
+                "null"
+              ],
               "format": "uint32",
               "minimum": 1
             }
@@ -3521,8 +3569,10 @@
             "name": "page_token",
             "description": "Token returned by previous call to retrieve the subsequent page",
             "schema": {
-              "nullable": true,
-              "type": "string"
+              "type": [
+                "string",
+                "null"
+              ]
             }
           },
           {
@@ -3912,8 +3962,10 @@
             "name": "limit",
             "description": "Maximum number of items returned by a single call",
             "schema": {
-              "nullable": true,
-              "type": "integer",
+              "type": [
+                "integer",
+                "null"
+              ],
               "format": "uint32",
               "minimum": 1
             }
@@ -3923,8 +3975,10 @@
             "name": "page_token",
             "description": "Token returned by previous call to retrieve the subsequent page",
             "schema": {
-              "nullable": true,
-              "type": "string"
+              "type": [
+                "string",
+                "null"
+              ]
             }
           },
           {
@@ -4237,8 +4291,10 @@
             "name": "limit",
             "description": "Maximum number of items returned by a single call",
             "schema": {
-              "nullable": true,
-              "type": "integer",
+              "type": [
+                "integer",
+                "null"
+              ],
               "format": "uint32",
               "minimum": 1
             }
@@ -4248,8 +4304,10 @@
             "name": "page_token",
             "description": "Token returned by previous call to retrieve the subsequent page",
             "schema": {
-              "nullable": true,
-              "type": "string"
+              "type": [
+                "string",
+                "null"
+              ]
             }
           },
           {
@@ -4601,8 +4659,10 @@
             "name": "limit",
             "description": "Maximum number of items returned by a single call",
             "schema": {
-              "nullable": true,
-              "type": "integer",
+              "type": [
+                "integer",
+                "null"
+              ],
               "format": "uint32",
               "minimum": 1
             }
@@ -4612,8 +4672,10 @@
             "name": "page_token",
             "description": "Token returned by previous call to retrieve the subsequent page",
             "schema": {
-              "nullable": true,
-              "type": "string"
+              "type": [
+                "string",
+                "null"
+              ]
             }
           },
           {
@@ -4925,8 +4987,10 @@
             "name": "limit",
             "description": "Maximum number of items returned by a single call",
             "schema": {
-              "nullable": true,
-              "type": "integer",
+              "type": [
+                "integer",
+                "null"
+              ],
               "format": "uint32",
               "minimum": 1
             }
@@ -4936,8 +5000,10 @@
             "name": "page_token",
             "description": "Token returned by previous call to retrieve the subsequent page",
             "schema": {
-              "nullable": true,
-              "type": "string"
+              "type": [
+                "string",
+                "null"
+              ]
             }
           },
           {
@@ -5076,8 +5142,10 @@
             "name": "limit",
             "description": "Maximum number of items returned by a single call",
             "schema": {
-              "nullable": true,
-              "type": "integer",
+              "type": [
+                "integer",
+                "null"
+              ],
               "format": "uint32",
               "minimum": 1
             }
@@ -5087,8 +5155,10 @@
             "name": "page_token",
             "description": "Token returned by previous call to retrieve the subsequent page",
             "schema": {
-              "nullable": true,
-              "type": "string"
+              "type": [
+                "string",
+                "null"
+              ]
             }
           }
         ],
@@ -5183,7 +5253,7 @@
         "tags": [
           "hidden"
         ],
-        "summary": "Fetch the silo groups the current user belongs to",
+        "summary": "Fetch the silo\u00a0groups the current user belongs to",
         "operationId": "session_me_groups",
         "parameters": [
           {
@@ -5191,8 +5261,10 @@
             "name": "limit",
             "description": "Maximum number of items returned by a single call",
             "schema": {
-              "nullable": true,
-              "type": "integer",
+              "type": [
+                "integer",
+                "null"
+              ],
               "format": "uint32",
               "minimum": 1
             }
@@ -5202,8 +5274,10 @@
             "name": "page_token",
             "description": "Token returned by previous call to retrieve the subsequent page",
             "schema": {
-              "nullable": true,
-              "type": "string"
+              "type": [
+                "string",
+                "null"
+              ]
             }
           },
           {
@@ -5249,8 +5323,10 @@
             "name": "limit",
             "description": "Maximum number of items returned by a single call",
             "schema": {
-              "nullable": true,
-              "type": "integer",
+              "type": [
+                "integer",
+                "null"
+              ],
               "format": "uint32",
               "minimum": 1
             }
@@ -5260,8 +5336,10 @@
             "name": "page_token",
             "description": "Token returned by previous call to retrieve the subsequent page",
             "schema": {
-              "nullable": true,
-              "type": "string"
+              "type": [
+                "string",
+                "null"
+              ]
             }
           },
           {
@@ -5524,8 +5602,10 @@
             "name": "limit",
             "description": "Maximum number of items returned by a single call",
             "schema": {
-              "nullable": true,
-              "type": "integer",
+              "type": [
+                "integer",
+                "null"
+              ],
               "format": "uint32",
               "minimum": 1
             }
@@ -5535,8 +5615,10 @@
             "name": "page_token",
             "description": "Token returned by previous call to retrieve the subsequent page",
             "schema": {
-              "nullable": true,
-              "type": "string"
+              "type": [
+                "string",
+                "null"
+              ]
             }
           },
           {
@@ -5684,8 +5766,10 @@
             "name": "limit",
             "description": "Maximum number of items returned by a single call",
             "schema": {
-              "nullable": true,
-              "type": "integer",
+              "type": [
+                "integer",
+                "null"
+              ],
               "format": "uint32",
               "minimum": 1
             }
@@ -5695,8 +5779,10 @@
             "name": "page_token",
             "description": "Token returned by previous call to retrieve the subsequent page",
             "schema": {
-              "nullable": true,
-              "type": "string"
+              "type": [
+                "string",
+                "null"
+              ]
             }
           },
           {
@@ -5741,8 +5827,10 @@
             "name": "limit",
             "description": "Maximum number of items returned by a single call",
             "schema": {
-              "nullable": true,
-              "type": "integer",
+              "type": [
+                "integer",
+                "null"
+              ],
               "format": "uint32",
               "minimum": 1
             }
@@ -5752,8 +5840,10 @@
             "name": "page_token",
             "description": "Token returned by previous call to retrieve the subsequent page",
             "schema": {
-              "nullable": true,
-              "type": "string"
+              "type": [
+                "string",
+                "null"
+              ]
             }
           },
           {
@@ -5837,8 +5927,10 @@
             "name": "limit",
             "description": "Maximum number of items returned by a single call",
             "schema": {
-              "nullable": true,
-              "type": "integer",
+              "type": [
+                "integer",
+                "null"
+              ],
               "format": "uint32",
               "minimum": 1
             }
@@ -5848,8 +5940,10 @@
             "name": "page_token",
             "description": "Token returned by previous call to retrieve the subsequent page",
             "schema": {
-              "nullable": true,
-              "type": "string"
+              "type": [
+                "string",
+                "null"
+              ]
             }
           },
           {
@@ -5943,8 +6037,10 @@
             "name": "limit",
             "description": "Maximum number of items returned by a single call",
             "schema": {
-              "nullable": true,
-              "type": "integer",
+              "type": [
+                "integer",
+                "null"
+              ],
               "format": "uint32",
               "minimum": 1
             }
@@ -5954,8 +6050,10 @@
             "name": "page_token",
             "description": "Token returned by previous call to retrieve the subsequent page",
             "schema": {
-              "nullable": true,
-              "type": "string"
+              "type": [
+                "string",
+                "null"
+              ]
             }
           },
           {
@@ -6001,8 +6099,10 @@
             "name": "limit",
             "description": "Maximum number of items returned by a single call",
             "schema": {
-              "nullable": true,
-              "type": "integer",
+              "type": [
+                "integer",
+                "null"
+              ],
               "format": "uint32",
               "minimum": 1
             }
@@ -6012,8 +6112,10 @@
             "name": "page_token",
             "description": "Token returned by previous call to retrieve the subsequent page",
             "schema": {
-              "nullable": true,
-              "type": "string"
+              "type": [
+                "string",
+                "null"
+              ]
             }
           },
           {
@@ -6161,8 +6263,10 @@
             "name": "limit",
             "description": "Maximum number of items returned by a single call",
             "schema": {
-              "nullable": true,
-              "type": "integer",
+              "type": [
+                "integer",
+                "null"
+              ],
               "format": "uint32",
               "minimum": 1
             }
@@ -6172,8 +6276,10 @@
             "name": "page_token",
             "description": "Token returned by previous call to retrieve the subsequent page",
             "schema": {
-              "nullable": true,
-              "type": "string"
+              "type": [
+                "string",
+                "null"
+              ]
             }
           },
           {
@@ -6372,8 +6478,10 @@
             "name": "limit",
             "description": "Maximum number of items returned by a single call",
             "schema": {
-              "nullable": true,
-              "type": "integer",
+              "type": [
+                "integer",
+                "null"
+              ],
               "format": "uint32",
               "minimum": 1
             }
@@ -6383,8 +6491,10 @@
             "name": "page_token",
             "description": "Token returned by previous call to retrieve the subsequent page",
             "schema": {
-              "nullable": true,
-              "type": "string"
+              "type": [
+                "string",
+                "null"
+              ]
             }
           }
         ],
@@ -6537,8 +6647,10 @@
             "name": "limit",
             "description": "Maximum number of items returned by a single call",
             "schema": {
-              "nullable": true,
-              "type": "integer",
+              "type": [
+                "integer",
+                "null"
+              ],
               "format": "uint32",
               "minimum": 1
             }
@@ -6548,8 +6660,10 @@
             "name": "page_token",
             "description": "Token returned by previous call to retrieve the subsequent page",
             "schema": {
-              "nullable": true,
-              "type": "string"
+              "type": [
+                "string",
+                "null"
+              ]
             }
           }
         ],
@@ -6681,8 +6795,10 @@
             "name": "limit",
             "description": "Maximum number of items returned by a single call",
             "schema": {
-              "nullable": true,
-              "type": "integer",
+              "type": [
+                "integer",
+                "null"
+              ],
               "format": "uint32",
               "minimum": 1
             }
@@ -6692,8 +6808,10 @@
             "name": "page_token",
             "description": "Token returned by previous call to retrieve the subsequent page",
             "schema": {
-              "nullable": true,
-              "type": "string"
+              "type": [
+                "string",
+                "null"
+              ]
             }
           },
           {
@@ -6802,8 +6920,10 @@
             "name": "limit",
             "description": "Maximum number of items returned by a single call",
             "schema": {
-              "nullable": true,
-              "type": "integer",
+              "type": [
+                "integer",
+                "null"
+              ],
               "format": "uint32",
               "minimum": 1
             }
@@ -6813,8 +6933,10 @@
             "name": "page_token",
             "description": "Token returned by previous call to retrieve the subsequent page",
             "schema": {
-              "nullable": true,
-              "type": "string"
+              "type": [
+                "string",
+                "null"
+              ]
             }
           },
           {
@@ -6898,8 +7020,10 @@
             "name": "limit",
             "description": "Maximum number of items returned by a single call",
             "schema": {
-              "nullable": true,
-              "type": "integer",
+              "type": [
+                "integer",
+                "null"
+              ],
               "format": "uint32",
               "minimum": 1
             }
@@ -6909,8 +7033,10 @@
             "name": "page_token",
             "description": "Token returned by previous call to retrieve the subsequent page",
             "schema": {
-              "nullable": true,
-              "type": "string"
+              "type": [
+                "string",
+                "null"
+              ]
             }
           },
           {
@@ -7068,8 +7194,10 @@
             "name": "limit",
             "description": "Maximum number of items returned by a single call",
             "schema": {
-              "nullable": true,
-              "type": "integer",
+              "type": [
+                "integer",
+                "null"
+              ],
               "format": "uint32",
               "minimum": 1
             }
@@ -7079,8 +7207,10 @@
             "name": "page_token",
             "description": "Token returned by previous call to retrieve the subsequent page",
             "schema": {
-              "nullable": true,
-              "type": "string"
+              "type": [
+                "string",
+                "null"
+              ]
             }
           },
           {
@@ -7455,8 +7585,10 @@
             "name": "limit",
             "description": "Maximum number of items returned by a single call",
             "schema": {
-              "nullable": true,
-              "type": "integer",
+              "type": [
+                "integer",
+                "null"
+              ],
               "format": "uint32",
               "minimum": 1
             }
@@ -7466,8 +7598,10 @@
             "name": "page_token",
             "description": "Token returned by previous call to retrieve the subsequent page",
             "schema": {
-              "nullable": true,
-              "type": "string"
+              "type": [
+                "string",
+                "null"
+              ]
             }
           },
           {
@@ -7560,8 +7694,10 @@
             "name": "limit",
             "description": "Maximum number of items returned by a single call",
             "schema": {
-              "nullable": true,
-              "type": "integer",
+              "type": [
+                "integer",
+                "null"
+              ],
               "format": "uint32",
               "minimum": 1
             }
@@ -7571,8 +7707,10 @@
             "name": "page_token",
             "description": "Token returned by previous call to retrieve the subsequent page",
             "schema": {
-              "nullable": true,
-              "type": "string"
+              "type": [
+                "string",
+                "null"
+              ]
             }
           },
           {
@@ -7655,8 +7793,10 @@
             "name": "limit",
             "description": "Maximum number of items returned by a single call",
             "schema": {
-              "nullable": true,
-              "type": "integer",
+              "type": [
+                "integer",
+                "null"
+              ],
               "format": "uint32",
               "minimum": 1
             }
@@ -7666,8 +7806,10 @@
             "name": "page_token",
             "description": "Token returned by previous call to retrieve the subsequent page",
             "schema": {
-              "nullable": true,
-              "type": "string"
+              "type": [
+                "string",
+                "null"
+              ]
             }
           }
         ],
@@ -7705,8 +7847,10 @@
             "name": "limit",
             "description": "Maximum number of items returned by a single call",
             "schema": {
-              "nullable": true,
-              "type": "integer",
+              "type": [
+                "integer",
+                "null"
+              ],
               "format": "uint32",
               "minimum": 1
             }
@@ -7716,8 +7860,10 @@
             "name": "page_token",
             "description": "Token returned by previous call to retrieve the subsequent page",
             "schema": {
-              "nullable": true,
-              "type": "string"
+              "type": [
+                "string",
+                "null"
+              ]
             }
           },
           {
@@ -7762,8 +7908,10 @@
             "name": "limit",
             "description": "Maximum number of items returned by a single call",
             "schema": {
-              "nullable": true,
-              "type": "integer",
+              "type": [
+                "integer",
+                "null"
+              ],
               "format": "uint32",
               "minimum": 1
             }
@@ -7780,8 +7928,10 @@
             "name": "page_token",
             "description": "Token returned by previous call to retrieve the subsequent page",
             "schema": {
-              "nullable": true,
-              "type": "string"
+              "type": [
+                "string",
+                "null"
+              ]
             }
           },
           {
@@ -7978,8 +8128,10 @@
             "name": "limit",
             "description": "Maximum number of items returned by a single call",
             "schema": {
-              "nullable": true,
-              "type": "integer",
+              "type": [
+                "integer",
+                "null"
+              ],
               "format": "uint32",
               "minimum": 1
             }
@@ -7996,8 +8148,10 @@
             "name": "page_token",
             "description": "Token returned by previous call to retrieve the subsequent page",
             "schema": {
-              "nullable": true,
-              "type": "string"
+              "type": [
+                "string",
+                "null"
+              ]
             }
           },
           {
@@ -8194,8 +8348,10 @@
             "name": "limit",
             "description": "Maximum number of items returned by a single call",
             "schema": {
-              "nullable": true,
-              "type": "integer",
+              "type": [
+                "integer",
+                "null"
+              ],
               "format": "uint32",
               "minimum": 1
             }
@@ -8212,8 +8368,10 @@
             "name": "page_token",
             "description": "Token returned by previous call to retrieve the subsequent page",
             "schema": {
-              "nullable": true,
-              "type": "string"
+              "type": [
+                "string",
+                "null"
+              ]
             }
           },
           {
@@ -8515,8 +8673,10 @@
             "name": "from_start",
             "description": "Character index in the serial buffer from which to read, counting the bytes output since instance start. If this is not provided, `most_recent` must be provided, and if this *is* provided, `most_recent` must *not* be provided.",
             "schema": {
-              "nullable": true,
-              "type": "integer",
+              "type": [
+                "integer",
+                "null"
+              ],
               "format": "uint64",
               "minimum": 0
             }
@@ -8526,8 +8686,10 @@
             "name": "max_bytes",
             "description": "Maximum number of bytes of buffered serial console contents to return. If the requested range runs to the end of the available buffer, the data returned will be shorter than `max_bytes`.",
             "schema": {
-              "nullable": true,
-              "type": "integer",
+              "type": [
+                "integer",
+                "null"
+              ],
               "format": "uint64",
               "minimum": 0
             }
@@ -8537,8 +8699,10 @@
             "name": "most_recent",
             "description": "Character index in the serial buffer from which to read, counting *backward* from the most recently buffered data retrieved from the instance. (See note on `from_start` about mutual exclusivity)",
             "schema": {
-              "nullable": true,
-              "type": "integer",
+              "type": [
+                "integer",
+                "null"
+              ],
               "format": "uint64",
               "minimum": 0
             }
@@ -8743,8 +8907,10 @@
             "name": "limit",
             "description": "Maximum number of items returned by a single call",
             "schema": {
-              "nullable": true,
-              "type": "integer",
+              "type": [
+                "integer",
+                "null"
+              ],
               "format": "uint32",
               "minimum": 1
             }
@@ -8754,8 +8920,10 @@
             "name": "page_token",
             "description": "Token returned by previous call to retrieve the subsequent page",
             "schema": {
-              "nullable": true,
-              "type": "string"
+              "type": [
+                "string",
+                "null"
+              ]
             }
           },
           {
@@ -9027,8 +9195,10 @@
             "name": "limit",
             "description": "Maximum number of items returned by a single call",
             "schema": {
-              "nullable": true,
-              "type": "integer",
+              "type": [
+                "integer",
+                "null"
+              ],
               "format": "uint32",
               "minimum": 1
             }
@@ -9045,8 +9215,10 @@
             "name": "page_token",
             "description": "Token returned by previous call to retrieve the subsequent page",
             "schema": {
-              "nullable": true,
-              "type": "string"
+              "type": [
+                "string",
+                "null"
+              ]
             }
           },
           {
@@ -9363,8 +9535,10 @@
             "name": "limit",
             "description": "Maximum number of items returned by a single call",
             "schema": {
-              "nullable": true,
-              "type": "integer",
+              "type": [
+                "integer",
+                "null"
+              ],
               "format": "uint32",
               "minimum": 1
             }
@@ -9374,8 +9548,10 @@
             "name": "page_token",
             "description": "Token returned by previous call to retrieve the subsequent page",
             "schema": {
-              "nullable": true,
-              "type": "string"
+              "type": [
+                "string",
+                "null"
+              ]
             }
           },
           {
@@ -9420,8 +9596,10 @@
             "name": "limit",
             "description": "Maximum number of items returned by a single call",
             "schema": {
-              "nullable": true,
-              "type": "integer",
+              "type": [
+                "integer",
+                "null"
+              ],
               "format": "uint32",
               "minimum": 1
             }
@@ -9431,8 +9609,10 @@
             "name": "page_token",
             "description": "Token returned by previous call to retrieve the subsequent page",
             "schema": {
-              "nullable": true,
-              "type": "string"
+              "type": [
+                "string",
+                "null"
+              ]
             }
           },
           {
@@ -9593,8 +9773,10 @@
             "name": "limit",
             "description": "Maximum number of items returned by a single call",
             "schema": {
-              "nullable": true,
-              "type": "integer",
+              "type": [
+                "integer",
+                "null"
+              ],
               "format": "uint32",
               "minimum": 1
             }
@@ -9604,8 +9786,10 @@
             "name": "page_token",
             "description": "Token returned by previous call to retrieve the subsequent page",
             "schema": {
-              "nullable": true,
-              "type": "string"
+              "type": [
+                "string",
+                "null"
+              ]
             }
           },
           {
@@ -10078,9 +10262,11 @@
             }
           },
           "next_page": {
-            "nullable": true,
             "description": "token used to fetch the next page of results (if any)",
-            "type": "string"
+            "type": [
+              "string",
+              "null"
+            ]
           }
         },
         "required": [
@@ -10133,9 +10319,11 @@
             }
           },
           "next_page": {
-            "nullable": true,
             "description": "token used to fetch the next page of results (if any)",
-            "type": "string"
+            "type": [
+              "string",
+              "null"
+            ]
           }
         },
         "required": [
@@ -10469,8 +10657,10 @@
             "format": "uuid"
           },
           "image_id": {
-            "nullable": true,
-            "type": "string",
+            "type": [
+              "string",
+              "null"
+            ],
             "format": "uuid"
           },
           "name": {
@@ -10489,8 +10679,10 @@
             "$ref": "#/components/schemas/ByteCount"
           },
           "snapshot_id": {
-            "nullable": true,
-            "type": "string",
+            "type": [
+              "string",
+              "null"
+            ],
             "format": "uuid"
           },
           "state": {
@@ -10589,9 +10781,11 @@
             }
           },
           "next_page": {
-            "nullable": true,
             "description": "token used to fetch the next page of results (if any)",
-            "type": "string"
+            "type": [
+              "string",
+              "null"
+            ]
           }
         },
         "required": [
@@ -10877,10 +11071,16 @@
             "type": "object",
             "properties": {
               "pool_name": {
-                "nullable": true,
-                "allOf": [
+                "anyOf": [
                   {
-                    "$ref": "#/components/schemas/Name"
+                    "allOf": [
+                      {
+                        "$ref": "#/components/schemas/Name"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "null"
                   }
                 ]
               },
@@ -10909,9 +11109,11 @@
             }
           },
           "next_page": {
-            "nullable": true,
             "description": "token used to fetch the next page of results (if any)",
-            "type": "string"
+            "type": [
+              "string",
+              "null"
+            ]
           }
         },
         "required": [
@@ -11019,11 +11221,17 @@
             "type": "string"
           },
           "digest": {
-            "nullable": true,
-            "description": "Hash of the image contents, if applicable",
-            "allOf": [
+            "anyOf": [
               {
-                "$ref": "#/components/schemas/Digest"
+                "description": "Hash of the image contents, if applicable",
+                "allOf": [
+                  {
+                    "$ref": "#/components/schemas/Digest"
+                  }
+                ]
+              },
+              {
+                "type": "null"
               }
             ]
           },
@@ -11063,9 +11271,11 @@
             "format": "date-time"
           },
           "url": {
-            "nullable": true,
             "description": "URL source of this image, if any",
-            "type": "string"
+            "type": [
+              "string",
+              "null"
+            ]
           },
           "version": {
             "description": "Image version",
@@ -11139,9 +11349,11 @@
             }
           },
           "next_page": {
-            "nullable": true,
             "description": "token used to fetch the next page of results (if any)",
-            "type": "string"
+            "type": [
+              "string",
+              "null"
+            ]
           }
         },
         "required": [
@@ -11184,9 +11396,11 @@
             }
           },
           "next_page": {
-            "nullable": true,
             "description": "token used to fetch the next page of results (if any)",
-            "type": "string"
+            "type": [
+              "string",
+              "null"
+            ]
           }
         },
         "required": [
@@ -11306,9 +11520,11 @@
             }
           },
           "next_page": {
-            "nullable": true,
             "description": "token used to fetch the next page of results (if any)",
-            "type": "string"
+            "type": [
+              "string",
+              "null"
+            ]
           }
         },
         "required": [
@@ -11391,11 +11607,17 @@
             "type": "string"
           },
           "digest": {
-            "nullable": true,
-            "description": "Hash of the image contents, if applicable",
-            "allOf": [
+            "anyOf": [
               {
-                "$ref": "#/components/schemas/Digest"
+                "description": "Hash of the image contents, if applicable",
+                "allOf": [
+                  {
+                    "$ref": "#/components/schemas/Digest"
+                  }
+                ]
+              },
+              {
+                "type": "null"
               }
             ]
           },
@@ -11436,14 +11658,18 @@
             "format": "date-time"
           },
           "url": {
-            "nullable": true,
             "description": "URL source of this image, if any",
-            "type": "string"
+            "type": [
+              "string",
+              "null"
+            ]
           },
           "version": {
-            "nullable": true,
             "description": "Version of this, if any",
-            "type": "string"
+            "type": [
+              "string",
+              "null"
+            ]
           }
         },
         "required": [
@@ -11503,9 +11729,11 @@
             }
           },
           "next_page": {
-            "nullable": true,
             "description": "token used to fetch the next page of results (if any)",
-            "type": "string"
+            "type": [
+              "string",
+              "null"
+            ]
           }
         },
         "required": [
@@ -11705,7 +11933,7 @@
             "type": "boolean"
           },
           "user_data": {
-            "description": "User data for instance initialization systems (such as cloud-init). Must be a Base64-encoded string, as specified in RFC 4648 § 4 (+ and / characters with padding). Maximum 32 KiB unencoded data.",
+            "description": "User data for instance initialization systems (such as cloud-init). Must be a Base64-encoded string, as specified in RFC 4648 \u00a7 4 (+ and / characters with padding). Maximum 32 KiB unencoded data.",
             "default": "",
             "type": "string",
             "format": "byte"
@@ -11871,9 +12099,11 @@
             }
           },
           "next_page": {
-            "nullable": true,
             "description": "token used to fetch the next page of results (if any)",
-            "type": "string"
+            "type": [
+              "string",
+              "null"
+            ]
           }
         },
         "required": [
@@ -12097,9 +12327,11 @@
             }
           },
           "next_page": {
-            "nullable": true,
             "description": "token used to fetch the next page of results (if any)",
-            "type": "string"
+            "type": [
+              "string",
+              "null"
+            ]
           }
         },
         "required": [
@@ -12118,9 +12350,11 @@
             }
           },
           "next_page": {
-            "nullable": true,
             "description": "token used to fetch the next page of results (if any)",
-            "type": "string"
+            "type": [
+              "string",
+              "null"
+            ]
           }
         },
         "required": [
@@ -12132,14 +12366,22 @@
         "type": "object",
         "properties": {
           "description": {
-            "nullable": true,
-            "type": "string"
+            "type": [
+              "string",
+              "null"
+            ]
           },
           "name": {
-            "nullable": true,
-            "allOf": [
+            "anyOf": [
               {
-                "$ref": "#/components/schemas/Name"
+                "allOf": [
+                  {
+                    "$ref": "#/components/schemas/Name"
+                  }
+                ]
+              },
+              {
+                "type": "null"
               }
             ]
           }
@@ -12262,9 +12504,11 @@
             }
           },
           "next_page": {
-            "nullable": true,
             "description": "token used to fetch the next page of results (if any)",
-            "type": "string"
+            "type": [
+              "string",
+              "null"
+            ]
           }
         },
         "required": [
@@ -12385,9 +12629,11 @@
             "type": "string"
           },
           "ip": {
-            "nullable": true,
             "description": "The IP address for the interface. One will be auto-assigned if not provided.",
-            "type": "string",
+            "type": [
+              "string",
+              "null"
+            ],
             "format": "ip"
           },
           "name": {
@@ -12429,9 +12675,11 @@
             }
           },
           "next_page": {
-            "nullable": true,
             "description": "token used to fetch the next page of results (if any)",
-            "type": "string"
+            "type": [
+              "string",
+              "null"
+            ]
           }
         },
         "required": [
@@ -12443,14 +12691,22 @@
         "type": "object",
         "properties": {
           "description": {
-            "nullable": true,
-            "type": "string"
+            "type": [
+              "string",
+              "null"
+            ]
           },
           "name": {
-            "nullable": true,
-            "allOf": [
+            "anyOf": [
               {
-                "$ref": "#/components/schemas/Name"
+                "allOf": [
+                  {
+                    "$ref": "#/components/schemas/Name"
+                  }
+                ]
+              },
+              {
+                "type": "null"
               }
             ]
           },
@@ -12533,9 +12789,11 @@
             }
           },
           "next_page": {
-            "nullable": true,
             "description": "token used to fetch the next page of results (if any)",
-            "type": "string"
+            "type": [
+              "string",
+              "null"
+            ]
           }
         },
         "required": [
@@ -12592,14 +12850,22 @@
         "type": "object",
         "properties": {
           "description": {
-            "nullable": true,
-            "type": "string"
+            "type": [
+              "string",
+              "null"
+            ]
           },
           "name": {
-            "nullable": true,
-            "allOf": [
+            "anyOf": [
               {
-                "$ref": "#/components/schemas/Name"
+                "allOf": [
+                  {
+                    "$ref": "#/components/schemas/Name"
+                  }
+                ]
+              },
+              {
+                "type": "null"
               }
             ]
           }
@@ -12630,9 +12896,11 @@
             "type": "string"
           },
           "sled_id": {
-            "nullable": true,
             "description": "The sled to which this disk is attached, if any.",
-            "type": "string",
+            "type": [
+              "string",
+              "null"
+            ],
             "format": "uuid"
           },
           "time_created": {
@@ -12671,9 +12939,11 @@
             }
           },
           "next_page": {
-            "nullable": true,
             "description": "token used to fetch the next page of results (if any)",
-            "type": "string"
+            "type": [
+              "string",
+              "null"
+            ]
           }
         },
         "required": [
@@ -12760,9 +13030,11 @@
             }
           },
           "next_page": {
-            "nullable": true,
             "description": "token used to fetch the next page of results (if any)",
-            "type": "string"
+            "type": [
+              "string",
+              "null"
+            ]
           }
         },
         "required": [
@@ -12819,14 +13091,22 @@
         "type": "object",
         "properties": {
           "description": {
-            "nullable": true,
-            "type": "string"
+            "type": [
+              "string",
+              "null"
+            ]
           },
           "name": {
-            "nullable": true,
-            "allOf": [
+            "anyOf": [
               {
-                "$ref": "#/components/schemas/Name"
+                "allOf": [
+                  {
+                    "$ref": "#/components/schemas/Name"
+                  }
+                ]
+              },
+              {
+                "type": "null"
               }
             ]
           }
@@ -12870,9 +13150,11 @@
             }
           },
           "next_page": {
-            "nullable": true,
             "description": "token used to fetch the next page of results (if any)",
-            "type": "string"
+            "type": [
+              "string",
+              "null"
+            ]
           }
         },
         "required": [
@@ -12914,9 +13196,11 @@
             }
           },
           "next_page": {
-            "nullable": true,
             "description": "token used to fetch the next page of results (if any)",
-            "type": "string"
+            "type": [
+              "string",
+              "null"
+            ]
           }
         },
         "required": [
@@ -13238,9 +13522,11 @@
             }
           },
           "next_page": {
-            "nullable": true,
             "description": "token used to fetch the next page of results (if any)",
-            "type": "string"
+            "type": [
+              "string",
+              "null"
+            ]
           }
         },
         "required": [
@@ -13252,17 +13538,25 @@
         "type": "object",
         "properties": {
           "description": {
-            "nullable": true,
-            "type": "string"
+            "type": [
+              "string",
+              "null"
+            ]
           },
           "destination": {
             "$ref": "#/components/schemas/RouteDestination"
           },
           "name": {
-            "nullable": true,
-            "allOf": [
+            "anyOf": [
               {
-                "$ref": "#/components/schemas/Name"
+                "allOf": [
+                  {
+                    "$ref": "#/components/schemas/Name"
+                  }
+                ]
+              },
+              {
+                "type": "null"
               }
             ]
           },
@@ -13391,9 +13685,11 @@
             }
           },
           "next_page": {
-            "nullable": true,
             "description": "token used to fetch the next page of results (if any)",
-            "type": "string"
+            "type": [
+              "string",
+              "null"
+            ]
           }
         },
         "required": [
@@ -13484,9 +13780,11 @@
             ]
           },
           "public_cert": {
-            "nullable": true,
             "description": "optional request signing public certificate (base64 encoded der file)",
-            "type": "string"
+            "type": [
+              "string",
+              "null"
+            ]
           },
           "slo_url": {
             "description": "service provider endpoint where the idp should send log out requests",
@@ -13536,9 +13834,11 @@
             "type": "string"
           },
           "group_attribute_name": {
-            "nullable": true,
             "description": "If set, SAML attributes with this name will be considered to denote a user's group membership, where the attribute value(s) should be a comma-separated list of group names.",
-            "type": "string"
+            "type": [
+              "string",
+              "null"
+            ]
           },
           "idp_entity_id": {
             "description": "idp's entity id",
@@ -13556,11 +13856,17 @@
             "$ref": "#/components/schemas/Name"
           },
           "signing_keypair": {
-            "nullable": true,
-            "description": "optional request signing key pair",
-            "allOf": [
+            "anyOf": [
               {
-                "$ref": "#/components/schemas/DerEncodedKeyPair"
+                "description": "optional request signing key pair",
+                "allOf": [
+                  {
+                    "$ref": "#/components/schemas/DerEncodedKeyPair"
+                  }
+                ]
+              },
+              {
+                "type": "null"
               }
             ]
           },
@@ -13663,9 +13969,11 @@
         "type": "object",
         "properties": {
           "admin_group_name": {
-            "nullable": true,
             "description": "If set, this group will be created during Silo creation and granted the \"Silo Admin\" role. Identity providers can assert that users belong to this group and those users can log in and further initialize the Silo.\n\nNote that if configuring a SAML based identity provider, group_attribute_name must be set for users to be considered part of a group. See [`SamlIdentityProviderCreate`] for more information.",
-            "type": "string"
+            "type": [
+              "string",
+              "null"
+            ]
           },
           "description": {
             "type": "string"
@@ -13718,9 +14026,11 @@
             }
           },
           "next_page": {
-            "nullable": true,
             "description": "token used to fetch the next page of results (if any)",
-            "type": "string"
+            "type": [
+              "string",
+              "null"
+            ]
           }
         },
         "required": [
@@ -13818,9 +14128,11 @@
             }
           },
           "next_page": {
-            "nullable": true,
             "description": "token used to fetch the next page of results (if any)",
-            "type": "string"
+            "type": [
+              "string",
+              "null"
+            ]
           }
         },
         "required": [
@@ -13922,9 +14234,11 @@
             }
           },
           "next_page": {
-            "nullable": true,
             "description": "token used to fetch the next page of results (if any)",
-            "type": "string"
+            "type": [
+              "string",
+              "null"
+            ]
           }
         },
         "required": [
@@ -14035,9 +14349,11 @@
             }
           },
           "next_page": {
-            "nullable": true,
             "description": "token used to fetch the next page of results (if any)",
-            "type": "string"
+            "type": [
+              "string",
+              "null"
+            ]
           }
         },
         "required": [
@@ -14086,9 +14402,11 @@
             }
           },
           "next_page": {
-            "nullable": true,
             "description": "token used to fetch the next page of results (if any)",
-            "type": "string"
+            "type": [
+              "string",
+              "null"
+            ]
           }
         },
         "required": [
@@ -14167,9 +14485,11 @@
             }
           },
           "next_page": {
-            "nullable": true,
             "description": "token used to fetch the next page of results (if any)",
-            "type": "string"
+            "type": [
+              "string",
+              "null"
+            ]
           }
         },
         "required": [
@@ -14222,9 +14542,11 @@
             }
           },
           "next_page": {
-            "nullable": true,
             "description": "token used to fetch the next page of results (if any)",
-            "type": "string"
+            "type": [
+              "string",
+              "null"
+            ]
           }
         },
         "required": [
@@ -14321,9 +14643,11 @@
             }
           },
           "next_page": {
-            "nullable": true,
             "description": "token used to fetch the next page of results (if any)",
-            "type": "string"
+            "type": [
+              "string",
+              "null"
+            ]
           }
         },
         "required": [
@@ -14423,9 +14747,11 @@
             }
           },
           "next_page": {
-            "nullable": true,
             "description": "token used to fetch the next page of results (if any)",
-            "type": "string"
+            "type": [
+              "string",
+              "null"
+            ]
           }
         },
         "required": [
@@ -14516,9 +14842,11 @@
             }
           },
           "next_page": {
-            "nullable": true,
             "description": "token used to fetch the next page of results (if any)",
-            "type": "string"
+            "type": [
+              "string",
+              "null"
+            ]
           }
         },
         "required": [
@@ -14637,11 +14965,17 @@
             "$ref": "#/components/schemas/Name"
           },
           "ipv6_prefix": {
-            "nullable": true,
-            "description": "The IPv6 prefix for this VPC.\n\nAll IPv6 subnets created from this VPC must be taken from this range, which sould be a Unique Local Address in the range `fd00::/48`. The default VPC Subnet will have the first `/64` range from this prefix.",
-            "allOf": [
+            "anyOf": [
               {
-                "$ref": "#/components/schemas/Ipv6Net"
+                "description": "The IPv6 prefix for this VPC.\n\nAll IPv6 subnets created from this VPC must be taken from this range, which sould be a Unique Local Address in the range `fd00::/48`. The default VPC Subnet will have the first `/64` range from this prefix.",
+                "allOf": [
+                  {
+                    "$ref": "#/components/schemas/Ipv6Net"
+                  }
+                ]
+              },
+              {
+                "type": "null"
               }
             ]
           },
@@ -14771,25 +15105,31 @@
         "type": "object",
         "properties": {
           "hosts": {
-            "nullable": true,
             "description": "If present, the sources (if incoming) or destinations (if outgoing) this rule applies to.",
-            "type": "array",
+            "type": [
+              "array",
+              "null"
+            ],
             "items": {
               "$ref": "#/components/schemas/VpcFirewallRuleHostFilter"
             }
           },
           "ports": {
-            "nullable": true,
             "description": "If present, the destination ports this rule applies to.",
-            "type": "array",
+            "type": [
+              "array",
+              "null"
+            ],
             "items": {
               "$ref": "#/components/schemas/L4PortRange"
             }
           },
           "protocols": {
-            "nullable": true,
             "description": "If present, the networking protocols this rule applies to.",
-            "type": "array",
+            "type": [
+              "array",
+              "null"
+            ],
             "items": {
               "$ref": "#/components/schemas/VpcFirewallRuleProtocol"
             }
@@ -15129,9 +15469,11 @@
             }
           },
           "next_page": {
-            "nullable": true,
             "description": "token used to fetch the next page of results (if any)",
-            "type": "string"
+            "type": [
+              "string",
+              "null"
+            ]
           }
         },
         "required": [
@@ -15223,9 +15565,11 @@
             }
           },
           "next_page": {
-            "nullable": true,
             "description": "token used to fetch the next page of results (if any)",
-            "type": "string"
+            "type": [
+              "string",
+              "null"
+            ]
           }
         },
         "required": [
@@ -15237,14 +15581,22 @@
         "type": "object",
         "properties": {
           "description": {
-            "nullable": true,
-            "type": "string"
+            "type": [
+              "string",
+              "null"
+            ]
           },
           "name": {
-            "nullable": true,
-            "allOf": [
+            "anyOf": [
               {
-                "$ref": "#/components/schemas/Name"
+                "allOf": [
+                  {
+                    "$ref": "#/components/schemas/Name"
+                  }
+                ]
+              },
+              {
+                "type": "null"
               }
             ]
           }
@@ -15330,11 +15682,17 @@
             ]
           },
           "ipv6_block": {
-            "nullable": true,
-            "description": "The IPv6 address range for this subnet.\n\nIt must be allocated from the RFC 4193 Unique Local Address range, with the prefix equal to the parent VPC's prefix. A random `/64` block will be assigned if one is not provided. It must not overlap with any existing subnet in the VPC.",
-            "allOf": [
+            "anyOf": [
               {
-                "$ref": "#/components/schemas/Ipv6Net"
+                "description": "The IPv6 address range for this subnet.\n\nIt must be allocated from the RFC 4193 Unique Local Address range, with the prefix equal to the parent VPC's prefix. A random `/64` block will be assigned if one is not provided. It must not overlap with any existing subnet in the VPC.",
+                "allOf": [
+                  {
+                    "$ref": "#/components/schemas/Ipv6Net"
+                  }
+                ]
+              },
+              {
+                "type": "null"
               }
             ]
           },
@@ -15360,9 +15718,11 @@
             }
           },
           "next_page": {
-            "nullable": true,
             "description": "token used to fetch the next page of results (if any)",
-            "type": "string"
+            "type": [
+              "string",
+              "null"
+            ]
           }
         },
         "required": [
@@ -15374,14 +15734,22 @@
         "type": "object",
         "properties": {
           "description": {
-            "nullable": true,
-            "type": "string"
+            "type": [
+              "string",
+              "null"
+            ]
           },
           "name": {
-            "nullable": true,
-            "allOf": [
+            "anyOf": [
               {
-                "$ref": "#/components/schemas/Name"
+                "allOf": [
+                  {
+                    "$ref": "#/components/schemas/Name"
+                  }
+                ]
+              },
+              {
+                "type": "null"
               }
             ]
           }
@@ -15392,22 +15760,36 @@
         "type": "object",
         "properties": {
           "description": {
-            "nullable": true,
-            "type": "string"
+            "type": [
+              "string",
+              "null"
+            ]
           },
           "dns_name": {
-            "nullable": true,
-            "allOf": [
+            "anyOf": [
               {
-                "$ref": "#/components/schemas/Name"
+                "allOf": [
+                  {
+                    "$ref": "#/components/schemas/Name"
+                  }
+                ]
+              },
+              {
+                "type": "null"
               }
             ]
           },
           "name": {
-            "nullable": true,
-            "allOf": [
+            "anyOf": [
               {
-                "$ref": "#/components/schemas/Name"
+                "allOf": [
+                  {
+                    "$ref": "#/components/schemas/Name"
+                  }
+                ]
+              },
+              {
+                "type": "null"
               }
             ]
           }

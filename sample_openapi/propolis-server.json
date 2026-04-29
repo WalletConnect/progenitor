@@ -1,5 +1,5 @@
 {
-  "openapi": "3.0.3",
+  "openapi": "3.1.0",
   "info": {
     "title": "Oxide Propolis Server API",
     "description": "API for interacting with the Propolis hypervisor frontend.",
@@ -247,16 +247,22 @@
         "type": "object",
         "properties": {
           "cert_pem": {
-            "nullable": true,
-            "type": "string"
+            "type": [
+              "string",
+              "null"
+            ]
           },
           "control": {
-            "nullable": true,
-            "type": "string"
+            "type": [
+              "string",
+              "null"
+            ]
           },
           "flush_timeout": {
-            "nullable": true,
-            "type": "integer",
+            "type": [
+              "integer",
+              "null"
+            ],
             "format": "uint32",
             "minimum": 0
           },
@@ -265,12 +271,16 @@
             "format": "uuid"
           },
           "key": {
-            "nullable": true,
-            "type": "string"
+            "type": [
+              "string",
+              "null"
+            ]
           },
           "key_pem": {
-            "nullable": true,
-            "type": "string"
+            "type": [
+              "string",
+              "null"
+            ]
           },
           "lossy": {
             "type": "boolean"
@@ -279,8 +289,10 @@
             "type": "boolean"
           },
           "root_cert_pem": {
-            "nullable": true,
-            "type": "string"
+            "type": [
+              "string",
+              "null"
+            ]
           },
           "target": {
             "type": "array",
@@ -428,8 +440,10 @@
         "type": "object",
         "properties": {
           "cloud_init_bytes": {
-            "nullable": true,
-            "type": "string"
+            "type": [
+              "string",
+              "null"
+            ]
           },
           "disks": {
             "default": [],
@@ -439,10 +453,16 @@
             }
           },
           "migrate": {
-            "nullable": true,
-            "allOf": [
+            "anyOf": [
               {
-                "$ref": "#/components/schemas/InstanceMigrateInitiateRequest"
+                "allOf": [
+                  {
+                    "$ref": "#/components/schemas/InstanceMigrateInitiateRequest"
+                  }
+                ]
+              },
+              {
+                "type": "null"
               }
             ]
           },
@@ -465,10 +485,16 @@
         "type": "object",
         "properties": {
           "migrate": {
-            "nullable": true,
-            "allOf": [
+            "anyOf": [
               {
-                "$ref": "#/components/schemas/InstanceMigrateInitiateResponse"
+                "allOf": [
+                  {
+                    "$ref": "#/components/schemas/InstanceMigrateInitiateResponse"
+                  }
+                ]
+              },
+              {
+                "type": "null"
               }
             ]
           }
@@ -734,10 +760,16 @@
                 "format": "uuid"
               },
               "read_only_parent": {
-                "nullable": true,
-                "allOf": [
+                "anyOf": [
                   {
-                    "$ref": "#/components/schemas/VolumeConstructionRequest"
+                    "allOf": [
+                      {
+                        "$ref": "#/components/schemas/VolumeConstructionRequest"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "null"
                   }
                 ]
               },

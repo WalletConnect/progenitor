@@ -405,10 +405,7 @@ pub mod types {
     ///      }
     ///    },
     ///    "migrate": {
-    ///      "oneOf": [
-    ///        {
-    ///          "type": "null"
-    ///        },
+    ///      "anyOf": [
     ///        {
     ///          "allOf": [
     ///            {
@@ -416,6 +413,9 @@ pub mod types {
     /// "#/components/schemas/InstanceMigrateInitiateRequest"
     ///            }
     ///          ]
+    ///        },
+    ///        {
+    ///          "type": "null"
     ///        }
     ///      ]
     ///    },
@@ -463,10 +463,7 @@ pub mod types {
     ///  "type": "object",
     ///  "properties": {
     ///    "migrate": {
-    ///      "oneOf": [
-    ///        {
-    ///          "type": "null"
-    ///        },
+    ///      "anyOf": [
     ///        {
     ///          "allOf": [
     ///            {
@@ -474,6 +471,9 @@ pub mod types {
     /// "#/components/schemas/InstanceMigrateInitiateResponse"
     ///            }
     ///          ]
+    ///        },
+    ///        {
+    ///          "type": "null"
     ///        }
     ///      ]
     ///    }
@@ -1341,10 +1341,7 @@ pub mod types {
     ///          "format": "uuid"
     ///        },
     ///        "read_only_parent": {
-    ///          "oneOf": [
-    ///            {
-    ///              "type": "null"
-    ///            },
+    ///          "anyOf": [
     ///            {
     ///              "allOf": [
     ///                {
@@ -1352,6 +1349,9 @@ pub mod types {
     /// "#/components/schemas/VolumeConstructionRequest"
     ///                }
     ///              ]
+    ///            },
+    ///            {
+    ///              "type": "null"
     ///            }
     ///          ]
     ///        },

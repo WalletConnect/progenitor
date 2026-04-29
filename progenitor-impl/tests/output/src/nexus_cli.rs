@@ -143,16 +143,16 @@ impl<T: CliConfig> Cli<T> {
             CliCommand::SystemImageDelete => Self::cli_system_image_delete(),
             CliCommand::IpPoolList => Self::cli_ip_pool_list(),
             CliCommand::IpPoolCreate => Self::cli_ip_pool_create(),
+            CliCommand::IpPoolServiceView => Self::cli_ip_pool_service_view(),
+            CliCommand::IpPoolServiceRangeList => Self::cli_ip_pool_service_range_list(),
+            CliCommand::IpPoolServiceRangeAdd => Self::cli_ip_pool_service_range_add(),
+            CliCommand::IpPoolServiceRangeRemove => Self::cli_ip_pool_service_range_remove(),
             CliCommand::IpPoolView => Self::cli_ip_pool_view(),
             CliCommand::IpPoolUpdate => Self::cli_ip_pool_update(),
             CliCommand::IpPoolDelete => Self::cli_ip_pool_delete(),
             CliCommand::IpPoolRangeList => Self::cli_ip_pool_range_list(),
             CliCommand::IpPoolRangeAdd => Self::cli_ip_pool_range_add(),
             CliCommand::IpPoolRangeRemove => Self::cli_ip_pool_range_remove(),
-            CliCommand::IpPoolServiceView => Self::cli_ip_pool_service_view(),
-            CliCommand::IpPoolServiceRangeList => Self::cli_ip_pool_service_range_list(),
-            CliCommand::IpPoolServiceRangeAdd => Self::cli_ip_pool_service_range_add(),
-            CliCommand::IpPoolServiceRangeRemove => Self::cli_ip_pool_service_range_remove(),
             CliCommand::SystemMetric => Self::cli_system_metric(),
             CliCommand::SystemPolicyView => Self::cli_system_policy_view(),
             CliCommand::SystemPolicyUpdate => Self::cli_system_policy_update(),
@@ -2267,13 +2267,7 @@ impl<T: CliConfig> Cli<T> {
                 ::clap::Arg::new("ipv6-prefix")
                     .long("ipv6-prefix")
                     .value_parser(::clap::value_parser!(types::Ipv6Net))
-                    .required(false)
-                    .help(
-                        "The IPv6 prefix for this VPC.\n\nAll IPv6 subnets created from this VPC \
-                         must be taken from this range, which sould be a Unique Local Address in \
-                         the range `fd00::/48`. The default VPC Subnet will have the first `/64` \
-                         range from this prefix.",
-                    ),
+                    .required(false),
             )
             .arg(
                 ::clap::Arg::new("name")
@@ -2974,13 +2968,7 @@ impl<T: CliConfig> Cli<T> {
                 ::clap::Arg::new("ipv6-block")
                     .long("ipv6-block")
                     .value_parser(::clap::value_parser!(types::Ipv6Net))
-                    .required(false)
-                    .help(
-                        "The IPv6 address range for this subnet.\n\nIt must be allocated from the \
-                         RFC 4193 Unique Local Address range, with the prefix equal to the parent \
-                         VPC's prefix. A random `/64` block will be assigned if one is not \
-                         provided. It must not overlap with any existing subnet in the VPC.",
-                    ),
+                    .required(false),
             )
             .arg(
                 ::clap::Arg::new("name")
@@ -3747,6 +3735,61 @@ impl<T: CliConfig> Cli<T> {
             .about("Create an IP pool")
     }
 
+    pub fn cli_ip_pool_service_view() -> ::clap::Command {
+        ::clap::Command::new("").about("Fetch the IP pool used for Oxide services.")
+    }
+
+    pub fn cli_ip_pool_service_range_list() -> ::clap::Command {
+        ::clap::Command::new("")
+            .arg(
+                ::clap::Arg::new("limit")
+                    .long("limit")
+                    .value_parser(::clap::value_parser!(::std::num::NonZeroU32))
+                    .required(false)
+                    .help("Maximum number of items returned by a single call"),
+            )
+            .about("List ranges for the IP pool used for Oxide services.")
+            .long_about("Ranges are ordered by their first address.")
+    }
+
+    pub fn cli_ip_pool_service_range_add() -> ::clap::Command {
+        ::clap::Command::new("")
+            .arg(
+                ::clap::Arg::new("json-body")
+                    .long("json-body")
+                    .value_name("JSON-FILE")
+                    .required(true)
+                    .value_parser(::clap::value_parser!(std::path::PathBuf))
+                    .help("Path to a file that contains the full json body."),
+            )
+            .arg(
+                ::clap::Arg::new("json-body-template")
+                    .long("json-body-template")
+                    .action(::clap::ArgAction::SetTrue)
+                    .help("XXX"),
+            )
+            .about("Add a range to an IP pool used for Oxide services.")
+    }
+
+    pub fn cli_ip_pool_service_range_remove() -> ::clap::Command {
+        ::clap::Command::new("")
+            .arg(
+                ::clap::Arg::new("json-body")
+                    .long("json-body")
+                    .value_name("JSON-FILE")
+                    .required(true)
+                    .value_parser(::clap::value_parser!(std::path::PathBuf))
+                    .help("Path to a file that contains the full json body."),
+            )
+            .arg(
+                ::clap::Arg::new("json-body-template")
+                    .long("json-body-template")
+                    .action(::clap::ArgAction::SetTrue)
+                    .help("XXX"),
+            )
+            .about("Remove a range from an IP pool used for Oxide services.")
+    }
+
     pub fn cli_ip_pool_view() -> ::clap::Command {
         ::clap::Command::new("")
             .arg(
@@ -3873,61 +3916,6 @@ impl<T: CliConfig> Cli<T> {
                     .help("XXX"),
             )
             .about("Remove a range from an IP pool")
-    }
-
-    pub fn cli_ip_pool_service_view() -> ::clap::Command {
-        ::clap::Command::new("").about("Fetch the IP pool used for Oxide services.")
-    }
-
-    pub fn cli_ip_pool_service_range_list() -> ::clap::Command {
-        ::clap::Command::new("")
-            .arg(
-                ::clap::Arg::new("limit")
-                    .long("limit")
-                    .value_parser(::clap::value_parser!(::std::num::NonZeroU32))
-                    .required(false)
-                    .help("Maximum number of items returned by a single call"),
-            )
-            .about("List ranges for the IP pool used for Oxide services.")
-            .long_about("Ranges are ordered by their first address.")
-    }
-
-    pub fn cli_ip_pool_service_range_add() -> ::clap::Command {
-        ::clap::Command::new("")
-            .arg(
-                ::clap::Arg::new("json-body")
-                    .long("json-body")
-                    .value_name("JSON-FILE")
-                    .required(true)
-                    .value_parser(::clap::value_parser!(std::path::PathBuf))
-                    .help("Path to a file that contains the full json body."),
-            )
-            .arg(
-                ::clap::Arg::new("json-body-template")
-                    .long("json-body-template")
-                    .action(::clap::ArgAction::SetTrue)
-                    .help("XXX"),
-            )
-            .about("Add a range to an IP pool used for Oxide services.")
-    }
-
-    pub fn cli_ip_pool_service_range_remove() -> ::clap::Command {
-        ::clap::Command::new("")
-            .arg(
-                ::clap::Arg::new("json-body")
-                    .long("json-body")
-                    .value_name("JSON-FILE")
-                    .required(true)
-                    .value_parser(::clap::value_parser!(std::path::PathBuf))
-                    .help("Path to a file that contains the full json body."),
-            )
-            .arg(
-                ::clap::Arg::new("json-body-template")
-                    .long("json-body-template")
-                    .action(::clap::ArgAction::SetTrue)
-                    .help("XXX"),
-            )
-            .about("Remove a range from an IP pool used for Oxide services.")
     }
 
     pub fn cli_system_metric() -> ::clap::Command {
@@ -5804,12 +5792,6 @@ impl<T: CliConfig> Cli<T> {
             CliCommand::SystemImageDelete => self.execute_system_image_delete(matches).await,
             CliCommand::IpPoolList => self.execute_ip_pool_list(matches).await,
             CliCommand::IpPoolCreate => self.execute_ip_pool_create(matches).await,
-            CliCommand::IpPoolView => self.execute_ip_pool_view(matches).await,
-            CliCommand::IpPoolUpdate => self.execute_ip_pool_update(matches).await,
-            CliCommand::IpPoolDelete => self.execute_ip_pool_delete(matches).await,
-            CliCommand::IpPoolRangeList => self.execute_ip_pool_range_list(matches).await,
-            CliCommand::IpPoolRangeAdd => self.execute_ip_pool_range_add(matches).await,
-            CliCommand::IpPoolRangeRemove => self.execute_ip_pool_range_remove(matches).await,
             CliCommand::IpPoolServiceView => self.execute_ip_pool_service_view(matches).await,
             CliCommand::IpPoolServiceRangeList => {
                 self.execute_ip_pool_service_range_list(matches).await
@@ -5820,6 +5802,12 @@ impl<T: CliConfig> Cli<T> {
             CliCommand::IpPoolServiceRangeRemove => {
                 self.execute_ip_pool_service_range_remove(matches).await
             }
+            CliCommand::IpPoolView => self.execute_ip_pool_view(matches).await,
+            CliCommand::IpPoolUpdate => self.execute_ip_pool_update(matches).await,
+            CliCommand::IpPoolDelete => self.execute_ip_pool_delete(matches).await,
+            CliCommand::IpPoolRangeList => self.execute_ip_pool_range_list(matches).await,
+            CliCommand::IpPoolRangeAdd => self.execute_ip_pool_range_add(matches).await,
+            CliCommand::IpPoolRangeRemove => self.execute_ip_pool_range_remove(matches).await,
             CliCommand::SystemMetric => self.execute_system_metric(matches).await,
             CliCommand::SystemPolicyView => self.execute_system_policy_view(matches).await,
             CliCommand::SystemPolicyUpdate => self.execute_system_policy_update(matches).await,
@@ -10068,6 +10056,118 @@ impl<T: CliConfig> Cli<T> {
         }
     }
 
+    pub async fn execute_ip_pool_service_view(
+        &self,
+        matches: &::clap::ArgMatches,
+    ) -> anyhow::Result<()> {
+        let mut request = self.client.ip_pool_service_view();
+        self.config
+            .execute_ip_pool_service_view(matches, &mut request)?;
+        let result = request.send().await;
+        match result {
+            Ok(r) => {
+                self.config.success_item(&r);
+                Ok(())
+            }
+            Err(r) => {
+                self.config.error(&r);
+                Err(anyhow::Error::new(r))
+            }
+        }
+    }
+
+    pub async fn execute_ip_pool_service_range_list(
+        &self,
+        matches: &::clap::ArgMatches,
+    ) -> anyhow::Result<()> {
+        let mut request = self.client.ip_pool_service_range_list();
+        if let Some(value) = matches.get_one::<::std::num::NonZeroU32>("limit") {
+            request = request.limit(value.clone());
+        }
+
+        self.config
+            .execute_ip_pool_service_range_list(matches, &mut request)?;
+        self.config.list_start::<types::IpPoolRangeResultsPage>();
+        let mut stream = futures::StreamExt::take(
+            request.stream(),
+            matches
+                .get_one::<std::num::NonZeroU32>("limit")
+                .map_or(usize::MAX, |x| x.get() as usize),
+        );
+        loop {
+            match futures::TryStreamExt::try_next(&mut stream).await {
+                Err(r) => {
+                    self.config.list_end_error(&r);
+                    return Err(anyhow::Error::new(r));
+                }
+                Ok(None) => {
+                    self.config
+                        .list_end_success::<types::IpPoolRangeResultsPage>();
+                    return Ok(());
+                }
+                Ok(Some(value)) => {
+                    self.config.list_item(&value);
+                }
+            }
+        }
+    }
+
+    pub async fn execute_ip_pool_service_range_add(
+        &self,
+        matches: &::clap::ArgMatches,
+    ) -> anyhow::Result<()> {
+        let mut request = self.client.ip_pool_service_range_add();
+        if let Some(value) = matches.get_one::<std::path::PathBuf>("json-body") {
+            let body_txt = std::fs::read_to_string(value)
+                .with_context(|| format!("failed to read {}", value.display()))?;
+            let body_value = serde_json::from_str::<types::IpRange>(&body_txt)
+                .with_context(|| format!("failed to parse {}", value.display()))?;
+            request = request.body(body_value);
+        }
+
+        self.config
+            .execute_ip_pool_service_range_add(matches, &mut request)?;
+        let result = request.send().await;
+        match result {
+            Ok(r) => {
+                self.config.success_item(&r);
+                Ok(())
+            }
+            Err(r) => {
+                self.config.error(&r);
+                Err(anyhow::Error::new(r))
+            }
+        }
+    }
+
+    pub async fn execute_ip_pool_service_range_remove(
+        &self,
+        matches: &::clap::ArgMatches,
+    ) -> anyhow::Result<()> {
+        let mut request = self.client.ip_pool_service_range_remove();
+        if let Some(value) = matches.get_one::<std::path::PathBuf>("json-body") {
+            let body_txt = std::fs::read_to_string(value)
+                .with_context(|| format!("failed to read {}", value.display()))?;
+            let body_value = serde_json::from_str::<types::IpRange>(&body_txt)
+                .with_context(|| format!("failed to parse {}", value.display()))?;
+            request = request.body(body_value);
+        }
+
+        self.config
+            .execute_ip_pool_service_range_remove(matches, &mut request)?;
+        let result = request.send().await;
+        match result {
+            Ok(r) => {
+                self.config.success_no_item(&r);
+                Ok(())
+            }
+            Err(r) => {
+                self.config.error(&r);
+                Err(anyhow::Error::new(r))
+            }
+        }
+    }
+
     pub async fn execute_ip_pool_view(&self, matches: &::clap::ArgMatches) -> anyhow::Result<()> {
         let mut request = self.client.ip_pool_view();
         if let Some(value) = matches.get_one::<types::Name>("pool-name") {
@@ -10235,118 +10335,6 @@ impl<T: CliConfig> Cli<T> {
 
         self.config
             .execute_ip_pool_range_remove(matches, &mut request)?;
-        let result = request.send().await;
-        match result {
-            Ok(r) => {
-                self.config.success_no_item(&r);
-                Ok(())
-            }
-            Err(r) => {
-                self.config.error(&r);
-                Err(anyhow::Error::new(r))
-            }
-        }
-    }
-
-    pub async fn execute_ip_pool_service_view(
-        &self,
-        matches: &::clap::ArgMatches,
-    ) -> anyhow::Result<()> {
-        let mut request = self.client.ip_pool_service_view();
-        self.config
-            .execute_ip_pool_service_view(matches, &mut request)?;
-        let result = request.send().await;
-        match result {
-            Ok(r) => {
-                self.config.success_item(&r);
-                Ok(())
-            }
-            Err(r) => {
-                self.config.error(&r);
-                Err(anyhow::Error::new(r))
-            }
-        }
-    }
-
-    pub async fn execute_ip_pool_service_range_list(
-        &self,
-        matches: &::clap::ArgMatches,
-    ) -> anyhow::Result<()> {
-        let mut request = self.client.ip_pool_service_range_list();
-        if let Some(value) = matches.get_one::<::std::num::NonZeroU32>("limit") {
-            request = request.limit(value.clone());
-        }
-
-        self.config
-            .execute_ip_pool_service_range_list(matches, &mut request)?;
-        self.config.list_start::<types::IpPoolRangeResultsPage>();
-        let mut stream = futures::StreamExt::take(
-            request.stream(),
-            matches
-                .get_one::<std::num::NonZeroU32>("limit")
-                .map_or(usize::MAX, |x| x.get() as usize),
-        );
-        loop {
-            match futures::TryStreamExt::try_next(&mut stream).await {
-                Err(r) => {
-                    self.config.list_end_error(&r);
-                    return Err(anyhow::Error::new(r));
-                }
-                Ok(None) => {
-                    self.config
-                        .list_end_success::<types::IpPoolRangeResultsPage>();
-                    return Ok(());
-                }
-                Ok(Some(value)) => {
-                    self.config.list_item(&value);
-                }
-            }
-        }
-    }
-
-    pub async fn execute_ip_pool_service_range_add(
-        &self,
-        matches: &::clap::ArgMatches,
-    ) -> anyhow::Result<()> {
-        let mut request = self.client.ip_pool_service_range_add();
-        if let Some(value) = matches.get_one::<std::path::PathBuf>("json-body") {
-            let body_txt = std::fs::read_to_string(value)
-                .with_context(|| format!("failed to read {}", value.display()))?;
-            let body_value = serde_json::from_str::<types::IpRange>(&body_txt)
-                .with_context(|| format!("failed to parse {}", value.display()))?;
-            request = request.body(body_value);
-        }
-
-        self.config
-            .execute_ip_pool_service_range_add(matches, &mut request)?;
-        let result = request.send().await;
-        match result {
-            Ok(r) => {
-                self.config.success_item(&r);
-                Ok(())
-            }
-            Err(r) => {
-                self.config.error(&r);
-                Err(anyhow::Error::new(r))
-            }
-        }
-    }
-
-    pub async fn execute_ip_pool_service_range_remove(
-        &self,
-        matches: &::clap::ArgMatches,
-    ) -> anyhow::Result<()> {
-        let mut request = self.client.ip_pool_service_range_remove();
-        if let Some(value) = matches.get_one::<std::path::PathBuf>("json-body") {
-            let body_txt = std::fs::read_to_string(value)
-                .with_context(|| format!("failed to read {}", value.display()))?;
-            let body_value = serde_json::from_str::<types::IpRange>(&body_txt)
-                .with_context(|| format!("failed to parse {}", value.display()))?;
-            request = request.body(body_value);
-        }
-
-        self.config
-            .execute_ip_pool_service_range_remove(matches, &mut request)?;
         let result = request.send().await;
         match result {
             Ok(r) => {
@@ -13513,6 +13501,38 @@ pub trait CliConfig {
         Ok(())
     }
 
+    fn execute_ip_pool_service_view(
+        &self,
+        matches: &::clap::ArgMatches,
+        request: &mut builder::IpPoolServiceView,
+    ) -> anyhow::Result<()> {
+        Ok(())
+    }
+
+    fn execute_ip_pool_service_range_list(
+        &self,
+        matches: &::clap::ArgMatches,
+        request: &mut builder::IpPoolServiceRangeList,
+    ) -> anyhow::Result<()> {
+        Ok(())
+    }
+
+    fn execute_ip_pool_service_range_add(
+        &self,
+        matches: &::clap::ArgMatches,
+        request: &mut builder::IpPoolServiceRangeAdd,
+    ) -> anyhow::Result<()> {
+        Ok(())
+    }
+
+    fn execute_ip_pool_service_range_remove(
+        &self,
+        matches: &::clap::ArgMatches,
+        request: &mut builder::IpPoolServiceRangeRemove,
+    ) -> anyhow::Result<()> {
+        Ok(())
+    }
+
     fn execute_ip_pool_view(
         &self,
         matches: &::clap::ArgMatches,
@@ -13557,38 +13577,6 @@ pub trait CliConfig {
         &self,
         matches: &::clap::ArgMatches,
         request: &mut builder::IpPoolRangeRemove,
-    ) -> anyhow::Result<()> {
-        Ok(())
-    }
-
-    fn execute_ip_pool_service_view(
-        &self,
-        matches: &::clap::ArgMatches,
-        request: &mut builder::IpPoolServiceView,
-    ) -> anyhow::Result<()> {
-        Ok(())
-    }
-
-    fn execute_ip_pool_service_range_list(
-        &self,
-        matches: &::clap::ArgMatches,
-        request: &mut builder::IpPoolServiceRangeList,
-    ) -> anyhow::Result<()> {
-        Ok(())
-    }
-
-    fn execute_ip_pool_service_range_add(
-        &self,
-        matches: &::clap::ArgMatches,
-        request: &mut builder::IpPoolServiceRangeAdd,
-    ) -> anyhow::Result<()> {
-        Ok(())
-    }
-
-    fn execute_ip_pool_service_range_remove(
-        &self,
-        matches: &::clap::ArgMatches,
-        request: &mut builder::IpPoolServiceRangeRemove,
     ) -> anyhow::Result<()> {
         Ok(())
     }
@@ -14227,16 +14215,16 @@ pub enum CliCommand {
     SystemImageDelete,
     IpPoolList,
     IpPoolCreate,
+    IpPoolServiceView,
+    IpPoolServiceRangeList,
+    IpPoolServiceRangeAdd,
+    IpPoolServiceRangeRemove,
     IpPoolView,
     IpPoolUpdate,
     IpPoolDelete,
     IpPoolRangeList,
     IpPoolRangeAdd,
     IpPoolRangeRemove,
-    IpPoolServiceView,
-    IpPoolServiceRangeList,
-    IpPoolServiceRangeAdd,
-    IpPoolServiceRangeRemove,
     SystemMetric,
     SystemPolicyView,
     SystemPolicyUpdate,
@@ -14425,16 +14413,16 @@ impl CliCommand {
             CliCommand::SystemImageDelete,
             CliCommand::IpPoolList,
             CliCommand::IpPoolCreate,
+            CliCommand::IpPoolServiceView,
+            CliCommand::IpPoolServiceRangeList,
+            CliCommand::IpPoolServiceRangeAdd,
+            CliCommand::IpPoolServiceRangeRemove,
             CliCommand::IpPoolView,
             CliCommand::IpPoolUpdate,
             CliCommand::IpPoolDelete,
             CliCommand::IpPoolRangeList,
             CliCommand::IpPoolRangeAdd,
             CliCommand::IpPoolRangeRemove,
-            CliCommand::IpPoolServiceView,
-            CliCommand::IpPoolServiceRangeList,
-            CliCommand::IpPoolServiceRangeAdd,
-            CliCommand::IpPoolServiceRangeRemove,
             CliCommand::SystemMetric,
             CliCommand::SystemPolicyView,
             CliCommand::SystemPolicyUpdate,
@@ -14624,16 +14612,16 @@ impl CliCommand {
             CliCommand::SystemImageDelete => "system_image_delete",
             CliCommand::IpPoolList => "ip_pool_list",
             CliCommand::IpPoolCreate => "ip_pool_create",
+            CliCommand::IpPoolServiceView => "ip_pool_service_view",
+            CliCommand::IpPoolServiceRangeList => "ip_pool_service_range_list",
+            CliCommand::IpPoolServiceRangeAdd => "ip_pool_service_range_add",
+            CliCommand::IpPoolServiceRangeRemove => "ip_pool_service_range_remove",
             CliCommand::IpPoolView => "ip_pool_view",
             CliCommand::IpPoolUpdate => "ip_pool_update",
             CliCommand::IpPoolDelete => "ip_pool_delete",
             CliCommand::IpPoolRangeList => "ip_pool_range_list",
             CliCommand::IpPoolRangeAdd => "ip_pool_range_add",
             CliCommand::IpPoolRangeRemove => "ip_pool_range_remove",
-            CliCommand::IpPoolServiceView => "ip_pool_service_view",
-            CliCommand::IpPoolServiceRangeList => "ip_pool_service_range_list",
-            CliCommand::IpPoolServiceRangeAdd => "ip_pool_service_range_add",
-            CliCommand::IpPoolServiceRangeRemove => "ip_pool_service_range_remove",
             CliCommand::SystemMetric => "system_metric",
             CliCommand::SystemPolicyView => "system_policy_view",
             CliCommand::SystemPolicyUpdate => "system_policy_update",

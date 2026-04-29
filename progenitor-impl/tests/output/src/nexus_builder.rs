@@ -2266,16 +2266,16 @@ pub mod types {
     ///      ],
     ///      "properties": {
     ///        "pool_name": {
-    ///          "oneOf": [
-    ///            {
-    ///              "type": "null"
-    ///            },
+    ///          "anyOf": [
     ///            {
     ///              "allOf": [
     ///                {
     ///                  "$ref": "#/components/schemas/Name"
     ///                }
     ///              ]
+    ///            },
+    ///            {
+    ///              "type": "null"
     ///            }
     ///          ]
     ///        },
@@ -2788,17 +2788,17 @@ pub mod types {
     ///      "type": "string"
     ///    },
     ///    "digest": {
-    ///      "description": "Hash of the image contents, if applicable",
-    ///      "oneOf": [
+    ///      "anyOf": [
     ///        {
-    ///          "type": "null"
-    ///        },
-    ///        {
+    ///          "description": "Hash of the image contents, if applicable",
     ///          "allOf": [
     ///            {
     ///              "$ref": "#/components/schemas/Digest"
     ///            }
     ///          ]
+    ///        },
+    ///        {
+    ///          "type": "null"
     ///        }
     ///      ]
     ///    },
@@ -2862,7 +2862,6 @@ pub mod types {
         pub block_size: ByteCount,
         ///human-readable free-form text about a resource
         pub description: ::std::string::String,
-        ///Hash of the image contents, if applicable
         #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
         pub digest: ::std::option::Option<Digest>,
         ///Image distribution
@@ -3810,17 +3809,17 @@ pub mod types {
     ///      "type": "string"
     ///    },
     ///    "digest": {
-    ///      "description": "Hash of the image contents, if applicable",
-    ///      "oneOf": [
+    ///      "anyOf": [
     ///        {
-    ///          "type": "null"
-    ///        },
-    ///        {
+    ///          "description": "Hash of the image contents, if applicable",
     ///          "allOf": [
     ///            {
     ///              "$ref": "#/components/schemas/Digest"
     ///            }
     ///          ]
+    ///        },
+    ///        {
+    ///          "type": "null"
     ///        }
     ///      ]
     ///    },
@@ -3888,7 +3887,6 @@ pub mod types {
         pub block_size: ByteCount,
         ///human-readable free-form text about a resource
         pub description: ::std::string::String,
-        ///Hash of the image contents, if applicable
         #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
         pub digest: ::std::option::Option<Digest>,
         ///unique, immutable, system-controlled identifier for each resource
@@ -5393,16 +5391,16 @@ pub mod types {
     ///      ]
     ///    },
     ///    "name": {
-    ///      "oneOf": [
-    ///        {
-    ///          "type": "null"
-    ///        },
+    ///      "anyOf": [
     ///        {
     ///          "allOf": [
     ///            {
     ///              "$ref": "#/components/schemas/Name"
     ///            }
     ///          ]
+    ///        },
+    ///        {
+    ///          "type": "null"
     ///        }
     ///      ]
     ///    }
@@ -6731,16 +6729,16 @@ pub mod types {
     ///      ]
     ///    },
     ///    "name": {
-    ///      "oneOf": [
-    ///        {
-    ///          "type": "null"
-    ///        },
+    ///      "anyOf": [
     ///        {
     ///          "allOf": [
     ///            {
     ///              "$ref": "#/components/schemas/Name"
     ///            }
     ///          ]
+    ///        },
+    ///        {
+    ///          "type": "null"
     ///        }
     ///      ]
     ///    },
@@ -7221,16 +7219,16 @@ pub mod types {
     ///      ]
     ///    },
     ///    "name": {
-    ///      "oneOf": [
-    ///        {
-    ///          "type": "null"
-    ///        },
+    ///      "anyOf": [
     ///        {
     ///          "allOf": [
     ///            {
     ///              "$ref": "#/components/schemas/Name"
     ///            }
     ///          ]
+    ///        },
+    ///        {
+    ///          "type": "null"
     ///        }
     ///      ]
     ///    }
@@ -7923,16 +7921,16 @@ pub mod types {
     ///      ]
     ///    },
     ///    "name": {
-    ///      "oneOf": [
-    ///        {
-    ///          "type": "null"
-    ///        },
+    ///      "anyOf": [
     ///        {
     ///          "allOf": [
     ///            {
     ///              "$ref": "#/components/schemas/Name"
     ///            }
     ///          ]
+    ///        },
+    ///        {
+    ///          "type": "null"
     ///        }
     ///      ]
     ///    }
@@ -8870,16 +8868,16 @@ pub mod types {
     ///      "$ref": "#/components/schemas/RouteDestination"
     ///    },
     ///    "name": {
-    ///      "oneOf": [
-    ///        {
-    ///          "type": "null"
-    ///        },
+    ///      "anyOf": [
     ///        {
     ///          "allOf": [
     ///            {
     ///              "$ref": "#/components/schemas/Name"
     ///            }
     ///          ]
+    ///        },
+    ///        {
+    ///          "type": "null"
     ///        }
     ///      ]
     ///    },
@@ -9358,17 +9356,17 @@ pub mod types {
     ///      "$ref": "#/components/schemas/Name"
     ///    },
     ///    "signing_keypair": {
-    ///      "description": "optional request signing key pair",
-    ///      "oneOf": [
+    ///      "anyOf": [
     ///        {
-    ///          "type": "null"
-    ///        },
-    ///        {
+    ///          "description": "optional request signing key pair",
     ///          "allOf": [
     ///            {
     ///              "$ref": "#/components/schemas/DerEncodedKeyPair"
     ///            }
     ///          ]
+    ///        },
+    ///        {
+    ///          "type": "null"
     ///        }
     ///      ]
     ///    },
@@ -9407,7 +9405,6 @@ pub mod types {
         ///the source of an identity provider metadata descriptor
         pub idp_metadata_source: IdpMetadataSource,
         pub name: Name,
-        ///optional request signing key pair
         #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
         pub signing_keypair: ::std::option::Option<DerEncodedKeyPair>,
         ///service provider endpoint where the idp should send log out requests
@@ -12268,20 +12265,20 @@ pub mod types {
     ///      "$ref": "#/components/schemas/Name"
     ///    },
     ///    "ipv6_prefix": {
-    ///      "description": "The IPv6 prefix for this VPC.\n\nAll IPv6 subnets
-    /// created from this VPC must be taken from this range, which sould be a
-    /// Unique Local Address in the range `fd00::/48`. The default VPC Subnet
-    /// will have the first `/64` range from this prefix.",
-    ///      "oneOf": [
+    ///      "anyOf": [
     ///        {
-    ///          "type": "null"
-    ///        },
-    ///        {
+    ///          "description": "The IPv6 prefix for this VPC.\n\nAll IPv6
+    /// subnets created from this VPC must be taken from this range, which sould
+    /// be a Unique Local Address in the range `fd00::/48`. The default VPC
+    /// Subnet will have the first `/64` range from this prefix.",
     ///          "allOf": [
     ///            {
     ///              "$ref": "#/components/schemas/Ipv6Net"
     ///            }
     ///          ]
+    ///        },
+    ///        {
+    ///          "type": "null"
     ///        }
     ///      ]
     ///    },
@@ -12298,12 +12295,6 @@ pub mod types {
     pub struct VpcCreate {
         pub description: ::std::string::String,
         pub dns_name: Name,
-        ///The IPv6 prefix for this VPC.
-        ///
-        ///All IPv6 subnets created from this VPC must be taken from this
-        /// range, which sould be a Unique Local Address in the range
-        /// `fd00::/48`. The default VPC Subnet will have the first `/64` range
-        /// from this prefix.
         #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
         pub ipv6_prefix: ::std::option::Option<Ipv6Net>,
         pub name: Name,
@@ -13662,16 +13653,16 @@ pub mod types {
     ///      ]
     ///    },
     ///    "name": {
-    ///      "oneOf": [
-    ///        {
-    ///          "type": "null"
-    ///        },
+    ///      "anyOf": [
     ///        {
     ///          "allOf": [
     ///            {
     ///              "$ref": "#/components/schemas/Name"
     ///            }
     ///          ]
+    ///        },
+    ///        {
+    ///          "type": "null"
     ///        }
     ///      ]
     ///    }
@@ -13839,21 +13830,21 @@ pub mod types {
     ///      ]
     ///    },
     ///    "ipv6_block": {
-    ///      "description": "The IPv6 address range for this subnet.\n\nIt must
-    /// be allocated from the RFC 4193 Unique Local Address range, with the
+    ///      "anyOf": [
+    ///        {
+    ///          "description": "The IPv6 address range for this subnet.\n\nIt
+    /// must be allocated from the RFC 4193 Unique Local Address range, with the
     /// prefix equal to the parent VPC's prefix. A random `/64` block will be
     /// assigned if one is not provided. It must not overlap with any existing
     /// subnet in the VPC.",
-    ///      "oneOf": [
-    ///        {
-    ///          "type": "null"
-    ///        },
-    ///        {
     ///          "allOf": [
     ///            {
     ///              "$ref": "#/components/schemas/Ipv6Net"
     ///            }
     ///          ]
+    ///        },
+    ///        {
+    ///          "type": "null"
     ///        }
     ///      ]
     ///    },
@@ -13874,12 +13865,6 @@ pub mod types {
         ///It must be allocated from an RFC 1918 private address range, and
         /// must not overlap with any other existing subnet in the VPC.
         pub ipv4_block: Ipv4Net,
-        ///The IPv6 address range for this subnet.
-        ///
-        ///It must be allocated from the RFC 4193 Unique Local Address range,
-        /// with the prefix equal to the parent VPC's prefix. A random `/64`
-        /// block will be assigned if one is not provided. It must not overlap
-        /// with any existing subnet in the VPC.
         #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
         pub ipv6_block: ::std::option::Option<Ipv6Net>,
         pub name: Name,
@@ -13957,16 +13942,16 @@ pub mod types {
     ///      ]
     ///    },
     ///    "name": {
-    ///      "oneOf": [
-    ///        {
-    ///          "type": "null"
-    ///        },
+    ///      "anyOf": [
     ///        {
     ///          "allOf": [
     ///            {
     ///              "$ref": "#/components/schemas/Name"
     ///            }
     ///          ]
+    ///        },
+    ///        {
+    ///          "type": "null"
     ///        }
     ///      ]
     ///    }
@@ -14016,30 +14001,30 @@ pub mod types {
     ///      ]
     ///    },
     ///    "dns_name": {
-    ///      "oneOf": [
-    ///        {
-    ///          "type": "null"
-    ///        },
+    ///      "anyOf": [
     ///        {
     ///          "allOf": [
     ///            {
     ///              "$ref": "#/components/schemas/Name"
     ///            }
     ///          ]
+    ///        },
+    ///        {
+    ///          "type": "null"
     ///        }
     ///      ]
     ///    },
     ///    "name": {
-    ///      "oneOf": [
-    ///        {
-    ///          "type": "null"
-    ///        },
+    ///      "anyOf": [
     ///        {
     ///          "allOf": [
     ///            {
     ///              "$ref": "#/components/schemas/Name"
     ///            }
     ///          ]
+    ///        },
+    ///        {
+    ///          "type": "null"
     ///        }
     ///      ]
     ///    }
@@ -27531,6 +27516,68 @@ impl Client {
         builder::IpPoolCreate::new(self)
     }
 
+    ///Fetch the IP pool used for Oxide services
+    ///
+    ///Sends a `GET` request to `/system/ip-pools-service`
+    ///
+    ///```ignore
+    /// let response = client.ip_pool_service_view()
+    ///    .send()
+    ///    .await;
+    /// ```
+    pub fn ip_pool_service_view(&self) -> builder::IpPoolServiceView<'_> {
+        builder::IpPoolServiceView::new(self)
+    }
+
+    ///List ranges for the IP pool used for Oxide services
+    ///
+    ///Ranges are ordered by their first address.
+    ///
+    ///Sends a `GET` request to `/system/ip-pools-service/ranges`
+    ///
+    ///Arguments:
+    /// - `limit`: Maximum number of items returned by a single call
+    /// - `page_token`: Token returned by previous call to retrieve the
+    ///   subsequent page
+    ///```ignore
+    /// let response = client.ip_pool_service_range_list()
+    ///    .limit(limit)
+    ///    .page_token(page_token)
+    ///    .send()
+    ///    .await;
+    /// ```
+    pub fn ip_pool_service_range_list(&self) -> builder::IpPoolServiceRangeList<'_> {
+        builder::IpPoolServiceRangeList::new(self)
+    }
+
+    ///Add a range to an IP pool used for Oxide services
+    ///
+    ///Sends a `POST` request to `/system/ip-pools-service/ranges/add`
+    ///
+    ///```ignore
+    /// let response = client.ip_pool_service_range_add()
+    ///    .body(body)
+    ///    .send()
+    ///    .await;
+    /// ```
+    pub fn ip_pool_service_range_add(&self) -> builder::IpPoolServiceRangeAdd<'_> {
+        builder::IpPoolServiceRangeAdd::new(self)
+    }
+
+    ///Remove a range from an IP pool used for Oxide services
+    ///
+    ///Sends a `POST` request to `/system/ip-pools-service/ranges/remove`
+    ///
+    ///```ignore
+    /// let response = client.ip_pool_service_range_remove()
+    ///    .body(body)
+    ///    .send()
+    ///    .await;
+    /// ```
+    pub fn ip_pool_service_range_remove(&self) -> builder::IpPoolServiceRangeRemove<'_> {
+        builder::IpPoolServiceRangeRemove::new(self)
+    }
+
     ///Fetch an IP pool
     ///
     ///Sends a `GET` request to `/system/ip-pools/{pool_name}`
@@ -27625,68 +27672,6 @@ impl Client {
     /// ```
     pub fn ip_pool_range_remove(&self) -> builder::IpPoolRangeRemove<'_> {
         builder::IpPoolRangeRemove::new(self)
-    }
-
-    ///Fetch the IP pool used for Oxide services
-    ///
-    ///Sends a `GET` request to `/system/ip-pools-service`
-    ///
-    ///```ignore
-    /// let response = client.ip_pool_service_view()
-    ///    .send()
-    ///    .await;
-    /// ```
-    pub fn ip_pool_service_view(&self) -> builder::IpPoolServiceView<'_> {
-        builder::IpPoolServiceView::new(self)
-    }
-
-    ///List ranges for the IP pool used for Oxide services
-    ///
-    ///Ranges are ordered by their first address.
-    ///
-    ///Sends a `GET` request to `/system/ip-pools-service/ranges`
-    ///
-    ///Arguments:
-    /// - `limit`: Maximum number of items returned by a single call
-    /// - `page_token`: Token returned by previous call to retrieve the
-    ///   subsequent page
-    ///```ignore
-    /// let response = client.ip_pool_service_range_list()
-    ///    .limit(limit)
-    ///    .page_token(page_token)
-    ///    .send()
-    ///    .await;
-    /// ```
-    pub fn ip_pool_service_range_list(&self) -> builder::IpPoolServiceRangeList<'_> {
-        builder::IpPoolServiceRangeList::new(self)
-    }
-
-    ///Add a range to an IP pool used for Oxide services
-    ///
-    ///Sends a `POST` request to `/system/ip-pools-service/ranges/add`
-    ///
-    ///```ignore
-    /// let response = client.ip_pool_service_range_add()
-    ///    .body(body)
-    ///    .send()
-    ///    .await;
-    /// ```
-    pub fn ip_pool_service_range_add(&self) -> builder::IpPoolServiceRangeAdd<'_> {
-        builder::IpPoolServiceRangeAdd::new(self)
-    }
-
-    ///Remove a range from an IP pool used for Oxide services
-    ///
-    ///Sends a `POST` request to `/system/ip-pools-service/ranges/remove`
-    ///
-    ///```ignore
-    /// let response = client.ip_pool_service_range_remove()
-    ///    .body(body)
-    ///    .send()
-    ///    .await;
-    /// ```
-    pub fn ip_pool_service_range_remove(&self) -> builder::IpPoolServiceRangeRemove<'_> {
-        builder::IpPoolServiceRangeRemove::new(self)
     }
 
     ///Access metrics data
@@ -42656,6 +42641,330 @@ pub mod builder {
         }
     }
 
+    ///Builder for [`Client::ip_pool_service_view`]
+    ///
+    ///[`Client::ip_pool_service_view`]: super::Client::ip_pool_service_view
+    #[derive(Debug, Clone)]
+    pub struct IpPoolServiceView<'a> {
+        client: &'a super::Client,
+    }
+
+    impl<'a> IpPoolServiceView<'a> {
+        pub fn new(client: &'a super::Client) -> Self {
+            Self { client: client }
+        }
+
+        ///Sends a `GET` request to `/system/ip-pools-service`
+        pub async fn send(self) -> Result<ResponseValue<types::IpPool>, Error<types::Error>> {
+            let Self { client } = self;
+            let url = format!("{}/system/ip-pools-service", client.baseurl,);
+            let mut header_map = ::reqwest::header::HeaderMap::with_capacity(1usize);
+            header_map.append(
+                ::reqwest::header::HeaderName::from_static("api-version"),
+                ::reqwest::header::HeaderValue::from_static(super::Client::api_version()),
+            );
+            #[allow(unused_mut)]
+            let mut request = client
+                .client
+                .get(url)
+                .header(
+                    ::reqwest::header::ACCEPT,
+                    ::reqwest::header::HeaderValue::from_static("application/json"),
+                )
+                .headers(header_map)
+                .build()?;
+            let info = OperationInfo {
+                operation_id: "ip_pool_service_view",
+            };
+            client.pre(&mut request, &info).await?;
+            let result = client.exec(request, &info).await;
+            client.post(&result, &info).await?;
+            let response = result?;
+            match response.status().as_u16() {
+                200u16 => ResponseValue::from_response(response).await,
+                400u16..=499u16 => Err(Error::ErrorResponse(
+                    ResponseValue::from_response(response).await?,
+                )),
+                500u16..=599u16 => Err(Error::ErrorResponse(
+                    ResponseValue::from_response(response).await?,
+                )),
+                _ => Err(Error::UnexpectedResponse(response)),
+            }
+        }
+    }
+
+    ///Builder for [`Client::ip_pool_service_range_list`]
+    ///
+    ///[`Client::ip_pool_service_range_list`]: super::Client::ip_pool_service_range_list
+    #[derive(Debug, Clone)]
+    pub struct IpPoolServiceRangeList<'a> {
+        client: &'a super::Client,
+        limit: Result<Option<::std::num::NonZeroU32>, String>,
+        page_token: Result<Option<::std::string::String>, String>,
+    }
+
+    impl<'a> IpPoolServiceRangeList<'a> {
+        pub fn new(client: &'a super::Client) -> Self {
+            Self {
+                client: client,
+                limit: Ok(None),
+                page_token: Ok(None),
+            }
+        }
+
+        pub fn limit<V>(mut self, value: V) -> Self
+        where
+            V: std::convert::TryInto<::std::num::NonZeroU32>,
+        {
+            self.limit = value.try_into().map(Some).map_err(|_| {
+                "conversion to `:: std :: num :: NonZeroU32` for limit failed".to_string()
+            });
+            self
+        }
+
+        pub fn page_token<V>(mut self, value: V) -> Self
+        where
+            V: std::convert::TryInto<::std::string::String>,
+        {
+            self.page_token = value.try_into().map(Some).map_err(|_| {
+                "conversion to `:: std :: string :: String` for page_token failed".to_string()
+            });
+            self
+        }
+
+        ///Sends a `GET` request to `/system/ip-pools-service/ranges`
+        pub async fn send(
+            self,
+        ) -> Result<ResponseValue<types::IpPoolRangeResultsPage>, Error<types::Error>> {
+            let Self {
+                client,
+                limit,
+                page_token,
+            } = self;
+            let limit = limit.map_err(Error::InvalidRequest)?;
+            let page_token = page_token.map_err(Error::InvalidRequest)?;
+            let url = format!("{}/system/ip-pools-service/ranges", client.baseurl,);
+            let mut header_map = ::reqwest::header::HeaderMap::with_capacity(1usize);
+            header_map.append(
+                ::reqwest::header::HeaderName::from_static("api-version"),
+                ::reqwest::header::HeaderValue::from_static(super::Client::api_version()),
+            );
+            #[allow(unused_mut)]
+            let mut request = client
+                .client
+                .get(url)
+                .header(
+                    ::reqwest::header::ACCEPT,
+                    ::reqwest::header::HeaderValue::from_static("application/json"),
+                )
+                .query(&progenitor_client::QueryParam::new("limit", &limit))
+                .query(&progenitor_client::QueryParam::new(
+                    "page_token",
+                    &page_token,
+                ))
+                .headers(header_map)
+                .build()?;
+            let info = OperationInfo {
+                operation_id: "ip_pool_service_range_list",
+            };
+            client.pre(&mut request, &info).await?;
+            let result = client.exec(request, &info).await;
+            client.post(&result, &info).await?;
+            let response = result?;
+            match response.status().as_u16() {
+                200u16 => ResponseValue::from_response(response).await,
+                400u16..=499u16 => Err(Error::ErrorResponse(
+                    ResponseValue::from_response(response).await?,
+                )),
+                500u16..=599u16 => Err(Error::ErrorResponse(
+                    ResponseValue::from_response(response).await?,
+                )),
+                _ => Err(Error::UnexpectedResponse(response)),
+            }
+        }
+
+        ///Streams `GET` requests to `/system/ip-pools-service/ranges`
+        pub fn stream(
+            self,
+        ) -> impl futures::Stream<Item = Result<types::IpPoolRange, Error<types::Error>>> + Unpin + 'a
+        {
+            use ::futures::StreamExt;
+            use ::futures::TryFutureExt;
+            use ::futures::TryStreamExt;
+            let next = Self {
+                page_token: Ok(None),
+                ..self.clone()
+            };
+            self.send()
+                .map_ok(move |page| {
+                    let page = page.into_inner();
+                    let first = futures::stream::iter(page.items).map(Ok);
+                    let rest = futures::stream::try_unfold(
+                        (page.next_page, next),
+                        |(next_page, next)| async {
+                            if next_page.is_none() {
+                                Ok(None)
+                            } else {
+                                Self {
+                                    page_token: Ok(next_page),
+                                    ..next.clone()
+                                }
+                                .send()
+                                .map_ok(|page| {
+                                    let page = page.into_inner();
+                                    Some((
+                                        futures::stream::iter(page.items).map(Ok),
+                                        (page.next_page, next),
+                                    ))
+                                })
+                                .await
+                            }
+                        },
+                    )
+                    .try_flatten();
+                    first.chain(rest)
+                })
+                .try_flatten_stream()
+                .boxed()
+        }
+    }
+
+    ///Builder for [`Client::ip_pool_service_range_add`]
+    ///
+    ///[`Client::ip_pool_service_range_add`]: super::Client::ip_pool_service_range_add
+    #[derive(Debug, Clone)]
+    pub struct IpPoolServiceRangeAdd<'a> {
+        client: &'a super::Client,
+        body: Result<types::IpRange, String>,
+    }
+
+    impl<'a> IpPoolServiceRangeAdd<'a> {
+        pub fn new(client: &'a super::Client) -> Self {
+            Self {
+                client: client,
+                body: Err("body was not initialized".to_string()),
+            }
+        }
+
+        pub fn body<V>(mut self, value: V) -> Self
+        where
+            V: std::convert::TryInto<types::IpRange>,
+        {
+            self.body = value
+                .try_into()
+                .map_err(|_| "conversion to `IpRange` for body failed".to_string());
+            self
+        }
+
+        ///Sends a `POST` request to `/system/ip-pools-service/ranges/add`
+        pub async fn send(self) -> Result<ResponseValue<types::IpPoolRange>, Error<types::Error>> {
+            let Self { client, body } = self;
+            let body = body.map_err(Error::InvalidRequest)?;
+            let url = format!("{}/system/ip-pools-service/ranges/add", client.baseurl,);
+            let mut header_map = ::reqwest::header::HeaderMap::with_capacity(1usize);
+            header_map.append(
+                ::reqwest::header::HeaderName::from_static("api-version"),
+                ::reqwest::header::HeaderValue::from_static(super::Client::api_version()),
+            );
+            #[allow(unused_mut)]
+            let mut request = client
+                .client
+                .post(url)
+                .header(
+                    ::reqwest::header::ACCEPT,
+                    ::reqwest::header::HeaderValue::from_static("application/json"),
+                )
+                .json(&body)
+                .headers(header_map)
+                .build()?;
+            let info = OperationInfo {
+                operation_id: "ip_pool_service_range_add",
+            };
+            client.pre(&mut request, &info).await?;
+            let result = client.exec(request, &info).await;
+            client.post(&result, &info).await?;
+            let response = result?;
+            match response.status().as_u16() {
+                201u16 => ResponseValue::from_response(response).await,
+                400u16..=499u16 => Err(Error::ErrorResponse(
+                    ResponseValue::from_response(response).await?,
+                )),
+                500u16..=599u16 => Err(Error::ErrorResponse(
+                    ResponseValue::from_response(response).await?,
+                )),
+                _ => Err(Error::UnexpectedResponse(response)),
+            }
+        }
+    }
+
+    ///Builder for [`Client::ip_pool_service_range_remove`]
+    ///
+    ///[`Client::ip_pool_service_range_remove`]: super::Client::ip_pool_service_range_remove
+    #[derive(Debug, Clone)]
+    pub struct IpPoolServiceRangeRemove<'a> {
+        client: &'a super::Client,
+        body: Result<types::IpRange, String>,
+    }
+
+    impl<'a> IpPoolServiceRangeRemove<'a> {
+        pub fn new(client: &'a super::Client) -> Self {
+            Self {
+                client: client,
+                body: Err("body was not initialized".to_string()),
+            }
+        }
+
+        pub fn body<V>(mut self, value: V) -> Self
+        where
+            V: std::convert::TryInto<types::IpRange>,
+        {
+            self.body = value
+                .try_into()
+                .map_err(|_| "conversion to `IpRange` for body failed".to_string());
+            self
+        }
+
+        ///Sends a `POST` request to `/system/ip-pools-service/ranges/remove`
+        pub async fn send(self) -> Result<ResponseValue<()>, Error<types::Error>> {
+            let Self { client, body } = self;
+            let body = body.map_err(Error::InvalidRequest)?;
+            let url = format!("{}/system/ip-pools-service/ranges/remove", client.baseurl,);
+            let mut header_map = ::reqwest::header::HeaderMap::with_capacity(1usize);
+            header_map.append(
+                ::reqwest::header::HeaderName::from_static("api-version"),
+                ::reqwest::header::HeaderValue::from_static(super::Client::api_version()),
+            );
+            #[allow(unused_mut)]
+            let mut request = client
+                .client
+                .post(url)
+                .header(
+                    ::reqwest::header::ACCEPT,
+                    ::reqwest::header::HeaderValue::from_static("application/json"),
+                )
+                .json(&body)
+                .headers(header_map)
+                .build()?;
+            let info = OperationInfo {
+                operation_id: "ip_pool_service_range_remove",
+            };
+            client.pre(&mut request, &info).await?;
+            let result = client.exec(request, &info).await;
+            client.post(&result, &info).await?;
+            let response = result?;
+            match response.status().as_u16() {
+                204u16 => Ok(ResponseValue::empty(response)),
+                400u16..=499u16 => Err(Error::ErrorResponse(
+                    ResponseValue::from_response(response).await?,
+                )),
+                500u16..=599u16 => Err(Error::ErrorResponse(
+                    ResponseValue::from_response(response).await?,
+                )),
+                _ => Err(Error::UnexpectedResponse(response)),
+            }
+        }
+    }
+
     ///Builder for [`Client::ip_pool_view`]
     ///
     ///[`Client::ip_pool_view`]: super::Client::ip_pool_view
@@ -43214,330 +43523,6 @@ pub mod builder {
                 .build()?;
             let info = OperationInfo {
                 operation_id: "ip_pool_range_remove",
-            };
-            client.pre(&mut request, &info).await?;
-            let result = client.exec(request, &info).await;
-            client.post(&result, &info).await?;
-            let response = result?;
-            match response.status().as_u16() {
-                204u16 => Ok(ResponseValue::empty(response)),
-                400u16..=499u16 => Err(Error::ErrorResponse(
-                    ResponseValue::from_response(response).await?,
-                )),
-                500u16..=599u16 => Err(Error::ErrorResponse(
-                    ResponseValue::from_response(response).await?,
-                )),
-                _ => Err(Error::UnexpectedResponse(response)),
-            }
-        }
-    }
-
-    ///Builder for [`Client::ip_pool_service_view`]
-    ///
-    ///[`Client::ip_pool_service_view`]: super::Client::ip_pool_service_view
-    #[derive(Debug, Clone)]
-    pub struct IpPoolServiceView<'a> {
-        client: &'a super::Client,
-    }
-
-    impl<'a> IpPoolServiceView<'a> {
-        pub fn new(client: &'a super::Client) -> Self {
-            Self { client: client }
-        }
-
-        ///Sends a `GET` request to `/system/ip-pools-service`
-        pub async fn send(self) -> Result<ResponseValue<types::IpPool>, Error<types::Error>> {
-            let Self { client } = self;
-            let url = format!("{}/system/ip-pools-service", client.baseurl,);
-            let mut header_map = ::reqwest::header::HeaderMap::with_capacity(1usize);
-            header_map.append(
-                ::reqwest::header::HeaderName::from_static("api-version"),
-                ::reqwest::header::HeaderValue::from_static(super::Client::api_version()),
-            );
-            #[allow(unused_mut)]
-            let mut request = client
-                .client
-                .get(url)
-                .header(
-                    ::reqwest::header::ACCEPT,
-                    ::reqwest::header::HeaderValue::from_static("application/json"),
-                )
-                .headers(header_map)
-                .build()?;
-            let info = OperationInfo {
-                operation_id: "ip_pool_service_view",
-            };
-            client.pre(&mut request, &info).await?;
-            let result = client.exec(request, &info).await;
-            client.post(&result, &info).await?;
-            let response = result?;
-            match response.status().as_u16() {
-                200u16 => ResponseValue::from_response(response).await,
-                400u16..=499u16 => Err(Error::ErrorResponse(
-                    ResponseValue::from_response(response).await?,
-                )),
-                500u16..=599u16 => Err(Error::ErrorResponse(
-                    ResponseValue::from_response(response).await?,
-                )),
-                _ => Err(Error::UnexpectedResponse(response)),
-            }
-        }
-    }
-
-    ///Builder for [`Client::ip_pool_service_range_list`]
-    ///
-    ///[`Client::ip_pool_service_range_list`]: super::Client::ip_pool_service_range_list
-    #[derive(Debug, Clone)]
-    pub struct IpPoolServiceRangeList<'a> {
-        client: &'a super::Client,
-        limit: Result<Option<::std::num::NonZeroU32>, String>,
-        page_token: Result<Option<::std::string::String>, String>,
-    }
-
-    impl<'a> IpPoolServiceRangeList<'a> {
-        pub fn new(client: &'a super::Client) -> Self {
-            Self {
-                client: client,
-                limit: Ok(None),
-                page_token: Ok(None),
-            }
-        }
-
-        pub fn limit<V>(mut self, value: V) -> Self
-        where
-            V: std::convert::TryInto<::std::num::NonZeroU32>,
-        {
-            self.limit = value.try_into().map(Some).map_err(|_| {
-                "conversion to `:: std :: num :: NonZeroU32` for limit failed".to_string()
-            });
-            self
-        }
-
-        pub fn page_token<V>(mut self, value: V) -> Self
-        where
-            V: std::convert::TryInto<::std::string::String>,
-        {
-            self.page_token = value.try_into().map(Some).map_err(|_| {
-                "conversion to `:: std :: string :: String` for page_token failed".to_string()
-            });
-            self
-        }
-
-        ///Sends a `GET` request to `/system/ip-pools-service/ranges`
-        pub async fn send(
-            self,
-        ) -> Result<ResponseValue<types::IpPoolRangeResultsPage>, Error<types::Error>> {
-            let Self {
-                client,
-                limit,
-                page_token,
-            } = self;
-            let limit = limit.map_err(Error::InvalidRequest)?;
-            let page_token = page_token.map_err(Error::InvalidRequest)?;
-            let url = format!("{}/system/ip-pools-service/ranges", client.baseurl,);
-            let mut header_map = ::reqwest::header::HeaderMap::with_capacity(1usize);
-            header_map.append(
-                ::reqwest::header::HeaderName::from_static("api-version"),
-                ::reqwest::header::HeaderValue::from_static(super::Client::api_version()),
-            );
-            #[allow(unused_mut)]
-            let mut request = client
-                .client
-                .get(url)
-                .header(
-                    ::reqwest::header::ACCEPT,
-                    ::reqwest::header::HeaderValue::from_static("application/json"),
-                )
-                .query(&progenitor_client::QueryParam::new("limit", &limit))
-                .query(&progenitor_client::QueryParam::new(
-                    "page_token",
-                    &page_token,
-                ))
-                .headers(header_map)
-                .build()?;
-            let info = OperationInfo {
-                operation_id: "ip_pool_service_range_list",
-            };
-            client.pre(&mut request, &info).await?;
-            let result = client.exec(request, &info).await;
-            client.post(&result, &info).await?;
-            let response = result?;
-            match response.status().as_u16() {
-                200u16 => ResponseValue::from_response(response).await,
-                400u16..=499u16 => Err(Error::ErrorResponse(
-                    ResponseValue::from_response(response).await?,
-                )),
-                500u16..=599u16 => Err(Error::ErrorResponse(
-                    ResponseValue::from_response(response).await?,
-                )),
-                _ => Err(Error::UnexpectedResponse(response)),
-            }
-        }
-
-        ///Streams `GET` requests to `/system/ip-pools-service/ranges`
-        pub fn stream(
-            self,
-        ) -> impl futures::Stream<Item = Result<types::IpPoolRange, Error<types::Error>>> + Unpin + 'a
-        {
-            use ::futures::StreamExt;
-            use ::futures::TryFutureExt;
-            use ::futures::TryStreamExt;
-            let next = Self {
-                page_token: Ok(None),
-                ..self.clone()
-            };
-            self.send()
-                .map_ok(move |page| {
-                    let page = page.into_inner();
-                    let first = futures::stream::iter(page.items).map(Ok);
-                    let rest = futures::stream::try_unfold(
-                        (page.next_page, next),
-                        |(next_page, next)| async {
-                            if next_page.is_none() {
-                                Ok(None)
-                            } else {
-                                Self {
-                                    page_token: Ok(next_page),
-                                    ..next.clone()
-                                }
-                                .send()
-                                .map_ok(|page| {
-                                    let page = page.into_inner();
-                                    Some((
-                                        futures::stream::iter(page.items).map(Ok),
-                                        (page.next_page, next),
-                                    ))
-                                })
-                                .await
-                            }
-                        },
-                    )
-                    .try_flatten();
-                    first.chain(rest)
-                })
-                .try_flatten_stream()
-                .boxed()
-        }
-    }
-
-    ///Builder for [`Client::ip_pool_service_range_add`]
-    ///
-    ///[`Client::ip_pool_service_range_add`]: super::Client::ip_pool_service_range_add
-    #[derive(Debug, Clone)]
-    pub struct IpPoolServiceRangeAdd<'a> {
-        client: &'a super::Client,
-        body: Result<types::IpRange, String>,
-    }
-
-    impl<'a> IpPoolServiceRangeAdd<'a> {
-        pub fn new(client: &'a super::Client) -> Self {
-            Self {
-                client: client,
-                body: Err("body was not initialized".to_string()),
-            }
-        }
-
-        pub fn body<V>(mut self, value: V) -> Self
-        where
-            V: std::convert::TryInto<types::IpRange>,
-        {
-            self.body = value
-                .try_into()
-                .map_err(|_| "conversion to `IpRange` for body failed".to_string());
-            self
-        }
-
-        ///Sends a `POST` request to `/system/ip-pools-service/ranges/add`
-        pub async fn send(self) -> Result<ResponseValue<types::IpPoolRange>, Error<types::Error>> {
-            let Self { client, body } = self;
-            let body = body.map_err(Error::InvalidRequest)?;
-            let url = format!("{}/system/ip-pools-service/ranges/add", client.baseurl,);
-            let mut header_map = ::reqwest::header::HeaderMap::with_capacity(1usize);
-            header_map.append(
-                ::reqwest::header::HeaderName::from_static("api-version"),
-                ::reqwest::header::HeaderValue::from_static(super::Client::api_version()),
-            );
-            #[allow(unused_mut)]
-            let mut request = client
-                .client
-                .post(url)
-                .header(
-                    ::reqwest::header::ACCEPT,
-                    ::reqwest::header::HeaderValue::from_static("application/json"),
-                )
-                .json(&body)
-                .headers(header_map)
-                .build()?;
-            let info = OperationInfo {
-                operation_id: "ip_pool_service_range_add",
-            };
-            client.pre(&mut request, &info).await?;
-            let result = client.exec(request, &info).await;
-            client.post(&result, &info).await?;
-            let response = result?;
-            match response.status().as_u16() {
-                201u16 => ResponseValue::from_response(response).await,
-                400u16..=499u16 => Err(Error::ErrorResponse(
-                    ResponseValue::from_response(response).await?,
-                )),
-                500u16..=599u16 => Err(Error::ErrorResponse(
-                    ResponseValue::from_response(response).await?,
-                )),
-                _ => Err(Error::UnexpectedResponse(response)),
-            }
-        }
-    }
-
-    ///Builder for [`Client::ip_pool_service_range_remove`]
-    ///
-    ///[`Client::ip_pool_service_range_remove`]: super::Client::ip_pool_service_range_remove
-    #[derive(Debug, Clone)]
-    pub struct IpPoolServiceRangeRemove<'a> {
-        client: &'a super::Client,
-        body: Result<types::IpRange, String>,
-    }
-
-    impl<'a> IpPoolServiceRangeRemove<'a> {
-        pub fn new(client: &'a super::Client) -> Self {
-            Self {
-                client: client,
-                body: Err("body was not initialized".to_string()),
-            }
-        }
-
-        pub fn body<V>(mut self, value: V) -> Self
-        where
-            V: std::convert::TryInto<types::IpRange>,
-        {
-            self.body = value
-                .try_into()
-                .map_err(|_| "conversion to `IpRange` for body failed".to_string());
-            self
-        }
-
-        ///Sends a `POST` request to `/system/ip-pools-service/ranges/remove`
-        pub async fn send(self) -> Result<ResponseValue<()>, Error<types::Error>> {
-            let Self { client, body } = self;
-            let body = body.map_err(Error::InvalidRequest)?;
-            let url = format!("{}/system/ip-pools-service/ranges/remove", client.baseurl,);
-            let mut header_map = ::reqwest::header::HeaderMap::with_capacity(1usize);
-            header_map.append(
-                ::reqwest::header::HeaderName::from_static("api-version"),
-                ::reqwest::header::HeaderValue::from_static(super::Client::api_version()),
-            );
-            #[allow(unused_mut)]
-            let mut request = client
-                .client
-                .post(url)
-                .header(
-                    ::reqwest::header::ACCEPT,
-                    ::reqwest::header::HeaderValue::from_static("application/json"),
-                )
-                .json(&body)
-                .headers(header_map)
-                .build()?;
-            let info = OperationInfo {
-                operation_id: "ip_pool_service_range_remove",
             };
             client.pre(&mut request, &info).await?;
             let result = client.exec(request, &info).await;

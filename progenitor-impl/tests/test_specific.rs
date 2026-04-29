@@ -7,7 +7,7 @@ use dropshot::{
 };
 use futures::StreamExt;
 use http::Response;
-use openapiv3::OpenAPI;
+use oas3::Spec;
 use progenitor_impl::{GenerationSettings, Generator, InterfaceStyle, space_out_items};
 use schemars::JsonSchema;
 use serde::Deserialize;
@@ -17,7 +17,7 @@ use std::{
     sync::{Arc, Mutex},
 };
 
-fn generate_formatted(generator: &mut Generator, spec: &OpenAPI) -> String {
+fn generate_formatted(generator: &mut Generator, spec: &Spec) -> String {
     let content = generator.generate_tokens(spec).unwrap();
     let rustfmt_config = rustfmt_wrapper::config::Config {
         normalize_doc_attributes: Some(true),
@@ -76,7 +76,7 @@ fn test_renamed_parameters() {
 
     let out = from_utf8(&out).unwrap();
 
-    let spec = serde_json::from_str::<OpenAPI>(out).unwrap();
+    let spec = serde_json::from_str::<Spec>(out).unwrap();
 
     let mut generator = Generator::default();
     let output = generate_formatted(&mut generator, &spec);
@@ -94,6 +94,32 @@ async fn freeform_response(_rqctx: RequestContext<()>) -> Result<Response<Body>,
     unreachable!();
 }
 
+/// Verify that the generated output for `sample_openapi/coverage-gaps.json`
+/// actually compiles. The goldens written by `test_output::test_coverage_gaps`
+/// cover schema features that are thinly tested elsewhere (anyOf,
+/// oneOf+discriminator, additionalProperties typed and free-form); this test
+/// is a safety net so regressions surface as compile errors rather than silent
+/// golden drift.
+#[test]
+fn test_coverage_gaps_compiles() {
+    #[allow(dead_code, unused_imports)]
+    mod gen_positional {
+        include!("output/src/coverage_gaps_positional.rs");
+    }
+    #[allow(dead_code, unused_imports)]
+    mod gen_builder {
+        include!("output/src/coverage_gaps_builder.rs");
+    }
+
+    // Reference a few generated types by their variant/tuple constructors to
+    // prove they carry the expected shape, regardless of From impl differences
+    // between positional and builder generation.
+    let _ = gen_positional::types::StringOrInt::String("hello".into());
+    let _ = gen_builder::types::StringOrInt::String("hello".into());
+    let _ = gen_positional::types::FreeformMap(Default::default());
+    let _ = gen_builder::types::StringMap(Default::default());
+}
+
 /// Test freeform responses.
 #[test]
 fn test_freeform_response() {
@@ -107,7 +133,7 @@ fn test_freeform_response() {
         .unwrap();
 
     let out = from_utf8(&out).unwrap();
-    let spec = serde_json::from_str::<OpenAPI>(out).unwrap();
+    let spec = serde_json::from_str::<Spec>(out).unwrap();
 
     let mut generator = Generator::default();
     let output = generate_formatted(&mut generator, &spec);
@@ -161,7 +187,7 @@ fn test_default_params() {
         .unwrap();
 
     let out = from_utf8(&out).unwrap();
-    let spec = serde_json::from_str::<OpenAPI>(out).unwrap();
+    let spec = serde_json::from_str::<Spec>(out).unwrap();
 
     let mut generator = Generator::default();
     let output = generate_formatted(&mut generator, &spec);
@@ -230,7 +256,7 @@ async fn test_stream_pagination() {
         .unwrap();
 
     let out = from_utf8(&out).unwrap();
-    let spec = serde_json::from_str::<OpenAPI>(out).unwrap();
+    let spec = serde_json::from_str::<Spec>(out).unwrap();
 
     // Test both interface styles.
     let mut generator =

@@ -69,6 +69,47 @@ pub mod operations {
         }
     }
 
+    pub struct HeaderArgWhen(::httpmock::When);
+    impl HeaderArgWhen {
+        pub fn new(inner: ::httpmock::When) -> Self {
+            Self(
+                inner
+                    .method(::httpmock::Method::GET)
+                    .path_matches(regex::Regex::new("^/v1/header-arg$").unwrap()),
+            )
+        }
+
+        pub fn into_inner(self) -> ::httpmock::When {
+            self.0
+        }
+
+        pub fn accept_language<T>(self, value: T) -> Self
+        where
+            T: Into<Option<types::HeaderArgAcceptLanguage>>,
+        {
+            if let Some(value) = value.into() {
+                Self(self.0.header("accept-language", value.to_string()))
+            } else {
+                Self(self.0.header_missing("accept-language"))
+            }
+        }
+    }
+
+    pub struct HeaderArgThen(::httpmock::Then);
+    impl HeaderArgThen {
+        pub fn new(inner: ::httpmock::Then) -> Self {
+            Self(inner)
+        }
+
+        pub fn into_inner(self) -> ::httpmock::Then {
+            self.0
+        }
+
+        pub fn default_response(self, status: u16) -> Self {
+            Self(self.0.status(status))
+        }
+    }
+
     pub struct TaskGetWhen(::httpmock::When);
     impl TaskGetWhen {
         pub fn new(inner: ::httpmock::When) -> Self {
@@ -320,6 +361,52 @@ pub mod operations {
                     .status(status)
                     .header("content-type", "application/json")
                     .json_body(value),
+            )
+        }
+    }
+
+    pub struct GetThingOrThingsWhen(::httpmock::When);
+    impl GetThingOrThingsWhen {
+        pub fn new(inner: ::httpmock::When) -> Self {
+            Self(
+                inner
+                    .method(::httpmock::Method::GET)
+                    .path_matches(regex::Regex::new("^/v1/things$").unwrap()),
+            )
+        }
+
+        pub fn into_inner(self) -> ::httpmock::When {
+            self.0
+        }
+
+        pub fn id<'a, T>(self, value: T) -> Self
+        where
+            T: Into<Option<&'a types::GetThingOrThingsId>>,
+        {
+            if let Some(value) = value.into() {
+                Self(self.0.query_param("id", value.to_string()))
+            } else {
+                Self(self.0.query_param_missing("id"))
+            }
+        }
+    }
+
+    pub struct GetThingOrThingsThen(::httpmock::Then);
+    impl GetThingOrThingsThen {
+        pub fn new(inner: ::httpmock::Then) -> Self {
+            Self(inner)
+        }
+
+        pub fn into_inner(self) -> ::httpmock::Then {
+            self.0
+        }
+
+        pub fn ok(self, value: &str) -> Self {
+            Self(
+                self.0
+                    .status(200u16)
+                    .header("content-type", "application/json")
+                    .json_body_obj(value),
             )
         }
     }
@@ -736,93 +823,6 @@ pub mod operations {
             Self(self.0.status(200u16))
         }
     }
-
-    pub struct GetThingOrThingsWhen(::httpmock::When);
-    impl GetThingOrThingsWhen {
-        pub fn new(inner: ::httpmock::When) -> Self {
-            Self(
-                inner
-                    .method(::httpmock::Method::GET)
-                    .path_matches(regex::Regex::new("^/v1/things$").unwrap()),
-            )
-        }
-
-        pub fn into_inner(self) -> ::httpmock::When {
-            self.0
-        }
-
-        pub fn id<'a, T>(self, value: T) -> Self
-        where
-            T: Into<Option<&'a types::GetThingOrThingsId>>,
-        {
-            if let Some(value) = value.into() {
-                Self(self.0.query_param("id", value.to_string()))
-            } else {
-                Self(self.0.query_param_missing("id"))
-            }
-        }
-    }
-
-    pub struct GetThingOrThingsThen(::httpmock::Then);
-    impl GetThingOrThingsThen {
-        pub fn new(inner: ::httpmock::Then) -> Self {
-            Self(inner)
-        }
-
-        pub fn into_inner(self) -> ::httpmock::Then {
-            self.0
-        }
-
-        pub fn ok(self, value: &str) -> Self {
-            Self(
-                self.0
-                    .status(200u16)
-                    .header("content-type", "application/json")
-                    .json_body_obj(value),
-            )
-        }
-    }
-
-    pub struct HeaderArgWhen(::httpmock::When);
-    impl HeaderArgWhen {
-        pub fn new(inner: ::httpmock::When) -> Self {
-            Self(
-                inner
-                    .method(::httpmock::Method::GET)
-                    .path_matches(regex::Regex::new("^/v1/header-arg$").unwrap()),
-            )
-        }
-
-        pub fn into_inner(self) -> ::httpmock::When {
-            self.0
-        }
-
-        pub fn accept_language<T>(self, value: T) -> Self
-        where
-            T: Into<Option<types::HeaderArgAcceptLanguage>>,
-        {
-            if let Some(value) = value.into() {
-                Self(self.0.header("accept-language", value.to_string()))
-            } else {
-                Self(self.0.header_missing("accept-language"))
-            }
-        }
-    }
-
-    pub struct HeaderArgThen(::httpmock::Then);
-    impl HeaderArgThen {
-        pub fn new(inner: ::httpmock::Then) -> Self {
-            Self(inner)
-        }
-
-        pub fn into_inner(self) -> ::httpmock::Then {
-            self.0
-        }
-
-        pub fn default_response(self, status: u16) -> Self {
-            Self(self.0.status(status))
-        }
-    }
 }
 
 #[doc = r" An extension trait for [`MockServer`](::httpmock::MockServer) that"]
@@ -835,6 +835,9 @@ pub trait MockServerExt {
     fn control_resume<F>(&self, config_fn: F) -> ::httpmock::Mock<'_>
     where
         F: FnOnce(operations::ControlResumeWhen, operations::ControlResumeThen);
+    fn header_arg<F>(&self, config_fn: F) -> ::httpmock::Mock<'_>
+    where
+        F: FnOnce(operations::HeaderArgWhen, operations::HeaderArgThen);
     fn task_get<F>(&self, config_fn: F) -> ::httpmock::Mock<'_>
     where
         F: FnOnce(operations::TaskGetWhen, operations::TaskGetThen);
@@ -853,6 +856,9 @@ pub trait MockServerExt {
     fn task_output_download<F>(&self, config_fn: F) -> ::httpmock::Mock<'_>
     where
         F: FnOnce(operations::TaskOutputDownloadWhen, operations::TaskOutputDownloadThen);
+    fn get_thing_or_things<F>(&self, config_fn: F) -> ::httpmock::Mock<'_>
+    where
+        F: FnOnce(operations::GetThingOrThingsWhen, operations::GetThingOrThingsThen);
     fn user_create<F>(&self, config_fn: F) -> ::httpmock::Mock<'_>
     where
         F: FnOnce(operations::UserCreateWhen, operations::UserCreateThen);
@@ -886,12 +892,6 @@ pub trait MockServerExt {
     fn workers_recycle<F>(&self, config_fn: F) -> ::httpmock::Mock<'_>
     where
         F: FnOnce(operations::WorkersRecycleWhen, operations::WorkersRecycleThen);
-    fn get_thing_or_things<F>(&self, config_fn: F) -> ::httpmock::Mock<'_>
-    where
-        F: FnOnce(operations::GetThingOrThingsWhen, operations::GetThingOrThingsThen);
-    fn header_arg<F>(&self, config_fn: F) -> ::httpmock::Mock<'_>
-    where
-        F: FnOnce(operations::HeaderArgWhen, operations::HeaderArgThen);
 }
 
 impl MockServerExt for ::httpmock::MockServer {
@@ -915,6 +915,18 @@ impl MockServerExt for ::httpmock::MockServer {
             config_fn(
                 operations::ControlResumeWhen::new(when),
                 operations::ControlResumeThen::new(then),
+            )
+        })
+    }
+
+    fn header_arg<F>(&self, config_fn: F) -> ::httpmock::Mock<'_>
+    where
+        F: FnOnce(operations::HeaderArgWhen, operations::HeaderArgThen),
+    {
+        self.mock(|when, then| {
+            config_fn(
+                operations::HeaderArgWhen::new(when),
+                operations::HeaderArgThen::new(then),
             )
         })
     }
@@ -987,6 +999,18 @@ impl MockServerExt for ::httpmock::MockServer {
             config_fn(
                 operations::TaskOutputDownloadWhen::new(when),
                 operations::TaskOutputDownloadThen::new(then),
+            )
+        })
+    }
+
+    fn get_thing_or_things<F>(&self, config_fn: F) -> ::httpmock::Mock<'_>
+    where
+        F: FnOnce(operations::GetThingOrThingsWhen, operations::GetThingOrThingsThen),
+    {
+        self.mock(|when, then| {
+            config_fn(
+                operations::GetThingOrThingsWhen::new(when),
+                operations::GetThingOrThingsThen::new(then),
             )
         })
     }
@@ -1119,30 +1143,6 @@ impl MockServerExt for ::httpmock::MockServer {
             config_fn(
                 operations::WorkersRecycleWhen::new(when),
                 operations::WorkersRecycleThen::new(then),
-            )
-        })
-    }
-
-    fn get_thing_or_things<F>(&self, config_fn: F) -> ::httpmock::Mock<'_>
-    where
-        F: FnOnce(operations::GetThingOrThingsWhen, operations::GetThingOrThingsThen),
-    {
-        self.mock(|when, then| {
-            config_fn(
-                operations::GetThingOrThingsWhen::new(when),
-                operations::GetThingOrThingsThen::new(then),
-            )
-        })
-    }
-
-    fn header_arg<F>(&self, config_fn: F) -> ::httpmock::Mock<'_>
-    where
-        F: FnOnce(operations::HeaderArgWhen, operations::HeaderArgThen),
-    {
-        self.mock(|when, then| {
-            config_fn(
-                operations::HeaderArgWhen::new(when),
-                operations::HeaderArgThen::new(then),
             )
         })
     }

@@ -6,7 +6,10 @@ use std::{
     str::FromStr,
 };
 
-use openapiv3::{Components, Parameter, ReferenceOr, Response, StatusCode};
+use oas3::{
+    Spec,
+    spec::{ObjectOrReference, Parameter, ParameterIn, ParameterStyle, Response},
+};
 use proc_macro2::TokenStream;
 use quote::{ToTokens, format_ident, quote};
 use typify::{TypeId, TypeSpace};
@@ -285,18 +288,18 @@ impl OperationResponseKind {
 impl Generator {
     pub(crate) fn process_operation(
         &mut self,
-        operation: &openapiv3::Operation,
-        components: &Option<Components>,
+        operation: &oas3::spec::Operation,
+        spec: &Spec,
         path: &str,
         method: &str,
-        path_parameters: &[ReferenceOr<Parameter>],
+        path_parameters: &[ObjectOrReference<Parameter>],
     ) -> Result<OperationMethod> {
         let operation_id = operation.operation_id.as_ref().unwrap();
 
-        let mut combined_path_parameters = parameter_map(path_parameters, components)?;
-        for operation_param in items(&operation.parameters, components) {
+        let mut combined_path_parameters = parameter_map(path_parameters, spec)?;
+        for operation_param in items(&operation.parameters, spec) {
             let parameter = operation_param?;
-            combined_path_parameters.insert(&parameter.parameter_data_ref().name, parameter);
+            combined_path_parameters.insert(parameter.name.clone(), parameter);
         }
 
         // Filter out any path parameters that have been overridden by an
@@ -304,43 +307,51 @@ impl Generator {
         let mut params = combined_path_parameters
             .values()
             .map(|parameter| {
-                match parameter {
-                    openapiv3::Parameter::Path {
-                        parameter_data,
-                        style: openapiv3::PathStyle::Simple,
-                    } => {
-                        // Path parameters MUST be required.
-                        assert!(parameter_data.required);
+                let default_style = match parameter.location {
+                    ParameterIn::Query | ParameterIn::Cookie => ParameterStyle::Form,
+                    ParameterIn::Path | ParameterIn::Header => ParameterStyle::Simple,
+                };
+                let style = parameter.style.unwrap_or(default_style);
+                let required = parameter.required.unwrap_or(false);
+                let schema_ref = parameter.schema.as_ref().ok_or_else(|| {
+                    if parameter.content.is_some() {
+                        Error::UnexpectedFormat(format!(
+                            "parameter {} has a content map instead of a schema",
+                            parameter.name,
+                        ))
+                    } else {
+                        Error::UnexpectedFormat(format!(
+                            "parameter {} has neither a schema nor content",
+                            parameter.name,
+                        ))
+                    }
+                })?;
 
-                        let schema = parameter_data.schema()?.to_schema();
+                match (parameter.location, style) {
+                    (ParameterIn::Path, ParameterStyle::Simple) => {
+                        // Path parameters MUST be required.
+                        assert!(required);
+
+                        let schema = schema_ref.to_schema();
 
                         let name = sanitize(
-                            &format!("{}-{}", operation_id, &parameter_data.name),
+                            &format!("{}-{}", operation_id, &parameter.name),
                             Case::Pascal,
                         );
                         let typ = self.type_space.add_type_with_name(&schema, Some(name))?;
 
                         Ok(OperationParameter {
-                            name: sanitize(&parameter_data.name, Case::Snake),
-                            api_name: parameter_data.name.clone(),
-                            description: parameter_data.description.clone(),
+                            name: sanitize(&parameter.name, Case::Snake),
+                            api_name: parameter.name.clone(),
+                            description: parameter.description.clone(),
                             typ: OperationParameterType::Type(typ),
                             kind: OperationParameterKind::Path,
                         })
                     }
-                    openapiv3::Parameter::Query {
-                        parameter_data,
-                        allow_reserved: _, // We always encode reserved chars
-                        style: openapiv3::QueryStyle::Form,
-                        allow_empty_value: _, // Irrelevant for this client
-                    } => {
-                        let schema = parameter_data.schema()?.to_schema();
+                    (ParameterIn::Query, ParameterStyle::Form) => {
+                        let schema = schema_ref.to_schema();
                         let name = sanitize(
-                            &format!(
-                                "{}-{}",
-                                operation.operation_id.as_ref().unwrap(),
-                                &parameter_data.name,
-                            ),
+                            &format!("{}-{}", operation_id, &parameter.name),
                             Case::Pascal,
                         );
 
@@ -356,60 +367,73 @@ impl Generator {
                             if let typify::TypeDetails::Option(inner_type_id) = details {
                                 (inner_type_id, false)
                             } else {
-                                (type_id, parameter_data.required)
+                                (type_id, required)
                             };
 
                         Ok(OperationParameter {
-                            name: sanitize(&parameter_data.name, Case::Snake),
-                            api_name: parameter_data.name.clone(),
-                            description: parameter_data.description.clone(),
+                            name: sanitize(&parameter.name, Case::Snake),
+                            api_name: parameter.name.clone(),
+                            description: parameter.description.clone(),
                             typ: OperationParameterType::Type(type_id),
                             kind: OperationParameterKind::Query(required),
                         })
                     }
-                    openapiv3::Parameter::Header {
-                        parameter_data,
-                        style: openapiv3::HeaderStyle::Simple,
-                    } => {
-                        let schema = parameter_data.schema()?.to_schema();
+                    (ParameterIn::Header, ParameterStyle::Simple) => {
+                        let schema = schema_ref.to_schema();
                         let name = sanitize(
-                            &format!(
-                                "{}-{}",
-                                operation.operation_id.as_ref().unwrap(),
-                                &parameter_data.name,
-                            ),
+                            &format!("{}-{}", operation_id, &parameter.name),
                             Case::Pascal,
                         );
 
-                        let typ = self.type_space.add_type_with_name(&schema, Some(name))?;
+                        let type_id = self.type_space.add_type_with_name(&schema, Some(name))?;
+
+                        let ty = self.type_space.get_type(&type_id).unwrap();
+
+                        // If the type is itself optional, then we'll treat it
+                        // as optional (irrespective of the `required` field on
+                        // the parameter) and use the "inner" type.
+                        let details = ty.details();
+                        let (type_id, required) =
+                            if let typify::TypeDetails::Option(inner_type_id) = details {
+                                (inner_type_id, false)
+                            } else {
+                                (type_id, required)
+                            };
 
                         Ok(OperationParameter {
-                            name: sanitize(&parameter_data.name, Case::Snake),
-                            api_name: parameter_data.name.clone(),
-                            description: parameter_data.description.clone(),
-                            typ: OperationParameterType::Type(typ),
-                            kind: OperationParameterKind::Header(parameter_data.required),
+                            name: sanitize(&parameter.name, Case::Snake),
+                            api_name: parameter.name.clone(),
+                            description: parameter.description.clone(),
+                            typ: OperationParameterType::Type(type_id),
+                            kind: OperationParameterKind::Header(required),
                         })
                     }
-                    openapiv3::Parameter::Path { style, .. } => Err(Error::UnexpectedFormat(
-                        format!("unsupported style of path parameter {:#?}", style,),
-                    )),
-                    openapiv3::Parameter::Query { style, .. } => Err(Error::UnexpectedFormat(
-                        format!("unsupported style of query parameter {:#?}", style,),
-                    )),
-                    cookie @ openapiv3::Parameter::Cookie { .. } => Err(Error::UnexpectedFormat(
-                        format!("cookie parameters are not supported {:#?}", cookie,),
-                    )),
+                    (ParameterIn::Path, other) => Err(Error::UnexpectedFormat(format!(
+                        "unsupported style of path parameter {:#?}",
+                        other,
+                    ))),
+                    (ParameterIn::Query, other) => Err(Error::UnexpectedFormat(format!(
+                        "unsupported style of query parameter {:#?}",
+                        other,
+                    ))),
+                    (ParameterIn::Header, other) => Err(Error::UnexpectedFormat(format!(
+                        "unsupported style of header parameter {:#?}",
+                        other,
+                    ))),
+                    (ParameterIn::Cookie, _) => Err(Error::UnexpectedFormat(format!(
+                        "cookie parameters are not supported {:#?}",
+                        parameter,
+                    ))),
                 }
             })
             .collect::<Result<Vec<_>>>()?;
 
-        let dropshot_websocket = operation.extensions.get("x-dropshot-websocket").is_some();
+        let dropshot_websocket = operation.extensions.contains_key("dropshot-websocket");
         if dropshot_websocket {
             self.uses_websockets = true;
         }
 
-        if let Some(body_param) = self.get_body_param(operation, components)? {
+        if let Some(body_param) = self.get_body_param(operation, spec)? {
             params.push(body_param);
         }
 
@@ -420,30 +444,16 @@ impl Generator {
 
         let mut success = false;
 
-        let mut responses =
-            operation
-                .responses
-                .default
-                .iter()
-                .map(|response_or_ref| {
-                    Ok((
-                        OperationResponseStatus::Default,
-                        response_or_ref.item(components)?,
-                    ))
-                })
-                .chain(operation.responses.responses.iter().map(
-                    |(status_code, response_or_ref)| {
-                        Ok((
-                            match status_code {
-                                StatusCode::Code(code) => OperationResponseStatus::Code(*code),
-                                StatusCode::Range(range) => OperationResponseStatus::Range(*range),
-                            },
-                            response_or_ref.item(components)?,
-                        ))
-                    },
-                ))
-                .map(|v: Result<(OperationResponseStatus, &Response)>| {
-                    let (mut status_code, response) = v?;
+        let mut responses = operation
+            .responses
+            .iter()
+            .flatten()
+            .map(|(status_key, response_or_ref)| {
+                let status = parse_response_status(status_key)?;
+                Ok((status, response_or_ref.item(spec)?))
+            })
+            .map(|v: Result<(OperationResponseStatus, Response)>| {
+                let (mut status_code, response) = v?;
 
                     // A previous version of dropshot websockets failed to
                     // properly report responses; clean this up here.
@@ -480,7 +490,7 @@ impl Generator {
                         OperationResponseKind::Type(typ)
                     } else if status_code == OperationResponseStatus::Code(101) {
                         OperationResponseKind::Upgrade
-                    } else if response.content.first().is_some() {
+                    } else if !response.content.is_empty() {
                         OperationResponseKind::Raw
                     } else {
                         OperationResponseKind::None
@@ -497,11 +507,10 @@ impl Generator {
                         success = true;
                     }
 
-                    let description = if response.description.is_empty() {
-                        None
-                    } else {
-                        Some(response.description.clone())
-                    };
+                    let description = response
+                        .description
+                        .clone()
+                        .filter(|description| !description.is_empty());
 
                     Ok(OperationResponse {
                         status_code,
@@ -1230,11 +1239,11 @@ impl Generator {
     // the paginated item type data if all conditions are met.
     fn dropshot_pagination_data(
         &self,
-        operation: &openapiv3::Operation,
+        operation: &oas3::spec::Operation,
         parameters: &[OperationParameter],
         responses: &[OperationResponse],
     ) -> Option<DropshotPagination> {
-        let value = operation.extensions.get("x-dropshot-pagination")?;
+        let value = operation.extensions.get("dropshot-pagination")?;
 
         // We expect to see at least "page_token" and "limit" parameters.
         if parameters
@@ -1947,7 +1956,7 @@ impl Generator {
     pub(crate) fn builder_tags(
         &self,
         methods: &[OperationMethod],
-        tag_info: &BTreeMap<&String, &openapiv3::Tag>,
+        tag_info: &BTreeMap<&String, &oas3::spec::Tag>,
     ) -> (TokenStream, TokenStream) {
         let mut base = Vec::new();
         let mut ext = BTreeMap::new();
@@ -2043,15 +2052,15 @@ impl Generator {
 
     fn get_body_param(
         &mut self,
-        operation: &openapiv3::Operation,
-        components: &Option<Components>,
+        operation: &oas3::spec::Operation,
+        spec: &Spec,
     ) -> Result<Option<OperationParameter>> {
         let body = match &operation.request_body {
-            Some(body) => body.item(components)?,
+            Some(body) => body.item(spec)?,
             None => return Ok(None),
         };
 
-        let (content_str, media_type) = match (body.content.first(), body.content.len()) {
+        let (content_str, media_type) = match (body.content.iter().next(), body.content.len()) {
             (None, _) => return Ok(None),
             (Some(first), 1) => first,
             (_, n) => todo!(
@@ -2074,36 +2083,13 @@ impl Generator {
                 //     "type": "string",
                 //     "format": "binary"
                 // }
-                match schema.item(components)? {
-                    openapiv3::Schema {
-                        schema_data:
-                            openapiv3::SchemaData {
-                                nullable: false,
-                                discriminator: None,
-                                default: None,
-                                // Other fields that describe or document the
-                                // schema are fine.
-                                ..
-                            },
-                        schema_kind:
-                            openapiv3::SchemaKind::Type(openapiv3::Type::String(
-                                openapiv3::StringType {
-                                    format:
-                                        openapiv3::VariantOrUnknownOrEmpty::Item(
-                                            openapiv3::StringFormat::Binary,
-                                        ),
-                                    pattern: None,
-                                    enumeration,
-                                    min_length: None,
-                                    max_length: None,
-                                },
-                            )),
-                    } if enumeration.is_empty() => Ok(()),
-                    _ => Err(Error::UnexpectedFormat(format!(
+                let schema_obj = schema.item(spec)?;
+                if !is_simple_string_schema(&schema_obj, Some("binary")) {
+                    return Err(Error::UnexpectedFormat(format!(
                         "invalid schema for application/octet-stream: {:?}",
                         schema
-                    ))),
-                }?;
+                    )));
+                }
                 OperationParameterType::RawBody
             }
             BodyContentType::Text(_) => {
@@ -2111,33 +2097,13 @@ impl Generator {
                 // "schema": {
                 //     "type": "string",
                 // }
-                match schema.item(components)? {
-                    openapiv3::Schema {
-                        schema_data:
-                            openapiv3::SchemaData {
-                                nullable: false,
-                                discriminator: None,
-                                default: None,
-                                // Other fields that describe or document the
-                                // schema are fine.
-                                ..
-                            },
-                        schema_kind:
-                            openapiv3::SchemaKind::Type(openapiv3::Type::String(
-                                openapiv3::StringType {
-                                    format: openapiv3::VariantOrUnknownOrEmpty::Empty,
-                                    pattern: None,
-                                    enumeration,
-                                    min_length: None,
-                                    max_length: None,
-                                },
-                            )),
-                    } if enumeration.is_empty() => Ok(()),
-                    _ => Err(Error::UnexpectedFormat(format!(
+                let schema_obj = schema.item(spec)?;
+                if !is_simple_string_schema(&schema_obj, None) {
+                    return Err(Error::UnexpectedFormat(format!(
                         "invalid schema for {}: {:?}",
                         content_type, schema
-                    ))),
-                }?;
+                    )));
+                }
                 OperationParameterType::RawBody
             }
             BodyContentType::Json | BodyContentType::FormUrlencoded => {
@@ -2318,17 +2284,57 @@ fn sort_params(raw_params: &mut [OperationParameter], names: &[String]) {
     );
 }
 
-trait ParameterDataExt {
-    fn schema(&self) -> Result<&openapiv3::ReferenceOr<openapiv3::Schema>>;
-}
-
-impl ParameterDataExt for openapiv3::ParameterData {
-    fn schema(&self) -> Result<&openapiv3::ReferenceOr<openapiv3::Schema>> {
-        match &self.format {
-            openapiv3::ParameterSchemaOrContent::Schema(s) => Ok(s),
-            openapiv3::ParameterSchemaOrContent::Content(c) => Err(Error::UnexpectedFormat(
-                format!("unexpected content {:#?}", c),
-            )),
+/// Parse an OpenAPI `responses` object key into an [`OperationResponseStatus`].
+///
+/// Accepts `"default"`, numeric codes (`"200"`), or range patterns (`"2XX"`).
+fn parse_response_status(key: &str) -> Result<OperationResponseStatus> {
+    if key == "default" {
+        return Ok(OperationResponseStatus::Default);
+    }
+    if let Ok(code) = key.parse::<u16>() {
+        return Ok(OperationResponseStatus::Code(code));
+    }
+    let key_upper = key.to_ascii_uppercase();
+    if key_upper.len() == 3 && key_upper.ends_with("XX") {
+        if let Some(d) = key_upper.chars().next().and_then(|c| c.to_digit(10)) {
+            return Ok(OperationResponseStatus::Range(d as u16));
         }
     }
+    Err(Error::UnexpectedFormat(format!(
+        "invalid response status key: {key}"
+    )))
+}
+
+/// Check whether a schema is a plain `type: string` (optionally with a specific format).
+///
+/// Used to validate body schemas for octet-stream and plain-text content types.
+fn is_simple_string_schema(
+    schema: &oas3::spec::ObjectSchema,
+    expected_format: Option<&str>,
+) -> bool {
+    use oas3::spec::{SchemaType, SchemaTypeSet};
+
+    let is_string_type = match schema.schema_type.as_ref() {
+        Some(SchemaTypeSet::Single(SchemaType::String)) => true,
+        Some(SchemaTypeSet::Multiple(ts)) => ts.as_slice() == [SchemaType::String],
+        _ => false,
+    };
+    if !is_string_type {
+        return false;
+    }
+
+    match (schema.format.as_deref(), expected_format) {
+        (actual, expected) if actual == expected => {}
+        _ => return false,
+    }
+
+    schema.pattern.is_none()
+        && schema.enum_values.is_empty()
+        && schema.min_length.is_none()
+        && schema.max_length.is_none()
+        && schema.discriminator.is_none()
+        && schema.default.is_none()
+        && schema.all_of.is_empty()
+        && schema.any_of.is_empty()
+        && schema.one_of.is_empty()
 }

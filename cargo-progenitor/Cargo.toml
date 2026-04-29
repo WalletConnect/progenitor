@@ -7,7 +7,7 @@ license.workspace = true
 description = "A cargo command to generate a Rust client SDK from OpenAPI"
 repository = "https://github.com/oxidecomputer/progenitor.git"
 readme = "../README.md"
-keywords = ["openapi", "openapiv3", "sdk", "generator"]
+keywords = ["openapi", "oas3", "sdk", "generator"]
 categories = ["api-bindings", "development-tools::cargo-plugins"]
 
 default-run = "cargo-progenitor"
@@ -23,7 +23,7 @@ clap = { workspace = true }
 clap-cargo = { workspace = true }
 env_logger = { workspace = true }
 expectorate = { workspace = true }
-openapiv3 = { workspace = true }
+oas3 = { workspace = true }
 rustfmt-wrapper = { workspace = true }
 serde_json = { workspace = true }
 serde_yaml = { workspace = true }

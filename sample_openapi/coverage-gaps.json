@@ -1,0 +1,152 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Coverage gaps",
+    "description": "Exercises schema features that are otherwise thinly covered by the existing fixtures: anyOf, oneOf+discriminator, additionalProperties (typed and free-form). Note: `not` schemas panic in typify and so are excluded.",
+    "version": "1.0"
+  },
+  "paths": {
+    "/string-or-int": {
+      "get": {
+        "operationId": "get_string_or_int",
+        "responses": {
+          "200": {
+            "description": "anyOf response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/StringOrInt"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/animal": {
+      "get": {
+        "operationId": "get_animal",
+        "responses": {
+          "200": {
+            "description": "oneOf with discriminator",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Animal"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/string-map": {
+      "get": {
+        "operationId": "get_string_map",
+        "responses": {
+          "200": {
+            "description": "additionalProperties typed",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/StringMap"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/freeform-map": {
+      "get": {
+        "operationId": "get_freeform_map",
+        "responses": {
+          "200": {
+            "description": "additionalProperties free-form",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FreeformMap"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "StringOrInt": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "integer",
+            "format": "int32"
+          }
+        ]
+      },
+      "Animal": {
+        "oneOf": [
+          {
+            "$ref": "#/components/schemas/Dog"
+          },
+          {
+            "$ref": "#/components/schemas/Cat"
+          }
+        ],
+        "discriminator": {
+          "propertyName": "kind"
+        }
+      },
+      "Dog": {
+        "type": "object",
+        "required": [
+          "kind",
+          "breed"
+        ],
+        "properties": {
+          "kind": {
+            "type": "string",
+            "enum": [
+              "dog"
+            ]
+          },
+          "breed": {
+            "type": "string"
+          }
+        }
+      },
+      "Cat": {
+        "type": "object",
+        "required": [
+          "kind",
+          "indoor"
+        ],
+        "properties": {
+          "kind": {
+            "type": "string",
+            "enum": [
+              "cat"
+            ]
+          },
+          "indoor": {
+            "type": "boolean"
+          }
+        }
+      },
+      "StringMap": {
+        "type": "object",
+        "additionalProperties": {
+          "type": "string"
+        }
+      },
+      "FreeformMap": {
+        "type": "object",
+        "additionalProperties": true
+      }
+    }
+  }
+}

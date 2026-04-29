@@ -6,7 +6,7 @@
 
 use std::{collections::HashMap, fs::File, path::PathBuf};
 
-use openapiv3::OpenAPI;
+use oas3::Spec;
 use proc_macro::TokenStream;
 use progenitor_impl::{
     CrateVers, GenerationSettings, Generator, InterfaceStyle, TagStyle, TypePatch, UnknownPolicy,
@@ -422,7 +422,7 @@ fn do_generate_api(item: TokenStream) -> Result<TokenStream, syn::Error> {
     let path_str = path.to_string_lossy();
 
     let mut f = open_file(path.clone(), spec_path.span())?;
-    let oapi: OpenAPI = match serde_json::from_reader(f) {
+    let oapi: Spec = match serde_json::from_reader(f) {
         Ok(json_value) => json_value,
         _ => {
             f = open_file(path.clone(), spec_path.span())?;

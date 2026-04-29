@@ -8,7 +8,7 @@ use std::{
 
 use anyhow::{Result, bail};
 use clap::{Parser, ValueEnum};
-use openapiv3::OpenAPI;
+use oas3::Spec;
 use progenitor::{GenerationSettings, Generator, InterfaceStyle, TagStyle};
 use progenitor_impl::space_out_items;
 
@@ -304,7 +304,7 @@ pub fn dependencies(builder: Generator, include_client: bool) -> Vec<String> {
     deps
 }
 
-fn load_api<P>(p: P) -> Result<OpenAPI>
+fn load_api<P>(p: P) -> Result<Spec>
 where
     P: AsRef<Path> + std::clone::Clone + std::fmt::Debug,
 {
